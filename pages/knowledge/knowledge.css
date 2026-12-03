@@ -1,0 +1,126 @@
+#screen-content {
+  height: 100%;
+  overflow-x: clip;
+}
+
+/* Bottom nav pinning: the content above it fills the remaining height. */
+.knowledge-page {
+  container: page / inline-size;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.knowledge-content {
+  flex: 1;
+}
+
+.kn-feed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  padding-bottom: var(--space-16);
+}
+
+.kn-feed > * {
+  margin-inline: var(--page-gutter);
+}
+
+.kn-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.kn-section-title {
+  margin: 0;
+  font-size: var(--font-size-headline);
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.kn-hint {
+  margin: 0;
+  font-size: var(--font-size-footnote);
+  color: var(--color-text-secondary);
+}
+
+/* Hero: overall reading progress */
+.kn-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-14) var(--page-gutter);
+  border-radius: var(--radius-xl);
+  background: var(--gradient-hero);
+  color: var(--color-on-brand);
+}
+
+.kn-hero > :not(.space-scene) {
+  position: relative;
+}
+
+.kn-hero .kn-hint {
+  color: var(--color-on-brand);
+}
+
+.kn-hero-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.kn-hero-title {
+  margin: 0;
+  font-size: var(--font-size-title2);
+  font-weight: 800;
+}
+
+.kn-chip {
+  padding: var(--space-4) var(--space-10);
+  border-radius: var(--radius-pill);
+  background: var(--color-highlight);
+  color: var(--color-on-accent);
+  font-size: var(--font-size-footnote);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Track colors (chart tokens) and topic progress widths: classes instead of inline styles */
+.kn-tone-1 { --kn-tone: var(--chart-1); }
+.kn-tone-2 { --kn-tone: var(--chart-2); }
+.kn-tone-3 { --kn-tone: var(--chart-3); }
+.kn-tone-4 { --kn-tone: var(--chart-4); }
+.kn-tone-5 { --kn-tone: var(--chart-5); }
+.kn-tone-6 { --kn-tone: var(--chart-6); }
+.kn-tone-7 { --kn-tone: var(--chart-7); }
+.kn-tone-8 { --kn-tone: var(--chart-8); }
+.kn-tone-9 { --kn-tone: var(--chart-9); }
+
+.kn-pct-0 { width: 0; }
+.kn-pct-1 { width: 10%; }
+.kn-pct-2 { width: 20%; }
+.kn-pct-3 { width: 30%; }
+.kn-pct-4 { width: 40%; }
+.kn-pct-5 { width: 50%; }
+.kn-pct-6 { width: 60%; }
+.kn-pct-7 { width: 70%; }
+.kn-pct-8 { width: 80%; }
+.kn-pct-9 { width: 90%; }
+.kn-pct-10 { width: 100%; }
+
+/* Skeletons sized to the final layout */
+.kn-skeleton-hero {
+  height: 120px;
+  border-radius: var(--radius-xl);
+}
+
+.kn-skeleton-card {
+  height: 120px;
+  margin-inline: var(--page-gutter);
+  border-radius: var(--radius-lg);
+}

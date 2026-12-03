@@ -1,0 +1,150 @@
+.space-scene {
+  display: none;
+}
+
+@container page (min-width: 720px) {
+  .space-scene {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .space-scene-stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle, var(--scene-star) 0 1px, transparent 1.5px),
+      radial-gradient(circle, var(--scene-star) 0 1px, transparent 1.5px),
+      radial-gradient(circle, var(--scene-star) 0 1px, transparent 1.5px);
+    background-size: 90px 90px, 140px 140px, 210px 210px;
+    background-position: 12px 20px, 53px 71px, 97px 33px;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, var(--color-brand-deep) 55%);
+    mask-image: linear-gradient(to right, transparent 0%, var(--color-brand-deep) 55%);
+  }
+
+  .space-scene-planet {
+    position: absolute;
+    right: calc(-1 * var(--space-32));
+    top: 50%;
+    width: 260px;
+    height: 260px;
+    transform: translateY(-50%);
+    border-radius: var(--radius-round);
+    background: var(--scene-planet-blue);
+    box-shadow: inset -24px -24px 48px var(--color-brand-deep);
+  }
+
+  .space-scene--profile .space-scene-planet {
+    background: var(--scene-planet-gold);
+  }
+
+  .space-scene-ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 150%;
+    height: 38%;
+    margin-left: -75%;
+    margin-top: -19%;
+    border: 3px solid var(--scene-ring);
+    border-radius: var(--radius-round);
+    transform: rotate(-18deg);
+  }
+
+  .space-scene-moon {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 28px;
+    height: 28px;
+    margin: -14px 0 0 -14px;
+    border-radius: var(--radius-round);
+    background: var(--color-text-main);
+    opacity: 0.85;
+    transform: rotate(-18deg) translateX(170px);
+  }
+
+  .space-scene-craft {
+    position: absolute;
+    width: 88px;
+    height: 88px;
+  }
+
+  .space-scene--home .space-scene-craft {
+    right: 38%;
+    bottom: 18%;
+  }
+
+  /* Profile hero is dense with text: keep the scene a faint backdrop,
+     planet tucked into the bottom-right corner, no craft over the name. */
+  .space-scene--profile .space-scene-craft {
+    display: none;
+  }
+
+  .space-scene--profile .space-scene-planet {
+    top: auto;
+    bottom: calc(-1 * var(--space-32));
+    right: calc(-1 * var(--space-32));
+    width: 150px;
+    height: 150px;
+    transform: none;
+    opacity: 0.35;
+  }
+
+  .space-scene--profile .space-scene-stars {
+    opacity: 0.5;
+    animation: none;
+  }
+
+  .space-scene--profile .space-scene-moon {
+    transform: rotate(-18deg) translateX(100px);
+    animation: none;
+  }
+
+  @container page (min-width: 1100px) {
+    .space-scene--home .space-scene-planet {
+      width: 340px;
+      height: 340px;
+    }
+
+    .space-scene-moon {
+      transform: rotate(-18deg) translateX(220px);
+    }
+
+    .space-scene-craft {
+      width: 120px;
+      height: 120px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .space-scene-stars {
+      animation: scene-twinkle var(--duration-twinkle) var(--ease-in-out) infinite alternate;
+    }
+
+    .space-scene-moon {
+      animation: scene-orbit var(--duration-orbit) linear infinite;
+    }
+
+    .space-scene-craft {
+      animation: scene-float var(--duration-float) var(--ease-in-out) infinite alternate;
+    }
+  }
+}
+
+@keyframes scene-twinkle {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+@keyframes scene-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+
+@keyframes scene-orbit {
+  from { transform: rotate(0deg) translateX(170px); }
+  to { transform: rotate(360deg) translateX(170px); }
+}

@@ -1,0 +1,7 @@
+# Project commands for headless executors (read-only basics and in-repo Edit/Write come from allow-base.txt)
+Bash(python3 ~/.claude/skills/mockup-maker/scripts/verify.py:*)
+Bash(python3 ~/.claude/skills/mockup-maker/scripts/new_page.py:*)
+Bash(python3 -c:*)
+Bash(node --check:*)
+Bash(node -e:*)
+Edit(.claude/rules/layout-chrome.md)

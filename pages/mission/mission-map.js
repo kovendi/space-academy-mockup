@@ -1,0 +1,212 @@
+// Mission page: the quiz map. A winding path climbs from the first world (bottom) to the last
+// (top); every quiz is a level node, every track a world banner.
+// Adds renderMap to window.missionSections.
+
+window.missionSections = window.missionSections || {};
+
+(function () {
+  const L = window.missionLogic;
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const STAR_COUNT = 3;
+  // Decorative planets: [share of the map height, x in %, size in px, variant].
+  const DECOR = [
+    [0.06, 4, 54, "blue"],
+    [0.24, 98, 70, "gold"],
+    [0.43, 2, 44, "gold"],
+    [0.62, 97, 58, "blue"],
+    [0.82, 3, 66, "gold"],
+  ];
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function fill(template, values) {
+    return Object.keys(values).reduce((text, key) => text.replace(`{${key}}`, values[key]), template);
+  }
+
+  function place(node, vars) {
+    Object.keys(vars).forEach((name) => node.style.setProperty(`--${name}`, vars[name]));
+  }
+
+  function renderDecor(height) {
+    const layer = el("div", "mission-decor-layer");
+    layer.setAttribute("aria-hidden", "true");
+    DECOR.forEach(([share, x, size, variant]) => {
+      const planet = el("span", `mission-decor mission-decor--${variant}`);
+      place(planet, { x, y: Math.round(height * share), size: `${size}px` });
+      layer.appendChild(planet);
+    });
+    return layer;
+  }
+
+  function renderWorld(world, item, index) {
+    const t = window.i18n.t;
+    const banner = el("section", "mission-world");
+    if (world.complete) banner.classList.add("mission-world--complete");
+    if (world.hasCurrent) banner.classList.add("mission-world--current");
+    place(banner, { y: item.y, tone: `var(--chart-${world.track.tone})`, i: index });
+    banner.setAttribute("aria-label", `${t("mission.world")}: ${world.track.name}`);
+
+    const orb = el("span", "mission-world-orb");
+    if (world.complete) orb.appendChild(window.iconModule.renderIcon("check"));
+    const text = el("div", "mission-world-text");
+    text.append(el("span", "mission-world-kicker", t("mission.world")), el("h2", "mission-world-name", world.track.name));
+
+    const score = el("div", "mission-world-score");
+    const stars = el("span", "mission-world-stars");
+    stars.append(window.iconModule.renderIcon("star-filled"), el("span", "", `${world.stars}/${world.maxStars}`));
+    const count = world.complete ? t("mission.world_complete") : fill(t("mission.world_progress"), { done: world.done, total: world.levels.length });
+    score.append(stars, el("span", "mission-world-count", count));
+    banner.append(orb, text, score);
+    return banner;
+  }
+
+  function renderStars(quiz) {
+    const row = el("div", "mission-node-stars");
+    row.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < STAR_COUNT; i += 1) {
+      const star = window.iconModule.renderIcon("star-filled");
+      star.classList.add("mission-star");
+      if (i < quiz.stars) star.classList.add("mission-star--lit");
+      place(star, { s: i });
+      row.appendChild(star);
+    }
+    return row;
+  }
+
+  function renderMeta(quiz) {
+    const t = window.i18n.t;
+    const meta = el("div", "mission-node-meta");
+    if (quiz.state === "locked") {
+      meta.classList.add("mission-node-meta--locked");
+      meta.append(window.iconModule.renderIcon("lock"), el("span", "", fill(t("mission.opens_in"), { n: quiz.opensInDays })));
+      return meta;
+    }
+    if (quiz.attempts.used > 0) {
+      meta.appendChild(el("span", "mission-node-result", fill(t("mission.result"), { correct: quiz.best, total: quiz.questions })));
+    } else {
+      meta.appendChild(el("span", "", fill(t("mission.questions"), { n: quiz.questions })));
+    }
+    if (quiz.boss) {
+      const tag = el("span", "mission-node-tag");
+      tag.append(window.iconModule.renderIcon("shield"), el("span", "", t("mission.single_try")));
+      meta.appendChild(tag);
+    } else {
+      meta.appendChild(el("span", "", fill(t("mission.tries"), { n: quiz.attempts.max })));
+    }
+    return meta;
+  }
+
+  function renderAvatar(player) {
+    const avatar = el("span", `mission-avatar mission-avatar--${player.avatar.background}`, player.avatar.character);
+    avatar.setAttribute("aria-hidden", "true");
+    return avatar;
+  }
+
+  function stateLabel(quiz) {
+    const t = window.i18n.t;
+    return fill(t(`mission.state_${quiz.state === "done" ? "done" : quiz.state}`), { n: quiz.stars });
+  }
+
+  function renderNode({ quiz, item, tone, index, player, onOpen }) {
+    const t = window.i18n.t;
+    const node = el("div", `mission-node mission-node--${quiz.state}`);
+    node.classList.add(item.x >= 50 ? "mission-node--label-left" : "mission-node--label-right");
+    if (quiz.boss) node.classList.add("mission-node--boss");
+    place(node, { x: item.x, y: item.y, tone: `var(--chart-${tone})`, i: index });
+    node.dataset.quizId = quiz.id;
+
+    const button = el("button", "mission-node-btn");
+    button.type = "button";
+    button.setAttribute("aria-label", fill(t("mission.level_aria"), { n: quiz.level, title: quiz.title, state: stateLabel(quiz) }));
+    button.appendChild(el("span", "mission-node-core"));
+    if (quiz.state === "locked") {
+      const lock = window.iconModule.renderIcon("lock");
+      lock.classList.add("mission-node-lock");
+      button.appendChild(lock);
+    } else {
+      button.appendChild(el("span", "mission-node-num", String(quiz.level)));
+    }
+    if (quiz.state === "done") {
+      const done = el("span", "mission-node-done");
+      done.appendChild(window.iconModule.renderIcon("check"));
+      button.appendChild(done);
+    }
+    if (quiz.boss) {
+      const badge = el("span", "mission-node-badge");
+      badge.appendChild(window.iconModule.renderIcon("shield"));
+      button.appendChild(badge);
+    }
+    button.addEventListener("click", () => onOpen(quiz));
+
+    const label = el("div", "mission-node-label");
+    label.append(el("h3", "mission-node-title", quiz.title), renderMeta(quiz));
+    label.addEventListener("click", () => onOpen(quiz));
+
+    node.append(button, label);
+    if (quiz.state !== "locked") node.appendChild(renderStars(quiz));
+    if (quiz.state === "current") {
+      node.append(el("span", "mission-node-bubble", t("mission.bubble_start")), renderAvatar(player));
+    }
+    return node;
+  }
+
+  function svg(tag, attrs) {
+    const node = document.createElementNS(SVG_NS, tag);
+    Object.keys(attrs).forEach((name) => node.setAttribute(name, attrs[name]));
+    return node;
+  }
+
+  // Redraws the road for the current map width (node x positions are percentages).
+  function drawPath(path, width, height, nodes, levelsById) {
+    path.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    const points = nodes.map((n) => ({ id: n.id, x: (n.x * width) / 100, y: n.y }));
+    const segments = L.segments(points, levelsById);
+    const roads = segments.map((s) => svg("path", { d: L.curve(s.from, s.to), class: s.walked ? "mission-road mission-road--walked" : "mission-road", pathLength: "1" }));
+    const dashes = segments.map((s) => svg("path", { d: L.curve(s.from, s.to), class: "mission-road-dash" }));
+    path.replaceChildren(...roads, ...dashes);
+  }
+
+  function watchWidth(map, path, height, nodes, levelsById) {
+    let drawn = 0;
+    new ResizeObserver(() => {
+      const width = Math.round(map.clientWidth);
+      if (!width || width === drawn) return;
+      drawn = width;
+      drawPath(path, width, height, nodes, levelsById);
+    }).observe(map);
+  }
+
+  function renderMap({ worlds, layout, levels, player, onOpen }) {
+    const t = window.i18n.t;
+    const map = el("section", "mission-map theme-dark");
+    map.setAttribute("aria-label", t("mission.map_label"));
+    place(map, { "map-height": `${layout.height}px` });
+    map.appendChild(renderDecor(layout.height));
+
+    const path = svg("svg", { class: "mission-path", "aria-hidden": "true", preserveAspectRatio: "none" });
+    map.appendChild(path);
+
+    const levelsById = Object.fromEntries(levels.map((q) => [q.id, q]));
+    const toneByWorld = worlds.map((w) => w.track.tone);
+    const nodes = layout.items.filter((i) => i.kind === "node");
+    let nodeIndex = 0;
+    layout.items.forEach((item, index) => {
+      if (item.kind === "banner") {
+        map.appendChild(renderWorld(worlds[item.worldIndex], item, index));
+        return;
+      }
+      const quiz = levelsById[item.id];
+      map.appendChild(renderNode({ quiz, item, tone: toneByWorld[item.worldIndex], index: nodeIndex, player, onOpen }));
+      nodeIndex += 1;
+    });
+    watchWidth(map, path, layout.height, nodes, levelsById);
+    return map;
+  }
+
+  window.missionSections.renderMap = renderMap;
+})();

@@ -1,0 +1,167 @@
+.top-appbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  box-sizing: border-box;
+  min-height: calc(52px + var(--screen-inset-top));
+  padding: calc(var(--screen-inset-top) + var(--space-4)) var(--page-gutter) var(--space-4);
+  background: transparent;
+  transition:
+    background var(--duration-base) var(--ease-ios),
+    box-shadow var(--duration-base) var(--ease-ios);
+}
+
+.top-appbar.is-scrolled {
+  background: var(--color-background);
+  box-shadow: 0 var(--space-1) 0 var(--color-separator);
+}
+
+.top-appbar.is-titled .profile-chip-text {
+  max-width: 0;
+  opacity: 0;
+}
+
+.top-appbar.is-titled .profile-chip {
+  gap: 0;
+}
+
+.top-appbar .profile-chip-text {
+  transition:
+    max-width var(--duration-base) var(--ease-ios),
+    opacity var(--duration-base) var(--ease-ios);
+}
+
+.top-appbar .profile-chip {
+  transition:
+    gap var(--duration-base) var(--ease-ios),
+    transform var(--duration-fast) var(--ease-ios),
+    opacity var(--duration-fast) var(--ease-ios);
+}
+
+.top-appbar-large-title {
+  margin: 0;
+  padding: var(--space-4) var(--page-gutter) var(--space-8);
+  font-size: var(--font-size-large-title);
+  font-weight: 800;
+  color: var(--color-text-main);
+}
+
+.top-appbar-slot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.top-appbar-slot--left {
+  flex: 0 1 auto;
+  min-width: 0;
+  justify-content: flex-start;
+}
+
+.top-appbar-slot--center {
+  flex: 1;
+  justify-content: flex-start;
+  font-size: var(--font-size-headline);
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.top-appbar-slot--right {
+  flex: 0 1 auto;
+  justify-content: flex-end;
+}
+
+/* Shared look for every button in the bar (menu, back, actions): a small
+   circle with a card fill and a hairline ring. Pages reuse this class for
+   their own bar buttons. */
+.top-appbar-icon-button,
+.top-appbar-menu-button,
+.top-appbar-back-button {
+  --appbar-btn-size: 34px;
+  appearance: none;
+  border: none;
+  width: var(--appbar-btn-size);
+  height: var(--appbar-btn-size);
+  padding: 0;
+  border-radius: var(--radius-round);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--color-glass);
+  box-shadow: inset 0 0 0 var(--space-1) var(--color-glass-border);
+  -webkit-backdrop-filter: var(--backdrop-blur);
+  backdrop-filter: var(--backdrop-blur);
+  color: var(--color-text-main);
+  transition:
+    background var(--duration-fast) var(--ease-ios),
+    transform var(--duration-fast) var(--ease-ios);
+}
+
+@media (hover: hover) {
+  .top-appbar-icon-button:hover,
+  .top-appbar-menu-button:hover,
+  .top-appbar-back-button:hover {
+    background: var(--color-hover);
+  }
+}
+
+.top-appbar-icon-button:active,
+.top-appbar-menu-button:active,
+.top-appbar-back-button:active {
+  background: var(--color-pressed);
+  transform: scale(0.92);
+}
+
+.top-appbar-icon-button .icon,
+.top-appbar-menu-button .icon,
+.top-appbar-back-button .icon {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+
+.top-appbar-title {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-size-headline);
+  font-weight: 700;
+  color: var(--color-text-main);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(var(--space-4));
+  transition:
+    opacity var(--duration-base) var(--ease-ios),
+    transform var(--duration-base) var(--ease-ios);
+}
+
+.top-appbar.is-titled .top-appbar-title {
+  opacity: 1;
+  transform: none;
+}
+
+.top-appbar-slot--title {
+  justify-content: center;
+}
+
+.top-appbar-bell {
+  position: relative;
+}
+
+.top-appbar-bell-dot {
+  position: absolute;
+  top: var(--space-6);
+  right: var(--space-6);
+  width: var(--space-8);
+  height: var(--space-8);
+  border-radius: var(--radius-round);
+  background: var(--color-negative);
+}

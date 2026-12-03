@@ -1,0 +1,108 @@
+#screen-content {
+  height: 100%;
+  overflow-x: clip;
+}
+
+.login-page {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-24);
+  padding: var(--space-24);
+}
+
+/* Ambient brand light in the corners, kept away from the logo (no busy
+   background behind a logo). */
+.login-page::before,
+.login-page::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 80%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-round);
+  filter: blur(64px);
+  opacity: 0.35;
+  pointer-events: none;
+  animation: login-drift var(--duration-ambient) var(--ease-in-out) infinite alternate;
+}
+
+.login-page::before {
+  top: -30%;
+  left: -40%;
+  background: var(--color-glow-blue);
+}
+
+.login-page::after {
+  bottom: -30%;
+  right: -40%;
+  background: var(--color-glow-gold);
+  animation-direction: alternate-reverse;
+}
+
+@keyframes login-drift {
+  to {
+    transform: translate(12%, 10%) scale(1.1);
+  }
+}
+
+.login-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.login-logo {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: var(--space-12);
+  border-radius: var(--radius-xl);
+  background: var(--color-brand-surface);
+  color: var(--color-accent);
+}
+
+.login-logo svg {
+  width: var(--icon-xl);
+  height: var(--icon-xl);
+}
+
+.login-title {
+  margin: 0;
+  font-size: var(--font-size-title2);
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.login-subtitle {
+  margin: 0;
+  font-size: var(--font-size-subheadline);
+  color: var(--color-text-secondary);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-14);
+  width: 100%;
+  max-width: 340px;
+}
+
+.login-error:empty {
+  display: none;
+}
+
+.login-demo-hint {
+  margin: 0;
+  font-size: var(--font-size-footnote);
+  color: var(--color-text-secondary);
+  text-align: center;
+}

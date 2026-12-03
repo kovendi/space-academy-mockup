@@ -1,0 +1,231 @@
+/* The map: a deep-space panel in both themes (dark island), as tall as its levels need. */
+.mission-map {
+  position: relative;
+  height: var(--map-height);
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(ellipse at 50% 100%, var(--color-glow-blue), transparent 42%),
+    radial-gradient(ellipse at 90% 58%, color-mix(in srgb, var(--color-glow-gold) 45%, transparent), transparent 34%),
+    radial-gradient(ellipse at 6% 28%, color-mix(in srgb, var(--color-glow-blue) 55%, transparent), transparent 36%),
+    linear-gradient(0deg, var(--color-brand-surface) 0%, var(--color-brand-deep) 75%);
+}
+
+/* Two star layers that twinkle against each other */
+.mission-map::before,
+.mission-map::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, var(--scene-star) 0 1px, transparent 1.5px),
+    radial-gradient(circle, var(--scene-star) 0 1px, transparent 1.5px);
+}
+
+.mission-map::before {
+  background-size: 96px 96px, 150px 150px;
+  background-position: 14px 22px, 61px 79px;
+  opacity: 0.8;
+}
+
+.mission-map::after {
+  background-size: 120px 120px, 200px 200px;
+  background-position: 70px 10px, 20px 120px;
+  opacity: 0.3;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mission-map::after {
+    animation: mission-twinkle var(--duration-twinkle) var(--ease-in-out) infinite alternate;
+  }
+}
+
+@keyframes mission-twinkle {
+  to { opacity: 0.9; }
+}
+
+.mission-decor-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mission-decor {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1px);
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  border-radius: var(--radius-round);
+  opacity: 0.55;
+  box-shadow: inset calc(var(--size) / -5) calc(var(--size) / -5) calc(var(--size) / 4) var(--color-brand-deep);
+}
+
+.mission-decor--blue {
+  background: var(--scene-planet-blue);
+}
+
+.mission-decor--gold {
+  background: var(--scene-planet-gold);
+}
+
+/* The road between the levels: dim ahead, bright gold where the player has walked */
+.mission-path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.mission-road {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-text-main) 9%, transparent);
+  stroke-width: var(--mission-path-width);
+  stroke-linecap: round;
+}
+
+.mission-road--walked {
+  stroke: var(--chart-6);
+  stroke-dasharray: 1;
+  filter: drop-shadow(0 0 var(--space-6) color-mix(in srgb, var(--chart-6) 70%, transparent));
+}
+
+.mission-road-dash {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-text-main) 50%, transparent);
+  stroke-width: var(--space-2);
+  stroke-linecap: round;
+  stroke-dasharray: 1 var(--space-10);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mission-road--walked {
+    animation: mission-draw var(--duration-draw) var(--ease-out) backwards;
+  }
+}
+
+@keyframes mission-draw {
+  from { stroke-dashoffset: 1; }
+}
+
+/* World banner: a glass gate across the road at the start of every track */
+.mission-world {
+  position: absolute;
+  z-index: 1;
+  left: var(--space-12);
+  right: var(--space-12);
+  top: calc(var(--y) * 1px);
+  height: var(--mission-banner-height);
+  margin-top: calc(var(--mission-banner-height) / -2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: 0 var(--space-12);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-brand-deep) 88%, transparent);
+  -webkit-backdrop-filter: var(--backdrop-blur);
+  backdrop-filter: var(--backdrop-blur);
+  border: var(--space-1) solid color-mix(in srgb, var(--tone) 40%, transparent);
+  box-shadow: var(--shadow-card), inset 0 0 var(--space-24) color-mix(in srgb, var(--tone) 16%, transparent);
+}
+
+.mission-world-orb {
+  position: relative;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: var(--mission-orb);
+  height: var(--mission-orb);
+  border-radius: var(--radius-round);
+  background: radial-gradient(circle at 32% 28%, color-mix(in srgb, var(--tone) 40%, var(--color-text-main)), var(--tone) 55%, color-mix(in srgb, var(--tone) 55%, var(--color-brand-deep)) 100%);
+  box-shadow: 0 0 var(--space-16) color-mix(in srgb, var(--tone) 45%, transparent);
+  color: var(--color-on-accent);
+}
+
+.mission-world-orb::after {
+  content: "";
+  position: absolute;
+  left: -22%;
+  right: -22%;
+  top: 38%;
+  height: 24%;
+  border: var(--space-2) solid color-mix(in srgb, var(--color-text-main) 45%, transparent);
+  border-radius: var(--radius-round);
+  transform: rotate(-18deg);
+}
+
+.mission-world-orb .icon {
+  position: relative;
+  z-index: 1;
+  width: var(--icon-xl);
+  height: var(--icon-xl);
+}
+
+.mission-world-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mission-world-kicker {
+  font-size: var(--font-size-caption1);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tone);
+}
+
+.mission-world-name {
+  margin: 0;
+  font-size: var(--font-size-title3);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--color-text-main);
+}
+
+.mission-world-score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.mission-world-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-size: var(--font-size-callout);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.mission-world-stars .icon {
+  width: var(--icon-md);
+  height: var(--icon-md);
+  color: var(--chart-6);
+}
+
+.mission-world-count {
+  font-size: var(--font-size-caption1);
+  color: var(--color-text-secondary);
+}
+
+.mission-world--complete .mission-world-count {
+  color: var(--color-positive);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mission-world {
+    animation: mission-pop var(--duration-slow) var(--ease-ios) backwards;
+    animation-delay: calc(min(var(--i), 8) * var(--stagger-step));
+  }
+}
+
+@keyframes mission-pop {
+  from { transform: scale(0.6); opacity: 0; }
+}

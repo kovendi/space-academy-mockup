@@ -1,0 +1,105 @@
+.home-rails-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.home-quiz-tile,
+.home-article-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  width: var(--rail-tile-width);
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  padding: var(--space-12);
+  border-radius: var(--radius-lg);
+  background: var(--color-card-background);
+  border: 1px solid var(--color-card-border);
+  box-shadow: var(--shadow-card);
+  text-align: start;
+  font: inherit;
+  color: var(--color-text-main);
+  transition: background-color var(--duration-fast) var(--ease-ios),
+    transform var(--duration-fast) var(--ease-ios);
+}
+
+.home-quiz-tile:active,
+.home-article-tile:active {
+  background: var(--color-pressed);
+  transform: scale(var(--press-scale));
+}
+
+@media (hover: hover) {
+  .home-quiz-tile:hover,
+  .home-article-tile:hover {
+    background: var(--color-hover);
+  }
+}
+
+.home-quiz-tile--ready {
+  border-color: var(--color-highlight);
+}
+
+.home-quiz-tile--locked,
+.home-article-tile--read {
+  opacity: 0.7;
+}
+
+.home-tile-topic,
+.home-tile-meta {
+  font-size: var(--font-size-caption1);
+  color: var(--color-text-secondary);
+}
+
+.home-tile-title {
+  margin: 0;
+  font-size: var(--font-size-subheadline);
+  font-weight: 600;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.home-tile-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  margin-top: auto;
+  font-size: var(--font-size-caption1);
+  color: var(--color-text-secondary);
+}
+
+.home-tile-state {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.home-points-pill {
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.home-article-cover {
+  position: relative;
+  width: 100%;
+  height: var(--home-cover-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-new-pill {
+  position: absolute;
+  top: var(--space-6);
+  right: var(--space-6);
+  padding: var(--space-2) var(--space-6);
+  border-radius: var(--radius-pill);
+  background: var(--color-highlight);
+  color: var(--color-on-accent);
+  font-size: var(--font-size-caption2);
+  font-weight: 700;
+}

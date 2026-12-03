@@ -1,0 +1,58 @@
+#screen-content {
+  height: 100%;
+  overflow-x: clip;
+}
+
+/* Bottom nav pinning: the content above it fills the remaining height. */
+.profile-page {
+  container: page / inline-size;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-content {
+  flex: 1;
+}
+
+.profile-feed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding-bottom: var(--space-16);
+}
+
+.profile-feed > * {
+  margin-inline: var(--page-gutter);
+}
+
+.profile-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.profile-section-title {
+  margin: 0;
+  font-size: var(--font-size-headline);
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.profile-hint {
+  margin: 0;
+  font-size: var(--font-size-footnote);
+  color: var(--color-text-secondary);
+}
+
+/* Skeletons sized to the final layout */
+.profile-skeleton-hero {
+  height: 300px;
+  border-radius: var(--radius-xl);
+}
+
+.profile-skeleton-card {
+  height: 140px;
+  margin-inline: var(--page-gutter);
+  border-radius: var(--radius-lg);
+}

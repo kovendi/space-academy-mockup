@@ -1,0 +1,111 @@
+.profile-strengths {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-14);
+}
+
+.profile-strength {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.profile-strength-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  font-size: var(--font-size-subheadline);
+  font-weight: 600;
+}
+
+.profile-strength-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-size: var(--font-size-footnote);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.profile-strength-status .app-icon,
+.profile-strength-status svg {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+
+.profile-strength-status--above {
+  color: var(--color-positive);
+}
+
+.profile-strength-status--below {
+  color: var(--color-negative);
+}
+
+.profile-strength-status--top {
+  color: var(--color-warning);
+}
+
+.profile-strength-track {
+  position: relative;
+  height: var(--strength-track-height);
+  border-radius: var(--radius-pill);
+  background: var(--color-separator);
+}
+
+.profile-strength-fill {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: inherit;
+  transition: width var(--duration-slow) var(--ease-out);
+}
+
+.profile-strength-marker {
+  position: absolute;
+  top: calc(-1 * var(--space-2));
+  bottom: calc(-1 * var(--space-2));
+  width: var(--strength-marker-width);
+}
+
+.profile-strength-marker--avg {
+  background: var(--color-text-main);
+}
+
+.profile-strength-marker--top {
+  background: var(--color-highlight);
+}
+
+.profile-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  font-size: var(--font-size-caption1);
+  color: var(--color-text-secondary);
+}
+
+.profile-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.profile-legend-swatch--you {
+  width: var(--space-14);
+  height: var(--strength-track-height);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+}
+
+.profile-legend-swatch--avg,
+.profile-legend-swatch--top {
+  width: var(--strength-marker-width);
+  height: var(--space-14);
+}
+
+.profile-legend-swatch--avg {
+  background: var(--color-text-main);
+}
+
+.profile-legend-swatch--top {
+  background: var(--color-highlight);
+}

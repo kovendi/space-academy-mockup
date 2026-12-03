@@ -1,0 +1,236 @@
+// Classic script (not a module) — pages are opened via file://, which blocks
+// ES module imports, so this attaches its API to `window` instead.
+//
+// No backend — localStorage simulates a database.
+// Single localStorage key holding one JSON object, one property per "table".
+// Add per-entity helpers below as new tables are introduced; pages never call
+// getDb()/saveDb() directly.
+//
+// Static mock reference data (read-only, never copied into localStorage) goes
+// into seed-<area>.js files (window.SEED_<AREA> = {...}) loaded before this
+// script, and is exposed through a getter below. Only user state (users,
+// notifications, ...) lives in the db.
+//
+// Mock content language: seeds are written in the default language; if a
+// window.SEED_EN dictionary (seed-en.js, optional) is loaded, every getter that
+// returns seed content passes through localize() so English mode swaps the text.
+window.storage = (function () {
+  const DB_KEY = "appDb";
+  // Separate from DB_KEY on purpose — it's ephemeral auth state (who's
+  // currently logged in), not a "table" of app data.
+  const SESSION_KEY = "appSession";
+  // UI preference: the profession shown on the mission map.
+  const MISSION_TRACK_KEY = "appMissionTrack";
+
+  const DEMO_USER = { id: "demouser", username: "demo@example.com", password: "12345678", name: "Demo" };
+
+  function defaultDb() {
+    return { users: [{ ...DEMO_USER }] };
+  }
+
+  function getDb() {
+    const raw = localStorage.getItem(DB_KEY);
+    if (!raw) {
+      const db = defaultDb();
+      saveDb(db);
+      return db;
+    }
+    return JSON.parse(raw);
+  }
+
+  function saveDb(db) {
+    localStorage.setItem(DB_KEY, JSON.stringify(db));
+  }
+
+  // ---- Users & session -------------------------------------------------------
+
+  function getUsers() {
+    return getDb().users;
+  }
+
+  function addUser(user) {
+    const db = getDb();
+    db.users.push(user);
+    saveDb(db);
+    return user;
+  }
+
+  function findUserByUsername(username) {
+    return getUsers().find((user) => user.username === username) || null;
+  }
+
+  function findUserById(id) {
+    return getUsers().find((user) => user.id === id) || null;
+  }
+
+  function updateUser(id, changes) {
+    const db = getDb();
+    const user = db.users.find((u) => u.id === id);
+    if (!user) return null;
+    Object.assign(user, changes);
+    saveDb(db);
+    return user;
+  }
+
+  function deleteUser(id) {
+    const db = getDb();
+    db.users = db.users.filter((u) => u.id !== id);
+    saveDb(db);
+  }
+
+  function setCurrentUser(id) {
+    localStorage.setItem(SESSION_KEY, id);
+  }
+
+  function getCurrentUser() {
+    const id = localStorage.getItem(SESSION_KEY);
+    return id ? findUserById(id) : null;
+  }
+
+  function logout() {
+    localStorage.removeItem(SESSION_KEY);
+  }
+
+  // ---- Login lock: from the 5th failed attempt the user waits 5, 10, 30, then 60 s ----
+
+  const LOGIN_FREE_ATTEMPTS = 5;
+  const LOGIN_LOCK_SECONDS = [5, 10, 30, 60];
+
+  function getLoginLockSeconds() {
+    const lock = getDb().loginLock;
+    return lock && lock.until > Date.now() ? Math.ceil((lock.until - Date.now()) / 1000) : 0;
+  }
+
+  function registerLoginFailure() {
+    const db = getDb();
+    const failures = ((db.loginLock && db.loginLock.failures) || 0) + 1;
+    const step = Math.min(failures - LOGIN_FREE_ATTEMPTS, LOGIN_LOCK_SECONDS.length - 1);
+    const until = failures >= LOGIN_FREE_ATTEMPTS ? Date.now() + LOGIN_LOCK_SECONDS[step] * 1000 : 0;
+    db.loginLock = { failures, until };
+    saveDb(db);
+    return getLoginLockSeconds();
+  }
+
+  function clearLoginFailures() {
+    const db = getDb();
+    delete db.loginLock;
+    saveDb(db);
+  }
+
+  // ---- Notifications: { id, title, text, at, read }. First read seeds the demo entries. ----
+
+  function getNotifications(userId) {
+    const db = getDb();
+    db.notifications = db.notifications || {};
+    if (!db.notifications[userId]) {
+      const seed = (window.SEED_CONTENT && window.SEED_CONTENT.notifications) || [];
+      db.notifications[userId] = seed.map((n) => Object.assign({ read: false }, n));
+      saveDb(db);
+    }
+    return db.notifications[userId].slice();
+  }
+
+  function saveNotifications(userId, list) {
+    const db = getDb();
+    db.notifications = db.notifications || {};
+    db.notifications[userId] = list;
+    saveDb(db);
+  }
+
+  function markNotificationRead(userId, id) {
+    saveNotifications(
+      userId,
+      getNotifications(userId).map((n) => (n.id === id ? Object.assign({}, n, { read: true }) : n)),
+    );
+  }
+
+  function markAllNotificationsRead(userId) {
+    saveNotifications(
+      userId,
+      getNotifications(userId).map((n) => Object.assign({}, n, { read: true })),
+    );
+  }
+
+  // ---- Seed content (read-only) ---------------------------------------------
+
+  const localize = (value) => (window.SEED_EN ? window.SEED_EN.localize(value) : value);
+  const content = () => window.SEED_CONTENT || {};
+
+  function getCarouselItems() {
+    return content().carousel || [];
+  }
+
+  function getFeedItems() {
+    return content().feed || [];
+  }
+
+  function getHome({ fresh = false } = {}) {
+    const base = window.SEED_HOME || {};
+    if (!fresh) return base;
+    return {
+      ...base,
+      today: { ...base.today, tasks: ((base.today && base.today.tasks) || []).map((task) => ({ ...task, done: false })) },
+      articles: (base.articles || []).map((a) => ({ ...a, progress: 0, read: false })),
+      rival: null,
+      crewToday: 0,
+    };
+  }
+
+  function getKnowledge({ fresh = false } = {}) {
+    const base = window.SEED_KNOWLEDGE || {};
+    if (!fresh) return base;
+    return { ...base, articles: (base.articles || []).map((a) => ({ ...a, progress: 0, read: false })) };
+  }
+
+  // Mission map: quizzes in map order, the tracks (worlds) and the related articles resolved.
+  function getMissions({ fresh = false } = {}) {
+    const knowledge = getKnowledge({ fresh });
+    const articles = knowledge.articles || [];
+    const quizzes = ((window.SEED_MISSIONS && window.SEED_MISSIONS.quizzes) || []).map((q) => {
+      const base = fresh ? { ...q, attempts: { ...q.attempts, used: 0 }, best: null } : q;
+      return { ...base, articles: q.articles.map((id) => articles.find((a) => a.id === id)).filter(Boolean) };
+    });
+    const defaultTrack = (window.SEED_MISSIONS && window.SEED_MISSIONS.defaultTrack) || null;
+    return { tracks: knowledge.tracks || [], quizzes, defaultTrack };
+  }
+
+  function getProfile({ fresh = false } = {}) {
+    const { fresh: freshData, ...base } = window.SEED_PROFILE || {};
+    if (!fresh) return base;
+    return {
+      ...base,
+      ...freshData,
+      badges: (base.badges || []).map((b) => ({ ...b, stars: 0, current: 0 })),
+      professions: (base.professions || []).map((p) => ({ ...p, points: 0 })),
+      specials: [],
+    };
+  }
+
+  return {
+    getDb,
+    saveDb,
+    getUsers,
+    addUser,
+    findUserByUsername,
+    findUserById,
+    updateUser,
+    deleteUser,
+    setCurrentUser,
+    getCurrentUser,
+    logout,
+    getLoginLockSeconds,
+    registerLoginFailure,
+    clearLoginFailures,
+    getNotifications: (userId) => localize(getNotifications(userId)),
+    markNotificationRead,
+    markAllNotificationsRead,
+    getCarouselItems: () => localize(getCarouselItems()),
+    getFeedItems: () => localize(getFeedItems()),
+    getProfile: (options) => localize(getProfile(options)),
+    getHome: (options) => localize(getHome(options)),
+    getKnowledge: (options) => localize(getKnowledge(options)),
+    getMissions: (options) => localize(getMissions(options)),
+    getMissionTrack: () => localStorage.getItem(MISSION_TRACK_KEY),
+    setMissionTrack: (id) => localStorage.setItem(MISSION_TRACK_KEY, id),
+  };
+})();

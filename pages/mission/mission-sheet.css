@@ -1,0 +1,203 @@
+/* Level sheet (inside modules/bottom-sheet) */
+.mission-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.mission-sheet-hero {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--space-12);
+  row-gap: var(--space-8);
+  align-items: center;
+}
+
+.mission-sheet-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.mission-sheet-level {
+  display: grid;
+  place-items: center;
+  width: var(--mission-sheet-node);
+  height: var(--mission-sheet-node);
+  border-radius: var(--radius-round);
+  background: radial-gradient(circle at 32% 26%, color-mix(in srgb, var(--tone) 40%, var(--color-text-main)), var(--tone) 52%, color-mix(in srgb, var(--tone) 62%, var(--color-brand-deep)) 100%);
+  box-shadow: 0 var(--space-4) 0 color-mix(in srgb, var(--tone) 38%, var(--color-brand-deep));
+  color: var(--color-on-accent);
+  font-size: var(--font-size-title2);
+  font-weight: 900;
+}
+
+.mission-sheet-stars {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.mission-sheet-hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.mission-sheet-track {
+  font-size: var(--font-size-caption1);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.mission-sheet-hint {
+  margin: 0;
+  font-size: var(--font-size-callout);
+  color: var(--color-text-main);
+}
+
+.mission-sheet-result {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--font-size-subheadline);
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+/* Stats: plain columns split by hairlines, no boxes */
+.mission-sheet-stats {
+  display: flex;
+  padding: var(--space-8) 0;
+  border-block: var(--space-1) solid var(--color-separator);
+}
+
+.mission-sheet-stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.mission-sheet-stat + .mission-sheet-stat {
+  border-left: var(--space-1) solid var(--color-separator);
+}
+
+.mission-sheet-stat-value {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-size: var(--font-size-headline);
+  font-weight: 800;
+  color: var(--color-text-main);
+}
+
+.mission-sheet-stat-value .icon {
+  width: var(--icon-md);
+  height: var(--icon-md);
+  color: var(--color-primary);
+}
+
+.mission-sheet-stat-label {
+  font-size: var(--font-size-caption1);
+  color: var(--color-text-secondary);
+}
+
+.mission-sheet-articles {
+  display: flex;
+  flex-direction: column;
+}
+
+.mission-sheet-articles-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.mission-sheet-articles-title {
+  margin: 0;
+  font-size: var(--font-size-subheadline);
+  font-weight: 800;
+  color: var(--color-text-main);
+}
+
+.mission-sheet-articles-count {
+  font-size: var(--font-size-footnote);
+  color: var(--color-text-secondary);
+}
+
+.mission-article {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: var(--tap-min);
+  padding: var(--space-8) 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--color-text-secondary);
+  font: inherit;
+  transition: opacity var(--duration-fast) var(--ease-ios);
+}
+
+.mission-article:active {
+  opacity: var(--press-opacity);
+}
+
+@media (hover: hover) {
+  .mission-article:hover .mission-article-title {
+    color: var(--color-primary);
+  }
+}
+
+.mission-article-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--kn-cover-mini);
+  height: var(--kn-cover-mini);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-primary) 14%, transparent);
+  color: var(--color-primary);
+}
+
+.mission-article--read .mission-article-icon {
+  background: color-mix(in srgb, var(--color-positive) 16%, transparent);
+  color: var(--color-positive);
+}
+
+.mission-article-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mission-article-title {
+  font-size: var(--font-size-callout);
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.mission-article-meta {
+  font-size: var(--font-size-footnote);
+}
+
+.mission-sheet-legend {
+  margin: 0;
+  text-align: center;
+  font-size: var(--font-size-footnote);
+  color: var(--color-text-secondary);
+}
+
+/* The start button stays reachable while the article list scrolls */
+.mission-sheet-cta {
+  position: sticky;
+  bottom: calc(-1 * var(--space-16));
+  padding-block: var(--space-8) var(--space-4);
+  background: var(--color-card-background);
+}

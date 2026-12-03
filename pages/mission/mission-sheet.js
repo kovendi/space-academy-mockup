@@ -1,0 +1,159 @@
+// Mission page: bottom sheet with the details of one level (stats, warnings, related articles,
+// start button). Adds showQuizSheet to window.missionSections.
+
+window.missionSections = window.missionSections || {};
+
+(function () {
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function fill(template, values) {
+    return Object.keys(values).reduce((text, key) => text.replace(`{${key}}`, values[key]), template);
+  }
+
+  function soon() {
+    window.toastModule.showToast({ message: window.i18n.t("mission.coming_soon"), icon: "info" });
+  }
+
+  function renderStars(quiz) {
+    const row = el("div", "mission-sheet-stars");
+    row.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < window.missionLogic.MAX_STARS; i += 1) {
+      const star = window.iconModule.renderIcon("star-filled");
+      star.classList.add("mission-star");
+      if (i < quiz.stars) star.classList.add("mission-star--lit");
+      row.appendChild(star);
+    }
+    return row;
+  }
+
+  function renderHero(quiz, world) {
+    const t = window.i18n.t;
+    const hero = el("div", "mission-sheet-hero");
+    hero.style.setProperty("--tone", `var(--chart-${world.track.tone})`);
+    const badge = el("span", "mission-sheet-level", String(quiz.level));
+    if (quiz.state === "locked") badge.replaceChildren(window.iconModule.renderIcon("lock"));
+    const text = el("div", "mission-sheet-hero-text");
+    text.append(el("span", "mission-sheet-track", world.track.name), el("p", "mission-sheet-hint", quiz.hint));
+    const result = quiz.attempts.used > 0
+      ? fill(t("mission.sheet_best"), { correct: quiz.best, total: quiz.questions })
+      : t("mission.sheet_new");
+    const side = el("div", "mission-sheet-side");
+    side.append(badge, renderStars(quiz));
+    hero.append(side, text);
+    hero.appendChild(el("p", "mission-sheet-result", quiz.state === "locked" ? t("mission.sheet_locked") : result));
+    return hero;
+  }
+
+  function stat(icon, value, label) {
+    const item = el("div", "mission-sheet-stat");
+    const head = el("div", "mission-sheet-stat-value");
+    head.append(window.iconModule.renderIcon(icon), el("span", "", value));
+    item.append(head, el("span", "mission-sheet-stat-label", label));
+    return item;
+  }
+
+  function renderStats(quiz) {
+    const t = window.i18n.t;
+    const row = el("div", "mission-sheet-stats");
+    row.appendChild(stat("chat-outline", quiz.questions, t("mission.sheet_questions")));
+    row.appendChild(stat("bolt", fill(t("mission.sheet_tries_left"), { left: quiz.triesLeft, max: quiz.attempts.max }), t("mission.sheet_tries")));
+    if (quiz.timeLimit > 0) row.appendChild(stat("clock", fill(t("mission.sheet_minutes"), { n: quiz.timeLimit }), t("mission.sheet_time")));
+    row.appendChild(stat("star", `+${quiz.points}`, t("mission.sheet_reward")));
+    return row;
+  }
+
+  function renderWarning(quiz) {
+    const t = window.i18n.t;
+    let key = null;
+    if (quiz.boss && quiz.triesLeft > 0) key = quiz.articles.length ? "mission.sheet_warn_single_articles" : "mission.sheet_warn_single";
+    else if (quiz.triesLeft === 1 && quiz.attempts.max > 1) key = "mission.sheet_warn_last";
+    if (!key || quiz.state === "locked") return null;
+    return window.bannerModule.renderBanner({ text: t(key), variant: "warning", icon: "exclamationmark-circle" });
+  }
+
+  function articleStatus(article) {
+    const t = window.i18n.t;
+    if (article.read) return { text: t("mission.article_read"), icon: "check", cls: "mission-article--read" };
+    const minutes = fill(t("mission.article_minutes"), { n: article.minutes });
+    if (article.progress > 0) return { text: `${fill(t("mission.article_progress"), { n: article.progress })} · ${minutes}`, icon: "book", cls: "" };
+    return { text: minutes, icon: "book", cls: "" };
+  }
+
+  function renderArticle(article) {
+    const status = articleStatus(article);
+    const row = el("button", `mission-article ${status.cls}`);
+    row.type = "button";
+    const icon = el("span", "mission-article-icon");
+    icon.appendChild(window.iconModule.renderIcon(status.icon));
+    const text = el("span", "mission-article-text");
+    text.append(el("span", "mission-article-title", article.title), el("span", "mission-article-meta", status.text));
+    row.append(icon, text, window.iconModule.renderIcon("chevron-right"));
+    row.addEventListener("click", soon);
+    return row;
+  }
+
+  function renderArticles(quiz) {
+    if (!quiz.articles.length) return null;
+    const t = window.i18n.t;
+    const read = quiz.articles.filter((a) => a.read).length;
+    const box = el("section", "mission-sheet-articles");
+    const head = el("div", "mission-sheet-articles-head");
+    head.append(el("h3", "mission-sheet-articles-title", t("mission.sheet_articles")), el("span", "mission-sheet-articles-count", fill(t("mission.sheet_articles_count"), { read, total: quiz.articles.length })));
+    box.appendChild(head);
+    quiz.articles.forEach((a) => box.appendChild(renderArticle(a)));
+    return box;
+  }
+
+  function renderCta(quiz, close) {
+    const t = window.i18n.t;
+    const cta = el("div", "mission-sheet-cta");
+    let label = t("mission.cta_start");
+    let variant = "primary";
+    let disabled = false;
+    if (quiz.state === "locked") {
+      label = fill(t("mission.opens_in"), { n: quiz.opensInDays });
+      disabled = true;
+    } else if (quiz.state === "done" && quiz.triesLeft === 0) {
+      label = t("mission.cta_spent");
+      disabled = true;
+    } else if (quiz.state === "done") {
+      label = quiz.canRetry ? t("mission.cta_retry") : t("mission.cta_replay");
+      variant = quiz.canRetry ? "primary" : "secondary";
+    }
+    const icon = disabled ? null : window.iconModule.renderIcon("rocket");
+    cta.appendChild(window.buttonModule.renderButton({
+      label,
+      variant,
+      disabled,
+      iconNode: icon,
+      onClick: () => {
+        close();
+        soon();
+      },
+    }));
+    return cta;
+  }
+
+  function showQuizSheet(quiz, world) {
+    const content = el("div", "mission-sheet");
+    const holder = { close: () => {} };
+    content.appendChild(renderHero(quiz, world));
+    content.appendChild(renderStats(quiz));
+    const warning = renderWarning(quiz);
+    if (warning) content.appendChild(warning);
+    const articles = renderArticles(quiz);
+    if (articles) content.appendChild(articles);
+    if (quiz.state !== "locked") content.appendChild(el("p", "mission-sheet-legend", window.i18n.t("mission.sheet_legend")));
+    content.appendChild(renderCta(quiz, () => holder.close()));
+    const sheet = window.bottomSheetModule.showBottomSheet({ title: quiz.title, content });
+    holder.close = sheet.close;
+    return sheet;
+  }
+
+  window.missionSections.showQuizSheet = showQuizSheet;
+})();

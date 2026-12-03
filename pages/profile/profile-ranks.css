@@ -1,0 +1,81 @@
+.profile-ranks {
+  display: flex;
+  gap: var(--space-10);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: var(--space-4);
+  scrollbar-width: none;
+}
+
+.profile-ranks::-webkit-scrollbar {
+  display: none;
+}
+
+.profile-rank-tile {
+  flex: 0 0 var(--rank-tile-width);
+  scroll-snap-align: start;
+  min-height: var(--tap-min);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-12);
+  text-align: left;
+  background: var(--color-card-background);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text-main);
+  transition: transform var(--duration-fast) var(--ease-ios),
+    background-color var(--duration-fast) var(--ease-ios);
+}
+
+.profile-rank-tile--lead {
+  border-color: var(--color-primary);
+}
+
+.profile-rank-tile:active {
+  transform: scale(var(--press-scale));
+}
+
+@media (hover: hover) {
+  .profile-rank-tile:hover {
+    background: var(--color-hover);
+  }
+}
+
+.profile-rank-label {
+  font-size: var(--font-size-caption1);
+  color: var(--color-text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profile-rank-place {
+  font-size: var(--font-size-title2);
+  font-weight: 800;
+}
+
+.profile-rank-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-footnote);
+  color: var(--color-text-secondary);
+}
+
+.profile-rank-trend--up {
+  color: var(--color-positive);
+}
+
+.profile-rank-trend--down {
+  color: var(--color-negative);
+}
+
+.profile-rank-trend svg {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}

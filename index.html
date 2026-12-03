@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Space Academy mockup</title>
+  <link rel="stylesheet" href="global.css" />
+  <link rel="stylesheet" href="modules/drag-scroll/drag-scroll.css" />
+  <script src="modules/drag-scroll/drag-scroll.js"></script>
+  <link rel="stylesheet" href="modules/icon/icon.css" />
+  <link rel="stylesheet" href="modules/button/button.css" />
+  <link rel="stylesheet" href="modules/text-button/text-button.css" />
+  <link rel="stylesheet" href="modules/motion/motion.css" />
+  <link rel="stylesheet" href="modules/overlay/overlay.css" />
+  <link rel="stylesheet" href="modules/bottom-sheet/bottom-sheet.css" />
+  <link rel="stylesheet" href="modules/toast/toast.css" />
+  <link rel="stylesheet" href="modules/pwa/pwa.css" />
+  <link rel="stylesheet" href="index.css" />
+  <script src="modules/theme/theme.js"></script>
+  <script>window.theme.initTheme();</script>
+  <script src="modules/pwa/pwa.js"></script>
+  <script>window.pwaModule.init();</script>
+</head>
+<body>
+  <div id="screen-content">
+    <main class="landing-page">
+      <header class="landing-header">
+        <h1 class="landing-title" data-i18n="app.name"></h1>
+        <p class="landing-subtitle"><span data-i18n="index.subtitle"></span> <span id="landing-version" class="landing-version"></span></p>
+        <a class="landing-cta" href="pages/login/login.html" data-i18n="index.try_app"></a>
+      </header>
+
+      <div id="pwa-install" class="landing-pwa"></div>
+
+      <!-- One tile per screen. Add every new page here (and its states below). -->
+      <section class="landing-section">
+        <h2 class="landing-section-title" data-i18n="index.group_start"></h2>
+        <div class="landing-grid">
+          <a class="landing-tile" href="pages/login/login.html" data-i18n="login.title"></a>
+          <a class="landing-tile" href="pages/home/home.html" data-i18n="nav.home"></a>
+          <a class="landing-tile" href="pages/knowledge/knowledge.html" data-i18n="nav.knowledge"></a>
+          <a class="landing-tile" href="pages/mission/mission.html" data-i18n="nav.mission"></a>
+          <a class="landing-tile" href="pages/crew/crew.html" data-i18n="nav.crew"></a>
+          <a class="landing-tile" href="pages/profile/profile.html" data-i18n="nav.profile"></a>
+          <a class="landing-tile" href="pages/notifications/notifications.html" data-i18n="notifications.title"></a>
+          <a class="landing-tile" href="pages/menu/menu.html" data-i18n="menu.title"></a>
+          <a class="landing-tile" href="pages/settings/settings.html" data-i18n="settings.title"></a>
+        </div>
+      </section>
+
+      <!-- States: one row per screen that loads data, chips for slow / error / empty. -->
+      <section class="landing-section">
+        <h2 class="landing-section-title" data-i18n="index.group_states"></h2>
+        <div class="landing-card landing-card-rows">
+          <div class="landing-row">
+            <span class="landing-row-label" data-i18n="nav.home"></span>
+            <span class="landing-chips">
+              <a class="landing-chip" href="pages/home/home.html?mock=slow" data-i18n="index.chip_slow"></a>
+              <a class="landing-chip" href="pages/home/home.html?mock=error" data-i18n="index.chip_error"></a>
+              <a class="landing-chip" href="pages/home/home.html?mock=empty" data-i18n="index.chip_empty"></a>
+            </span>
+          </div>
+          <div class="landing-row">
+            <span class="landing-row-label" data-i18n="nav.knowledge"></span>
+            <span class="landing-chips">
+              <a class="landing-chip" href="pages/knowledge/knowledge.html?mock=slow" data-i18n="index.chip_slow"></a>
+              <a class="landing-chip" href="pages/knowledge/knowledge.html?mock=error" data-i18n="index.chip_error"></a>
+              <a class="landing-chip" href="pages/knowledge/knowledge.html?mock=empty" data-i18n="index.chip_empty"></a>
+            </span>
+          </div>
+          <div class="landing-row">
+            <span class="landing-row-label" data-i18n="nav.mission"></span>
+            <span class="landing-chips">
+              <a class="landing-chip" href="pages/mission/mission.html?mock=slow" data-i18n="index.chip_slow"></a>
+              <a class="landing-chip" href="pages/mission/mission.html?mock=error" data-i18n="index.chip_error"></a>
+              <a class="landing-chip" href="pages/mission/mission.html?mock=empty" data-i18n="index.chip_empty"></a>
+            </span>
+          </div>
+          <div class="landing-row">
+            <span class="landing-row-label" data-i18n="nav.profile"></span>
+            <span class="landing-chips">
+              <a class="landing-chip" href="pages/profile/profile.html?mock=slow" data-i18n="index.chip_slow"></a>
+              <a class="landing-chip" href="pages/profile/profile.html?mock=error" data-i18n="index.chip_error"></a>
+              <a class="landing-chip" href="pages/profile/profile.html?mock=empty" data-i18n="index.chip_empty"></a>
+            </span>
+          </div>
+          <div class="landing-row">
+            <span class="landing-row-label" data-i18n="notifications.title"></span>
+            <span class="landing-chips">
+              <a class="landing-chip" href="pages/notifications/notifications.html?mock=empty" data-i18n="index.chip_empty"></a>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-section">
+        <h2 class="landing-section-title" data-i18n="index.group_meta"></h2>
+        <div class="landing-grid">
+          <a class="landing-tile" href="pages/style-guide/style-guide.html" data-i18n="index.style_guide"></a>
+          <a class="landing-tile" href="pages/update-history/update-history.html" data-i18n="index.update_history"></a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="version.js"></script>
+  <script src="locales/hu.js"></script>
+  <script src="locales/hu-app.js"></script>
+  <script src="locales/hu-pwa.js"></script>
+  <script src="locales/en.js"></script>
+  <script src="locales/en-app.js"></script>
+  <script src="locales/en-pwa.js"></script>
+  <script src="modules/i18n/i18n.js"></script>
+  <script src="modules/icon/icon.js"></script>
+  <script src="modules/motion/motion.js"></script>
+  <script src="modules/overlay/overlay.js"></script>
+  <script src="modules/button/button.js"></script>
+  <script src="modules/text-button/text-button.js"></script>
+  <script src="modules/toast/toast.js"></script>
+  <script src="modules/bottom-sheet/bottom-sheet.js"></script>
+  <script src="modules/pwa/pwa-install.js"></script>
+  <script>
+    window.i18n.initI18n();
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      el.textContent = window.i18n.t(el.dataset.i18n);
+    });
+    document.getElementById("landing-version").textContent = window.APP_VERSION;
+    window.pwaInstallModule.renderInstallCard(document.getElementById("pwa-install"));
+  </script>
+</body>
+</html>

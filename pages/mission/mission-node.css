@@ -1,0 +1,412 @@
+/* Level node: a glossy planet button on the road, label beside it, stars below. */
+.mission-node {
+  --size: var(--mission-node);
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1px);
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+}
+
+.mission-node--boss {
+  --size: var(--mission-node-boss);
+}
+
+.mission-node--current {
+  --size: calc(var(--mission-node) * 1.15);
+}
+
+.mission-node--current.mission-node--boss {
+  --size: calc(var(--mission-node-boss) * 1.1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mission-node {
+    animation: mission-pop var(--duration-slow) var(--ease-ios) backwards;
+    animation-delay: calc(min(var(--i), 8) * var(--stagger-step));
+  }
+}
+
+.mission-node-btn {
+  appearance: none;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-round);
+  background: none;
+  color: var(--color-on-accent);
+  transition: transform var(--duration-fast) var(--ease-ios);
+}
+
+.mission-node-btn:active {
+  transform: translateY(var(--space-2)) scale(var(--press-scale));
+}
+
+@media (hover: hover) {
+  .mission-node-btn:hover {
+    transform: scale(1.06);
+  }
+}
+
+.mission-node-core {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-round);
+  background: radial-gradient(circle at 32% 26%, color-mix(in srgb, var(--tone) 40%, var(--color-text-main)), var(--tone) 52%, color-mix(in srgb, var(--tone) 62%, var(--color-brand-deep)) 100%);
+  box-shadow:
+    0 var(--space-4) 0 color-mix(in srgb, var(--tone) 38%, var(--color-brand-deep)),
+    0 var(--space-8) var(--space-16) color-mix(in srgb, var(--tone) 35%, transparent),
+    inset 0 var(--space-2) 0 color-mix(in srgb, var(--color-text-main) 45%, transparent);
+}
+
+/* Gloss highlight */
+.mission-node-core::after {
+  content: "";
+  position: absolute;
+  top: 8%;
+  left: 18%;
+  width: 40%;
+  height: 22%;
+  border-radius: var(--radius-round);
+  background: color-mix(in srgb, var(--color-text-main) 38%, transparent);
+  transform: rotate(-24deg);
+}
+
+.mission-node-num {
+  position: relative;
+  font-size: var(--font-size-title2);
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 var(--space-1) 0 color-mix(in srgb, var(--color-text-main) 40%, transparent);
+}
+
+.mission-node--current .mission-node-num {
+  font-size: var(--font-size-large-title);
+}
+
+/* Current: lime ring, soft glow and a ring that keeps pulsing outwards */
+.mission-node--current .mission-node-core {
+  box-shadow:
+    0 var(--space-4) 0 color-mix(in srgb, var(--tone) 38%, var(--color-brand-deep)),
+    0 0 0 var(--space-4) var(--color-highlight),
+    0 0 var(--space-24) color-mix(in srgb, var(--color-highlight) 65%, transparent),
+    inset 0 var(--space-2) 0 color-mix(in srgb, var(--color-text-main) 45%, transparent);
+}
+
+.mission-node--current .mission-node-btn::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--space-4));
+  border-radius: var(--radius-round);
+  border: var(--space-2) solid var(--color-highlight);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mission-node--current .mission-node-btn::after {
+    animation: mission-pulse var(--duration-live-pulse) var(--ease-out) infinite;
+  }
+}
+
+@keyframes mission-pulse {
+  from { transform: scale(1); opacity: 0.9; }
+  to { transform: scale(1.5); opacity: 0; }
+}
+
+/* Locked: a dull planet with a padlock */
+.mission-node--locked .mission-node-btn {
+  color: var(--color-text-secondary);
+}
+
+.mission-node--locked .mission-node-core {
+  background: radial-gradient(circle at 32% 26%, color-mix(in srgb, var(--color-text-secondary) 40%, var(--color-brand-surface)), var(--color-brand-surface) 70%);
+  box-shadow:
+    0 var(--space-4) 0 var(--color-brand-deep),
+    inset 0 var(--space-2) 0 color-mix(in srgb, var(--color-text-main) 14%, transparent);
+}
+
+.mission-node--locked .mission-node-core::after {
+  opacity: 0.4;
+}
+
+.mission-node-lock {
+  position: relative;
+  width: var(--icon-2xl);
+  height: var(--icon-2xl);
+}
+
+/* Boss (single-try quiz): bigger, gold ring and a shield badge */
+.mission-node--boss .mission-node-btn::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--space-6));
+  border-radius: var(--radius-round);
+  border: var(--space-2) solid var(--chart-6);
+  box-shadow: 0 0 var(--space-16) color-mix(in srgb, var(--chart-6) 50%, transparent);
+  pointer-events: none;
+}
+
+.mission-node--boss.mission-node--locked .mission-node-btn::before {
+  border-color: var(--color-text-secondary);
+  box-shadow: none;
+  opacity: 0.6;
+}
+
+.mission-node-badge {
+  position: absolute;
+  top: calc(-1 * var(--space-6));
+  right: calc(-1 * var(--space-6));
+  display: grid;
+  place-items: center;
+  width: var(--mission-badge);
+  height: var(--mission-badge);
+  border-radius: var(--radius-round);
+  background: var(--chart-6);
+  color: var(--color-on-accent);
+  box-shadow: var(--shadow-card);
+}
+
+.mission-node-badge .icon {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+
+/* Done: green check badge. Still to do (open): dashed ring, so progress reads at a glance */
+.mission-node-done {
+  position: absolute;
+  top: calc(-1 * var(--space-4));
+  left: calc(-1 * var(--space-4));
+  display: grid;
+  place-items: center;
+  width: var(--mission-badge);
+  height: var(--mission-badge);
+  border-radius: var(--radius-round);
+  background: var(--color-positive);
+  color: var(--color-on-accent);
+  box-shadow: var(--shadow-card);
+}
+
+.mission-node-done .icon {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+
+.mission-node--open .mission-node-btn::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--space-6));
+  border-radius: var(--radius-round);
+  border: var(--space-2) dashed color-mix(in srgb, var(--tone) 80%, transparent);
+  pointer-events: none;
+}
+
+.mission-node--open .mission-node-core {
+  filter: saturate(0.7) brightness(0.85);
+}
+
+.mission-world--current {
+  border-color: var(--color-highlight);
+}
+
+/* Stars under the node, the middle one raised like a small arc */
+.mission-node-stars {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-10);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.mission-star {
+  width: var(--mission-star);
+  height: var(--mission-star);
+  color: color-mix(in srgb, var(--color-text-secondary) 40%, transparent);
+}
+
+.mission-star--lit {
+  color: var(--chart-6);
+  filter: drop-shadow(0 0 var(--space-4) color-mix(in srgb, var(--chart-6) 70%, transparent));
+}
+
+.mission-node-stars .mission-star:nth-child(2) {
+  margin-top: calc(-1 * var(--space-4));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mission-node-stars .mission-star--lit {
+    animation: mission-star-pop var(--duration-slow) var(--ease-ios) backwards;
+    animation-delay: calc(var(--duration-base) + var(--s) * var(--stagger-step));
+  }
+}
+
+@keyframes mission-star-pop {
+  from { transform: scale(0) rotate(-40deg); }
+  70% { transform: scale(1.35) rotate(8deg); }
+}
+
+/* Label: opposite the nearer map edge so it always has room */
+.mission-node-label {
+  position: absolute;
+  top: 50%;
+  width: var(--mission-label-width);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.mission-node--label-left .mission-node-label {
+  right: calc(100% + var(--space-12));
+  align-items: flex-end;
+  text-align: right;
+}
+
+.mission-node--label-right .mission-node-label {
+  left: calc(100% + var(--space-12));
+  align-items: flex-start;
+  text-align: left;
+}
+
+.mission-node-title {
+  margin: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  font-size: var(--font-size-subheadline);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--color-text-main);
+  text-shadow: 0 var(--space-1) var(--space-4) var(--color-brand-deep);
+}
+
+.mission-node--locked .mission-node-title {
+  color: var(--color-text-secondary);
+}
+
+.mission-node-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  font-size: var(--font-size-caption1);
+  color: var(--color-text-secondary);
+}
+
+.mission-node--label-left .mission-node-meta {
+  justify-content: flex-end;
+}
+
+.mission-node-meta--locked {
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.mission-node-meta .icon {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+
+.mission-node-result {
+  font-weight: 700;
+  color: var(--color-positive);
+}
+
+.mission-node-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 700;
+  color: var(--chart-6);
+}
+
+.mission-node-tag .icon {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+
+/* "Go!" bubble above the current level and the player's avatar beside it */
+.mission-node-bubble {
+  position: absolute;
+  bottom: calc(100% + var(--space-10));
+  left: 50%;
+  padding: var(--space-4) var(--space-12);
+  border-radius: var(--radius-pill);
+  background: var(--color-highlight);
+  color: var(--color-on-accent);
+  font-size: var(--font-size-footnote);
+  font-weight: 900;
+  white-space: nowrap;
+  box-shadow: var(--shadow-floating);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.mission-node-bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: calc(-1 * var(--space-6));
+  border: var(--space-6) solid transparent;
+  border-top-color: var(--color-highlight);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mission-node-bubble {
+    animation: mission-bounce var(--duration-pulse) var(--ease-in-out) infinite alternate;
+  }
+}
+
+@keyframes mission-bounce {
+  from { transform: translate(-50%, 0); }
+  to { transform: translate(-50%, calc(-1 * var(--space-6))); }
+}
+
+.mission-avatar {
+  position: absolute;
+  top: calc(-1 * var(--space-8));
+  display: grid;
+  place-items: center;
+  width: var(--mission-avatar);
+  height: var(--mission-avatar);
+  border-radius: var(--radius-round);
+  border: var(--space-2) solid var(--color-text-main);
+  font-size: var(--font-size-title3);
+  box-shadow: var(--shadow-floating);
+  pointer-events: none;
+}
+
+.mission-node--label-left .mission-avatar {
+  left: calc(100% - var(--space-4));
+}
+
+.mission-node--label-right .mission-avatar {
+  right: calc(100% - var(--space-4));
+}
+
+.mission-avatar--nebula { background: var(--gradient-avatar-nebula); }
+.mission-avatar--aurora { background: var(--gradient-avatar-aurora); }
+.mission-avatar--sunset { background: var(--gradient-avatar-sunset); }
+.mission-avatar--void { background: var(--gradient-avatar-void); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mission-avatar {
+    animation: mission-hover var(--duration-live-pulse) var(--ease-in-out) infinite alternate;
+  }
+}
+
+@keyframes mission-hover {
+  to { transform: translateY(calc(-1 * var(--space-4))); }
+}

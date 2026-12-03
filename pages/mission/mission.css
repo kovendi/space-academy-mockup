@@ -1,0 +1,147 @@
+#screen-content {
+  height: 100%;
+  overflow-x: clip;
+}
+
+/* Bottom nav pinning: the content above it fills the remaining height. */
+.mission-page {
+  container: page / inline-size;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.mission-content {
+  flex: 1;
+}
+
+.mission-feed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  max-width: var(--mission-map-max-width);
+  margin-inline: auto;
+  padding-bottom: var(--space-16);
+}
+
+/* Tablet and wider: stretch the map so the road uses the whole width */
+@container page (min-width: 640px) {
+  .mission-feed {
+    --mission-label-width: var(--mission-label-width-wide);
+    max-width: var(--mission-map-max-width-wide);
+  }
+}
+
+.mission-feed > * {
+  margin-inline: var(--page-gutter);
+}
+
+/* Sticky progress strip right under the app bar (--mission-appbar-h is set from its real height) */
+.mission-top {
+  position: sticky;
+  top: var(--mission-appbar-h, 0);
+  z-index: var(--z-sticky);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.mission-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  min-height: var(--mission-hud-height);
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-12);
+  border-radius: var(--radius-pill);
+  background: var(--color-glass);
+  -webkit-backdrop-filter: var(--backdrop-blur);
+  backdrop-filter: var(--backdrop-blur);
+  border: var(--space-1) solid var(--color-glass-border);
+  box-shadow: var(--shadow-floating);
+}
+
+.mission-chips {
+  display: flex;
+  align-items: center;
+  gap: var(--space-14);
+  min-width: 0;
+}
+
+.mission-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-size: var(--font-size-callout);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-main);
+}
+
+.mission-chip .icon {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+
+.mission-chip--streak .icon {
+  color: var(--chart-6);
+}
+
+.mission-chip--done .icon {
+  color: var(--color-positive);
+}
+
+.mission-chip--stars .icon {
+  color: var(--chart-6);
+}
+
+.mission-jump {
+  appearance: none;
+  border: 0;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  border-radius: var(--radius-round);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--duration-fast) var(--ease-ios), opacity var(--duration-fast) var(--ease-ios);
+}
+
+.mission-jump .icon {
+  transition: transform var(--duration-base) var(--ease-ios);
+}
+
+.mission-jump:active {
+  transform: scale(var(--press-scale));
+  opacity: var(--press-opacity);
+}
+
+@media (hover: hover) {
+  .mission-jump:hover {
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mission-jump .icon {
+    animation: mission-jump-float var(--duration-live-pulse) var(--ease-in-out) infinite alternate;
+  }
+}
+
+@keyframes mission-jump-float {
+  from { transform: translateY(var(--space-1)); }
+  to { transform: translateY(calc(-1 * var(--space-2))); }
+}
+
+.mission-skeleton-hud {
+  height: var(--mission-hud-height);
+  border-radius: var(--radius-pill);
+}
+
+.mission-skeleton-map {
+  height: 520px;
+  border-radius: var(--radius-xl);
+}
