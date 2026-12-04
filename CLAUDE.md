@@ -93,6 +93,10 @@ Optional chart modules (`chart`, `sparkline`, `bar-chart`) are in `~/.claude/ski
 
 Before starting any page, feature or phase, read the relevant requirements (`./docs/`, see the index in the App section). When a requirement affects the design and is not recorded yet, add it to a short digest in the docs folder in the same task. Open questions for the client go into a questions file there, each with the source and a working hypothesis.
 
+### Background videos (Blender): camera far away
+
+Always frame a wide establishing shot: figures fill only about 10-15% of the frame height, camera 12-15 m from the action (lens 26 mm), the whole room visible. The user has asked for this repeatedly; "too close" is the recurring mistake. Enlarge the set (walls, floor, ceiling) instead of moving the camera in, and check with `look(mode="camera")` before rendering. Full pipeline: `docs/background-animation.md`.
+
 ### Efficient workflow
 
 When starting a new page/element, do the module-existence check (`modules/`) and any new-string i18n additions together in one batch of tool calls rather than as separate round trips later in the task.

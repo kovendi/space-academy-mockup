@@ -128,34 +128,34 @@ def par(o, p):
 
 # ---------------------------------------------------------------- cabin
 YB = 4.0  # back wall plane
-box("Floor", (0, -2.5, -0.05), (17, 14, 0.1), "floor")
-for i in range(-10, 11):
-    box(f"GrateX{i}", (i * 0.8, -2.5, 0.005), (0.03, 13.6, 0.01), "dark")
-for j in range(-8, 4):
-    box(f"GrateY{j}", (0, j * 1.6 + 0.5, 0.005), (16.6, 0.03, 0.01), "dark")
+box("Floor", (0, -7, -0.05), (31, 24, 0.1), "floor")
+for i in range(-18, 19):
+    box(f"GrateX{i}", (i * 0.8, -7, 0.005), (0.03, 23.6, 0.01), "dark")
+for j in range(-14, 4):
+    box(f"GrateY{j}", (0, j * 1.6 + 0.5, 0.005), (30.6, 0.03, 0.01), "dark")
 for x in (-2.7, 2.7):
-    box(f"Guide{x}", (x, -2.5, 0.012), (0.07, 12, 0.012), "strip")
-box("Ceil", (0, -2.5, 6.0), (17, 14, 0.1), "panel")
-for x in (-8.3, 8.3):
-    box(f"Side{x}", (x, -2.5, 3.0), (0.2, 14, 6.0), "wall")
-wall = box("Wall", (0, YB, 3.0), (17, 0.3, 6.0), "wall")
-cut = box("Cut", (0.3, YB, 2.9), (5.2, 1.0, 2.4), "dark")
+    box(f"Guide{x}", (x, -6, 0.012), (0.09, 19, 0.012), "strip")
+box("Ceil", (0, -7, 9.0), (31, 24, 0.1), "panel")
+for x in (-15, 15):
+    box(f"Side{x}", (x, -7, 4.5), (0.2, 24, 9.0), "wall")
+wall = box("Wall", (0, YB, 4.5), (31, 0.3, 9.0), "wall")
+cut = box("Cut", (0.3, YB, 3.4), (7.2, 1.0, 3.4), "dark")
 bm = wall.modifiers.new("win", "BOOLEAN")
 bm.object = cut
 bm.operation = "DIFFERENCE"
 bpy.context.view_layer.objects.active = wall
 bpy.ops.object.modifier_apply(modifier="win")
 bpy.data.objects.remove(cut, do_unlink=True)
-for ix in range(-10, 10):
-    for iz in range(0, 3):
+for ix in range(-19, 19):
+    for iz in range(0, 5):
         cx, cz = ix * 0.82 + 0.4, 0.95 + iz * 1.9
-        if abs(cx - 0.3) < 3.0 and 1.5 < cz < 4.4:
+        if abs(cx - 0.3) < 4.1 and 1.5 < cz < 5.3:
             continue
         box(f"P{ix}_{iz}", (cx, YB - 0.17, cz), (0.78, 0.04, 1.8), "panel")
 # window frame
-for nm, loc, sz in (("FT", (0.3, YB - 0.1, 4.2), (5.5, 0.18, 0.18)), ("FB", (0.3, YB - 0.1, 1.6), (5.5, 0.18, 0.18)),
-                    ("FL", (-2.4, YB - 0.1, 2.9), (0.18, 0.18, 2.8)), ("FR", (3.0, YB - 0.1, 2.9), (0.18, 0.18, 2.8)),
-                    ("FM", (0.3, YB - 0.1, 2.9), (0.1, 0.12, 2.6))):
+for nm, loc, sz in (("FT", (0.3, YB - 0.1, 5.1), (7.6, 0.2, 0.2)), ("FB", (0.3, YB - 0.1, 1.7), (7.6, 0.2, 0.2)),
+                    ("FL", (-3.5, YB - 0.1, 3.4), (0.2, 0.2, 3.6)), ("FR", (4.1, YB - 0.1, 3.4), (0.2, 0.2, 3.6)),
+                    ("FM", (0.3, YB - 0.1, 3.4), (0.12, 0.14, 3.4))):
     box(nm, loc, sz, "plate")
 # Earth behind the window: 6-fold symmetric land pattern, so a 60 degree turn loops
 EC = Vector((0.3, 26.0, -5.5))
@@ -185,22 +185,25 @@ box("ConsoleTop", (-4.9, 2.95, 1.1), (3.0, 0.5, 0.06), "panel", rot=(0.35, 0, 0)
 for i in range(3):
     box(f"Screen{i}", (-5.9 + i * 1.0, 3.35, 2.1), (0.85, 0.05, 0.55), "screen")
 leds = [sph(f"Led{i}", (-5.9 + i * 0.22, 2.78, 1.12), 0.025, ["ledg", "ledb", "ledo"][i % 3], seg=8) for i in range(10)]
+box("Console2", (-10.5, 3.1, 0.5), (3.0, 0.9, 1.0), "plate")
+for i in range(3):
+    box(f"Screen2{i}", (-11.5 + i * 1.0, 3.35, 2.1), (0.85, 0.05, 0.55), "screen")
 cyl("Patch", (-2.9, YB - 0.2, 3.4), 0.3, 0.03, "accent", rot=(math.pi / 2, 0, 0), verts=32)
 # right: lockers, crate, plant
-for i in range(5):
-    box(f"Locker{i}", (4.6 + i * 0.85, 3.45, 1.0), (0.8, 0.5, 2.0), "plate")
-    box(f"LockerSlot{i}", (4.6 + i * 0.85, 3.19, 1.5), (0.5, 0.02, 0.05), "dark")
+for i in range(9):
+    box(f"Locker{i}", (6.0 + i * 0.85, 3.45, 1.0), (0.8, 0.5, 2.0), "plate")
+    box(f"LockerSlot{i}", (6.0 + i * 0.85, 3.19, 1.5), (0.5, 0.02, 0.05), "dark")
 box("Crate", (4.2, 2.1, 0.3), (0.9, 0.7, 0.6), "accent")
 box("Crate2", (4.3, 2.1, 0.8), (0.6, 0.6, 0.4), "panel")
 cyl("Pot", (-2.8, 2.4, 0.25), 0.22, 0.5, "pot")
 leaves = [sph(f"Leaf{i}", (-2.8 + 0.12 * math.cos(i * 1.9), 2.4 + 0.12 * math.sin(i * 1.9), 0.75 + 0.1 * i), 0.18, "leaf", (1, 1, 0.7), seg=12) for i in range(5)]
-for k, z in enumerate((5.1, 5.4)):
-    cyl(f"Pipe{k}", (0, YB - 0.4, z), 0.09, 17, "pipe", rot=(0, math.pi / 2, 0))
-    for ix in range(-10, 11):
+for k, z in enumerate((7.6, 8.0)):
+    cyl(f"Pipe{k}", (0, YB - 0.4, z), 0.12, 31, "pipe", rot=(0, math.pi / 2, 0))
+    for ix in range(-18, 19):
         cyl(f"Band{k}{ix}", (ix * 0.8, YB - 0.4, z), 0.11, 0.07, "accent" if ix % 2 else "dark", rot=(0, math.pi / 2, 0))
 motes = [sph(f"Mote{i}", (0, 0, 0), 0.012, "mote", seg=6) for i in range(26)]
 mote_rng = random.Random(3)
-mote_def = [(mote_rng.uniform(-5, 5), mote_rng.uniform(-2, 3), mote_rng.uniform(0.6, 4.0), mote_rng.randint(1, 2), mote_rng.uniform(0, 6.28), mote_rng.uniform(0.05, 0.25)) for _ in motes]
+mote_def = [(mote_rng.uniform(-6, 6), mote_rng.uniform(-3, 3), mote_rng.uniform(0.6, 5.0), mote_rng.randint(1, 2), mote_rng.uniform(0, 6.28), mote_rng.uniform(0.05, 0.25)) for _ in motes]
 
 # ---------------------------------------------------------------- astronaut
 root = bpy.data.objects.new("Astro", None)
@@ -245,7 +248,7 @@ def wrap(a):
 
 A = Vector((-1.2, 1.4, 0))
 B = Vector((0.1, -0.4, 0))
-CAMP = Vector((0, -7, 0))
+CAMP = Vector((0, -13, 0))
 TH_OUT = math.atan2(B.y - A.y, B.x - A.x)
 TH_CAM = -math.pi / 2
 TH_BACK = TH_OUT - math.pi
@@ -401,18 +404,18 @@ def light(name, kind, loc, energy, color, target=None, size=1.0, rot=None):
     return o
 
 
-light("Key", "AREA", (1.0, -2.5, 5.4), 650, (0.8, 0.88, 1.0), (0, 0.2, 1.0), 5)
-light("WindowGlow", "AREA", (0.3, 3.2, 2.9), 500, (0.35, 0.6, 1.0), size=4, rot=(math.radians(-90), 0, 0))
-light("Kicker", "AREA", (4.5, -1.0, 3.5), 500, (1.0, 0.65, 0.35), (0, 0.3, 1.2), 2)
+light("Key", "AREA", (1.0, -4.0, 8.0), 1500, (0.8, 0.88, 1.0), (0, 0.2, 1.0), 8)
+light("WindowGlow", "AREA", (0.3, 3.2, 3.4), 700, (0.35, 0.6, 1.0), size=5, rot=(math.radians(-90), 0, 0))
+light("Kicker", "AREA", (5.0, -1.0, 4.5), 700, (1.0, 0.65, 0.35), (0, 0.3, 1.2), 2)
 light("ConsoleGlow", "POINT", (-4.9, 2.4, 1.6), 150, (0.3, 0.8, 1.0))
 cd = bpy.data.cameras.new("CW_Cam")
 cd.lens = 26
 cam = bpy.data.objects.new("CW_Cam", cd)
 coll.objects.link(cam)
-tgt = Vector((0, 0.6, 1.45))
+tgt = Vector((0, 0.6, 1.9))
 for g in range(FR):
     t = 2 * math.pi * g / FR
-    cam.location = (0.12 * math.sin(t), -7.0, 2.2 + 0.03 * math.sin(2 * t))
+    cam.location = (0.2 * math.sin(t), -13.0, 2.8 + 0.04 * math.sin(2 * t))
     cam.rotation_euler = (tgt - Vector(cam.location)).to_track_quat("-Z", "Y").to_euler()
     cam.keyframe_insert("location", frame=g + 1)
     cam.keyframe_insert("rotation_euler", frame=g + 1)
