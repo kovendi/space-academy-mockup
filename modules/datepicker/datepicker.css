@@ -164,13 +164,13 @@
 @media (hover: hover) {
   .datepicker-day:hover:not(:disabled):not(.is-selected),
   .datepicker-nav-button:hover:not(:disabled) {
-    background: var(--color-hover);
+    background-image: linear-gradient(var(--color-hover), var(--color-hover));
   }
 }
 
 .datepicker-day:active:not(:disabled),
 .datepicker-nav-button:active:not(:disabled) {
-  background: var(--color-pressed);
+  background-image: linear-gradient(var(--color-pressed), var(--color-pressed));
   transform: scale(0.92);
 }
 

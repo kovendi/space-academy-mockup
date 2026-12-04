@@ -20,7 +20,7 @@ window.SEED_KNOWLEDGE = {
   ],
   articles: [
     { id: "k1", topic: "solar", track: "general", title: "Ismerd meg a Naprendszert", summary: "Nyolc bolygó, egy csillag és sok különleges szomszéd: így épül fel a kozmikus otthonunk.", minutes: 4, progress: 40, read: false, isNew: false, hasQuiz: true, points: 20 },
-    { id: "k2", topic: "solar", track: "general", title: "Üdv a Próbaévadban!", summary: "Így működik az évad: cikkek, kvízek és hat szakma.", minutes: 3, progress: 100, read: true, isNew: false, hasQuiz: false, points: 20 },
+    { id: "k2", topic: "solar", track: "general", title: "Üdv a Próbaévadban!", summary: "Így működik az évad: cikkek, kvízek és hat szakma.", minutes: 3, progress: 0, read: false, isNew: true, hasQuiz: false, points: 20 },
     { id: "k3", topic: "flight", track: "engineer", title: "Egy űrhajó mérnöki szemmel", summary: "Energia, hő, rezgés és tartalék rendszerek: mitől marad életben egy űrhajó a világűrben?", minutes: 5, progress: 0, read: false, isNew: true, hasQuiz: true, points: 30 },
     { id: "k4", topic: "flight", track: "pilot", title: "Pályán maradni: a pilóta kézikönyve", summary: "Miért nem esik le az űrállomás, hogyan marad egy műhold pályán, és mitől lesz biztonságos egy dokkolás?", minutes: 5, progress: 0, read: false, isNew: true, hasQuiz: true, points: 30 },
     { id: "k5", topic: "flight", track: "computer", title: "Informatikus: a kód az űrhajón", summary: "Hogyan irányítják a programok az űrhajót?", minutes: 3, progress: 0, read: false, isNew: true, hasQuiz: false, points: 20 },

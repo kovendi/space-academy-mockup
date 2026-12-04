@@ -70,13 +70,13 @@
 
 @media (hover: hover) {
   .bottom-sheet-close:hover {
-    background: var(--color-hover);
+    background-image: linear-gradient(var(--color-hover), var(--color-hover));
     color: var(--color-text-main);
   }
 }
 
 .bottom-sheet-close:active {
-  background: var(--color-pressed);
+  background-image: linear-gradient(var(--color-pressed), var(--color-pressed));
   transform: scale(0.9);
 }
 

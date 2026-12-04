@@ -1,0 +1,150 @@
+#screen-content {
+  height: 100%;
+  overflow-x: clip;
+}
+
+.article-page {
+  position: relative;
+  isolation: isolate;
+  container: page / inline-size;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.article-content {
+  flex: 1;
+  padding: var(--space-4) var(--page-gutter) var(--space-24);
+}
+
+/* Library video backdrop (same as the knowledge base). Heavier scrim than the list
+   page: the text is the star here, the video is only atmosphere. */
+.article-bg-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.article-bg {
+  position: sticky;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100dvh;
+  max-height: 100%;
+  object-fit: cover;
+}
+
+.article-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--color-background) 78%, transparent);
+  pointer-events: none;
+}
+
+.article-flow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+/* Reading sheet: one calm glass surface behind the whole text. */
+.article-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-16);
+  border-radius: var(--radius-xl);
+  background: color-mix(in srgb, var(--color-background) 82%, transparent);
+  backdrop-filter: var(--backdrop-blur);
+}
+
+.article-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.article-tags,
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: var(--font-size-footnote);
+  color: var(--color-text-secondary);
+}
+
+.article-topic {
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+.article-tag {
+  padding: var(--space-2) var(--space-8);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-caption1);
+  font-weight: 600;
+  color: var(--color-text-main);
+  background: color-mix(in srgb, var(--tone) 22%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent);
+}
+
+.article-title {
+  margin: 0;
+  font-size: var(--font-size-title2);
+  line-height: 1.2;
+  color: var(--color-text-main);
+}
+
+.article-read-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-weight: 600;
+  color: var(--color-positive);
+  animation: article-badge-in var(--duration-slow) var(--ease-ios) both;
+}
+
+.article-read-badge .app-icon {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+
+@keyframes article-badge-in {
+  from { opacity: 0; transform: scale(0.8); }
+}
+
+.article-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.article-h {
+  margin: var(--space-4) 0 0;
+  font-size: var(--font-size-headline);
+  color: var(--color-text-main);
+}
+
+.article-p {
+  margin: 0;
+  font-size: var(--font-size-body);
+  line-height: 1.55;
+  color: var(--color-text-main);
+}
+
+.article-skeleton-head {
+  height: 110px;
+  border-radius: var(--radius-xl);
+}
+
+.article-skeleton-text {
+  height: 320px;
+  border-radius: var(--radius-xl);
+}

@@ -51,7 +51,7 @@ window.knowledgeSections = window.knowledgeSections || {};
     const text = el("span", "kn-row-text");
     text.append(el("span", "kn-row-title", article.title), meta);
     row.append(util.cover(maps.topics[article.topic], "row"), text, stateBlock(article));
-    row.addEventListener("click", util.soon);
+    row.addEventListener("click", () => util.openArticle(article));
     return row;
   }
 
@@ -78,7 +78,7 @@ window.knowledgeSections = window.knowledgeSections || {};
       variant: "segmented",
       activeId: "all",
       ariaLabel: t("knowledge.status_label"),
-      items: ["all", "new", "progress", "read"].map((id) => ({ id, label: STATUS_LABELS[id] })),
+      items: ["all", "new", "progress", "read"].map((id) => ({ id, label: STATUS_LABELS[id], icon: { all: "reorder", new: "sparkles", progress: "clock", read: "check" }[id] })),
       onChange: (id) => {
         filters.status = id;
         paint();

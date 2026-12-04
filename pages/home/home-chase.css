@@ -32,13 +32,13 @@
 
 .home-chase-row:active,
 .home-crew-row:active {
-  background: var(--color-pressed);
+  background-image: linear-gradient(var(--color-pressed), var(--color-pressed));
 }
 
 @media (hover: hover) {
   .home-chase-row:hover,
   .home-crew-row:hover {
-    background: var(--color-hover);
+    background-image: linear-gradient(var(--color-hover), var(--color-hover));
   }
 }
 

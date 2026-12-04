@@ -1,0 +1,51 @@
+/* Pending view: three-step tracker. */
+
+.crew-tracker {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.crew-track-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-footnote);
+  text-align: center;
+}
+
+.crew-track-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--avatar-md);
+  height: var(--avatar-md);
+  border-radius: var(--radius-round);
+  background: var(--color-hover);
+}
+
+.crew-track-step--done { color: var(--color-text-main); }
+.crew-track-step--done .crew-track-dot { background: var(--color-positive); color: var(--color-on-primary); }
+.crew-track-step--current { color: var(--color-text-main); }
+
+.crew-track-step--current .crew-track-dot {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  animation: crew-pulse var(--duration-live-pulse) var(--ease-in-out) infinite;
+}
+
+@keyframes crew-pulse {
+  50% { transform: scale(1.12); }
+}
+
+.crew-pending-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-6);
+}

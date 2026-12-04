@@ -12,6 +12,7 @@
 //   <script>
 //     hero.prepend(window.spaceSceneModule.renderSpaceScene({ variant: "home" })); // "home" | "profile"
 //   </script>
+// Media backdrop (all widths, replaces planet/craft): renderSpaceScene({ variant: "video" | "image" | "orbit" }).
 
 window.spaceSceneModule = (function () {
   const CRAFT_SRC = {
@@ -19,7 +20,39 @@ window.spaceSceneModule = (function () {
     profile: "../../assets/scene-satellite.svg",
   };
 
+  function renderVideoScene(src) {
+    const root = document.createElement("div");
+    root.className = "space-scene space-scene--media";
+    root.setAttribute("aria-hidden", "true");
+    const video = document.createElement("video");
+    video.className = "space-scene-video";
+    video.src = src || "../../assets/mission-loop.mp4";
+    video.autoplay = true;
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.preload = "auto";
+    video.tabIndex = -1;
+    root.appendChild(video);
+    return root;
+  }
+
+  function renderImageScene() {
+    const root = document.createElement("div");
+    root.className = "space-scene space-scene--media";
+    root.setAttribute("aria-hidden", "true");
+    const img = document.createElement("img");
+    img.className = "space-scene-video";
+    img.alt = "";
+    img.src = "../../assets/orbit.jpg";
+    root.appendChild(img);
+    return root;
+  }
+
   function renderSpaceScene(props) {
+    if (props && props.variant === "video") return renderVideoScene();
+    if (props && props.variant === "orbit") return renderVideoScene("../../assets/orbit-loop.mp4");
+    if (props && props.variant === "image") return renderImageScene();
     const variant = props && props.variant === "profile" ? "profile" : "home";
 
     const root = document.createElement("div");

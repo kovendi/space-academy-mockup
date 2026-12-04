@@ -38,3 +38,19 @@ Object.assign(window.LOCALES.hu, {
   "knowledge.empty_title": "Még nincs cikk",
   "knowledge.empty_message": "Hamarosan érkeznek az első cikkek.",
 });
+
+Object.assign(window.LOCALES.hu, {
+  "article.title": "Cikk",
+  "article.minutes": "{m} perc olvasás",
+  "article.cta_read": "Elolvastam (+{n} pont)",
+  "article.reward": "+{n} pont",
+  "article.toast_earned": "{n} pont jóváírva",
+  "article.done_title": "Pont megszerezve",
+  "article.done_message": "Ezért a cikkért már megkaptad a pontot. Újraolvasásért nem jár több, de bármikor visszatérhetsz hozzá.",
+  "article.read_again": "Újra elolvasom",
+  "article.read_badge": "Elolvasva · +{n} pont",
+  "article.not_found_title": "Nincs ilyen cikk",
+  "article.not_found_message": "Ez a cikk nem található a tudástárban.",
+  "article.not_found_action": "Vissza a tudástárba",
+  "article.back_to_list": "Vissza a tudástárba",
+});

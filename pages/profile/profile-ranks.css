@@ -39,7 +39,7 @@
 
 @media (hover: hover) {
   .profile-rank-tile:hover {
-    background: var(--color-hover);
+    background-image: linear-gradient(var(--color-hover), var(--color-hover));
   }
 }
 

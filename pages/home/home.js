@@ -7,6 +7,15 @@ document.getElementById("home-top-appbar").appendChild(
 );
 document.getElementById("home-nav").appendChild(window.bottomNavModule.renderMainNav("home"));
 
+// The backdrop video is as tall as the visible screen (not the whole scroll height).
+const screenEl = document.getElementById("screen-content");
+const homePage = document.querySelector(".home-page");
+function syncScreenHeight() {
+  homePage.style.setProperty("--home-screen-height", `${screenEl.clientHeight}px`);
+}
+new ResizeObserver(syncScreenHeight).observe(screenEl);
+syncScreenHeight();
+
 // --- Loading: skeletons that match the final layout, then the real content ----------------
 
 function renderSkeleton() {

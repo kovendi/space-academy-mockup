@@ -297,6 +297,21 @@ addSection(
   }),
 );
 
+// side-drawer (the app-drawers module fills it with the menu / notifications)
+addSection(
+  "side-drawer",
+  window.buttonModule.renderButton({
+    label: t("menu.title"),
+    variant: "secondary",
+    onClick: () => window.appDrawers.showMenu(),
+  }),
+  window.buttonModule.renderButton({
+    label: t("notifications.title"),
+    variant: "secondary",
+    onClick: () => window.appDrawers.showNotifications(),
+  }),
+);
+
 // carousel
 addSection("carousel", window.carouselModule.renderCarousel({ items: window.storage.getCarouselItems() }));
 

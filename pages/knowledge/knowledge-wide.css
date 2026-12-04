@@ -18,7 +18,7 @@
     padding: var(--space-20) var(--wide-gutter);
   }
 
-  .kn-hero > :not(.space-scene) {
+  .kn-hero > * {
     max-width: 55%;
   }
 

@@ -9,6 +9,10 @@
   <script src="../../modules/drag-scroll/drag-scroll.js"></script>
   <link rel="stylesheet" href="../../modules/iphone-frame/iphone-frame.css" />
   <link rel="stylesheet" href="../../modules/icon/icon.css" />
+  <link rel="stylesheet" href="../../modules/side-drawer/side-drawer.css" />
+  <link rel="stylesheet" href="../../modules/menu-list/menu-list.css" />
+  <link rel="stylesheet" href="../../modules/confirm-dialog/confirm-dialog.css" />
+  <link rel="stylesheet" href="../../modules/app-drawers/app-drawers.css" />
   <link rel="stylesheet" href="../../modules/top-appbar/top-appbar.css" />
   <link rel="stylesheet" href="../../modules/profile-chip/profile-chip.css" />
   <link rel="stylesheet" href="../../modules/motion/motion.css" />
@@ -25,6 +29,8 @@
   <link rel="stylesheet" href="mission-map.css" />
   <link rel="stylesheet" href="mission-node.css" />
   <link rel="stylesheet" href="mission-sheet.css" />
+  <link rel="stylesheet" href="mission-arrival.css" />
+  <link rel="stylesheet" href="../../modules/reward-burst/reward-burst.css" />
   <link rel="stylesheet" href="../../modules/page-transition/page-transition.css" />
   <script src="../../modules/page-transition/page-transition.js"></script>
   <script src="../../modules/theme/theme.js"></script>
@@ -35,6 +41,7 @@
 <body>
   <div id="screen-content">
     <div class="mission-page">
+      <video class="mission-bg" src="../../assets/warp-loop.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
       <div id="mission-top-appbar"></div>
       <div id="mission-content" class="mission-content"></div>
       <div id="mission-nav"></div>
@@ -53,6 +60,10 @@
   <script src="../../modules/icon/icon.js"></script>
   <script src="../../modules/motion/motion.js"></script>
   <script src="../../modules/overlay/overlay.js"></script>
+  <script src="../../modules/side-drawer/side-drawer.js"></script>
+  <script src="../../modules/menu-list/menu-list.js"></script>
+  <script src="../../modules/confirm-dialog/confirm-dialog.js"></script>
+  <script src="../../modules/app-drawers/app-drawers.js"></script>
   <script src="../../modules/top-appbar/top-appbar.js"></script>
   <script src="../../modules/profile-chip/profile-chip.js"></script>
   <script src="../../modules/bottom-nav/bottom-nav.js"></script>
@@ -63,19 +74,24 @@
   <script src="../../modules/skeleton/skeleton.js"></script>
   <script src="../../modules/toast/toast.js"></script>
   <script src="../../modules/bottom-sheet/bottom-sheet.js"></script>
+  <script src="../../modules/reward-burst/reward-burst.js"></script>
   <script src="../../modules/mock-settings/mock-settings.js"></script>
   <script src="../../modules/mock-network/mock-network.js"></script>
   <script src="../../modules/storage/seed-content.js"></script>
   <script src="../../modules/storage/seed-profile.js"></script>
   <script src="../../modules/storage/seed-knowledge.js"></script>
   <script src="../../modules/storage/seed-missions.js"></script>
+  <script src="../../modules/storage/seed-article.js"></script>
   <script src="../../modules/storage/seed-en.js"></script>
   <script src="../../modules/storage/storage.js"></script>
+  <script src="../../modules/storage/storage-article.js"></script>
+  <script src="../../modules/storage/storage-quiz.js"></script>
   <script src="../../modules/iphone-frame/iphone-frame.js"></script>
   <script src="mission-logic.js"></script>
   <script src="mission-hud.js"></script>
   <script src="mission-map.js"></script>
   <script src="mission-sheet.js"></script>
+  <script src="mission-arrival.js"></script>
   <script src="mission.js"></script>
 </body>
 </html>

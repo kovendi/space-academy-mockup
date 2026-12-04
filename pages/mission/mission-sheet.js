@@ -15,10 +15,6 @@ window.missionSections = window.missionSections || {};
     return Object.keys(values).reduce((text, key) => text.replace(`{${key}}`, values[key]), template);
   }
 
-  function soon() {
-    window.toastModule.showToast({ message: window.i18n.t("mission.coming_soon"), icon: "info" });
-  }
-
   function renderStars(quiz) {
     const row = el("div", "mission-sheet-stars");
     row.setAttribute("aria-hidden", "true");
@@ -93,7 +89,7 @@ window.missionSections = window.missionSections || {};
     const text = el("span", "mission-article-text");
     text.append(el("span", "mission-article-title", article.title), el("span", "mission-article-meta", status.text));
     row.append(icon, text, window.iconModule.renderIcon("chevron-right"));
-    row.addEventListener("click", soon);
+    row.addEventListener("click", () => window.pageTransition.go("../article/article.html?id=" + encodeURIComponent(article.id) + "&from=mission"));
     return row;
   }
 
@@ -133,7 +129,7 @@ window.missionSections = window.missionSections || {};
       iconNode: icon,
       onClick: () => {
         close();
-        soon();
+        window.pageTransition.go(`../quiz/quiz.html?id=${quiz.id}`);
       },
     }));
     return cta;

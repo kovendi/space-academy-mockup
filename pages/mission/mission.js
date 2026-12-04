@@ -89,14 +89,14 @@ function renderError() {
   });
 }
 
-function show(node) {
+function show(node, resume = true) {
   content.setAttribute("aria-busy", "false");
   content.replaceChildren(node);
   window.motion.fadeIn(node);
   // Resume where the player is: the next mission lands in the middle of the screen
   // (again after layout settles, since fonts and the road can shift things).
   const current = currentNode(node);
-  if (!current) return;
+  if (!current || !resume) return;
   current.scrollIntoView({ block: "center", behavior: "auto" });
   requestAnimationFrame(() => {
     current.scrollIntoView({ block: "center", behavior: "auto" });
@@ -140,7 +140,13 @@ function load() {
     .then((data) => {
       const professions = L.professions(data.missions.tracks, data.missions.quizzes);
       const trackId = L.pickTrack(professions, window.storage.getMissionTrack(), data.missions.defaultTrack);
-      show(renderMission(data, trackId));
+      const arrival = window.storage.takeQuizArrival();
+      const arrivalTrack = arrival && data.missions.quizzes.find((q) => q.id === arrival.id);
+      const feed = renderMission(data, arrivalTrack ? arrivalTrack.track : trackId);
+      if (arrivalTrack) window.storage.setMissionTrack(arrivalTrack.track);
+      const arrive = arrivalTrack ? window.missionSections.prepareArrival(feed, arrival) : null;
+      show(feed, !arrive);
+      if (arrive) arrive.run().then(() => trackCurrent(feed));
     })
     .catch(() => show(renderError()));
 }

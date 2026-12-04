@@ -1,0 +1,234 @@
+/* Shared crew building blocks: avatar, flag, chips, roster rows, team bars. */
+
+.crew-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: var(--radius-round);
+  line-height: 1;
+}
+
+.crew-avatar--xs { width: var(--icon-xl); height: var(--icon-xl); font-size: var(--font-size-caption1); background: var(--color-hover); }
+.crew-avatar--sm { width: var(--avatar-sm); height: var(--avatar-sm); font-size: var(--font-size-headline); }
+.crew-avatar--md { width: var(--avatar-md); height: var(--avatar-md); font-size: var(--font-size-title3); }
+.crew-avatar--lg { width: var(--avatar-xl); height: var(--avatar-xl); font-size: var(--font-size-large-title); }
+.crew-avatar--nebula { background: var(--gradient-avatar-nebula); }
+.crew-avatar--aurora { background: var(--gradient-avatar-aurora); }
+.crew-avatar--sunset { background: var(--gradient-avatar-sunset); }
+.crew-avatar--void { background: var(--gradient-avatar-void); }
+
+.crew-avatar-stack {
+  display: inline-flex;
+}
+
+.crew-avatar-stack .crew-avatar {
+  box-shadow: 0 0 0 var(--space-2) var(--color-background);
+}
+
+.crew-avatar-stack .crew-avatar + .crew-avatar {
+  margin-inline-start: var(--avatar-overlap);
+}
+
+/* Flag: gradient base, pattern overlay, emblem on top */
+.crew-flag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  line-height: 1;
+}
+
+.crew-flag::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.crew-flag-emblem {
+  position: relative;
+}
+
+.crew-flag--sm { width: var(--flag-sm); height: var(--flag-sm); font-size: var(--font-size-title3); }
+.crew-flag--md { width: var(--flag-md); height: var(--flag-md); font-size: var(--font-size-title2); }
+.crew-flag--xl { width: var(--flag-xl); height: var(--flag-xl); font-size: var(--flag-xl-emoji); border-radius: var(--radius-xl); }
+.crew-flag--lg { width: var(--flag-lg); height: var(--flag-lg); font-size: var(--font-size-large-title); border-radius: var(--radius-lg); }
+
+.crew-flag--base-indigo { background: var(--flag-indigo); }
+.crew-flag--base-sky { background: var(--flag-sky); }
+.crew-flag--base-mint { background: var(--flag-mint); }
+.crew-flag--base-gold { background: var(--flag-gold); }
+.crew-flag--base-rose { background: var(--flag-rose); }
+.crew-flag--base-violet { background: var(--flag-violet); }
+.crew-flag--base-pink { background: var(--flag-pink); }
+.crew-flag--base-teal { background: var(--flag-teal); }
+
+.crew-flag--pattern-split::before { background: linear-gradient(90deg, transparent 50%, var(--flag-pattern-light) 50%); }
+.crew-flag--pattern-stripe::before { background: linear-gradient(0deg, transparent 36%, var(--flag-pattern-light) 36% 64%, transparent 64%); }
+.crew-flag--pattern-diag::before { background: linear-gradient(135deg, transparent 50%, var(--flag-pattern-dark) 50%); }
+.crew-flag--pattern-check::before { background: repeating-conic-gradient(var(--flag-pattern-light) 0 25%, transparent 0 50%) 0 0 / 50% 50%; }
+
+/* Strength chips and tags */
+.crew-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.crew-chip {
+  padding: var(--space-2) var(--space-8);
+  border-radius: var(--radius-pill);
+  background: var(--color-hover);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption1);
+}
+
+.crew-chip b {
+  color: var(--color-primary);
+}
+
+.crew-tag {
+  padding: var(--space-1) var(--space-6);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-caption2);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.crew-tag--leader { background: var(--color-glow-gold); color: var(--color-text-main); }
+.crew-tag--me { background: var(--color-primary); color: var(--color-on-primary); }
+.crew-tag--match { background: var(--color-highlight); color: var(--color-on-accent); }
+.crew-tag--full { background: var(--color-hover); color: var(--color-text-secondary); }
+
+/* Roster row */
+.crew-person {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-4) var(--space-12);
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: var(--space-10) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+
+button.crew-person {
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+button.crew-person:active { background-image: linear-gradient(var(--color-pressed), var(--color-pressed)); }
+
+@media (hover: hover) {
+  button.crew-person:hover { background-image: linear-gradient(var(--color-hover), var(--color-hover)); }
+}
+
+.crew-person-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.crew-person-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.crew-person-nick {
+  font-size: var(--font-size-callout);
+  font-weight: 700;
+}
+
+.crew-person-points {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption2);
+}
+
+.crew-person-points b {
+  color: var(--color-text-main);
+  font-size: var(--font-size-subheadline);
+}
+
+.crew-person-share {
+  grid-column: 2 / 4;
+  height: var(--mini-track-height);
+  border-radius: var(--radius-pill);
+  background: var(--color-hover);
+  overflow: hidden;
+}
+
+.crew-person-share-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+}
+
+/* Team strength bars */
+.crew-team {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.crew-team-row {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr auto auto;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: var(--font-size-subheadline);
+}
+
+.crew-team-track {
+  height: var(--strength-bar-height);
+  border-radius: var(--radius-pill);
+  background: var(--color-hover);
+  overflow: hidden;
+}
+
+.crew-team-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  transition: width var(--duration-slow) var(--ease-out);
+}
+
+.crew-team-fill--gap { background: var(--color-warning); }
+
+.crew-team-score {
+  min-width: var(--space-24);
+  text-align: end;
+}
+
+.crew-hint {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-footnote);
+}
+
+.crew-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.crew-section-title {
+  margin: 0;
+  font-size: var(--font-size-headline);
+  font-weight: 700;
+}

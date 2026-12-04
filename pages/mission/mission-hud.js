@@ -56,10 +56,12 @@ window.missionSections = window.missionSections || {};
     return hud;
   }
 
+  const PROFESSION_ICONS = { general: "star", astronomer: "sparkles", pilot: "rocket", engineer: "sliders", doctor: "shield", biologist: "flame" };
+
   // Profession switcher: the levels on the map belong to the chosen profession.
   function renderSwitcher({ professions, activeId, onChange }) {
     return window.chipsModule.renderChips({
-      items: professions.map((p) => ({ id: p.id, label: p.name })),
+      items: professions.map((p) => ({ id: p.id, label: p.name, icon: PROFESSION_ICONS[p.id] || "book" })),
       variant: "chips",
       activeId,
       ariaLabel: window.i18n.t("mission.professions_label"),

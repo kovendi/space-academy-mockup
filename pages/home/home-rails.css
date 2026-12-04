@@ -26,14 +26,14 @@
 
 .home-quiz-tile:active,
 .home-article-tile:active {
-  background: var(--color-pressed);
+  background-image: linear-gradient(var(--color-pressed), var(--color-pressed));
   transform: scale(var(--press-scale));
 }
 
 @media (hover: hover) {
   .home-quiz-tile:hover,
   .home-article-tile:hover {
-    background: var(--color-hover);
+    background-image: linear-gradient(var(--color-hover), var(--color-hover));
   }
 }
 

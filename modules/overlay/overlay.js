@@ -10,7 +10,7 @@
 //
 // Usage (inside a module — pages use confirm-dialog / bottom-sheet instead):
 //   const layer = window.overlayModule.openOverlay({
-//     placement: 'bottom', // 'center' | 'bottom'
+//     placement: 'bottom', // 'center' | 'bottom' | 'end' (right edge, side-drawer)
 //     content: panelEl, // gets its own exit animation via `.overlay--closing <panel>`
 //     onDismiss: () => layer.close(), // Esc / backdrop tap
 //   });

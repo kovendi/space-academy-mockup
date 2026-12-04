@@ -11,7 +11,11 @@ Docs index:
 - `docs/profile-ui.md` — digest + open questions of the profile screen (hero, streak, ranks, badges, strengths, crew).
 - `docs/home-ui.md` — digest + open questions of the home screen (mission control: hero, daily mission, continue reading, quizzes, badge chase, rival, articles, crew).
 - `docs/knowledge-ui.md` — digest + open questions of the knowledge base screen (progress hero, continue, new, topic planets, filterable list).
+- `docs/article-ui.md` — digest + open questions of the article reading screen (text, "Elolvastam" reward, re-reading).
 - `docs/mission-ui.md` — digest + open questions of the mission screen (saga map of quiz levels, worlds, stars, level sheet).
+- `docs/crew-ui.md` — digest of the crew screens (browse, detail sheet, apply/pending, member + leader home, create/edit with flag builder) and the open questions.
+- `docs/quiz-ui.md` — digest + open questions of the quiz screen (countdown, answer feedback, result celebration, scoring rules).
+- `docs/background-animation.md` — how to make and wire looping Blender video backdrops (pipeline, ffmpeg encode, page CSS, gotchas). Read it before adding a new background video.
 - `docs/app-chrome-ui.md` — digest of the app chrome: top bar (profile chip, title, bell, hamburger) and the bottom nav (Központ, Küldetés, Legénység, Tudástár).
 
 ## Stack
@@ -77,7 +81,7 @@ When the user says an element is repeating and should be a "common module" (e.g.
 - Before building any element, check if a matching module already exists — if so, reuse/import it instead of recreating it.
 - Do not duplicate/reimplement an existing module's markup on a new page — import it.
 
-Current modules: action-bar, banner, bottom-nav, bottom-sheet, button, card, carousel, chips, code-step, confirm-dialog, datepicker, drag-scroll, i18n, icon, input, iphone-frame, menu-list, mock-network, mock-settings, money, motion, overlay, page-transition, profile-chip, progress-bar, pwa, search-field, skeleton, space-scene, state-view, storage, tabs, tag-color, text-button, theme, toast, toggle, top-appbar, validators. Each file's header comment documents its usage. Logic-only modules without paired CSS: i18n, storage, theme, money, tag-color, mock-network, mock-settings, validators (`pwa/pwa.js` is logic-only too; its install card has `pwa.css`). Keep this list current when a module is added or removed.
+Current modules: action-bar, app-drawers, banner, bottom-nav, bottom-sheet, button, card, carousel, chips, code-step, confirm-dialog, datepicker, drag-scroll, i18n, icon, input, iphone-frame, menu-list, mock-network, mock-settings, money, motion, overlay, page-transition, profile-chip, progress-bar, pwa, reward-burst, search-field, side-drawer, skeleton, space-scene, state-view, storage, tabs, tag-color, text-button, theme, toast, toggle, top-appbar, validators. Each file's header comment documents its usage. Logic-only modules without paired CSS: i18n, storage, theme, money, tag-color, mock-network, mock-settings, validators (`pwa/pwa.js` is logic-only too; its install card has `pwa.css`). Keep this list current when a module is added or removed.
 
 Optional chart modules (`chart`, `sparkline`, `bar-chart`) are in `~/.claude/skills/mockup-maker/extras/charts/` — copy them in only when the product needs charts.
 
@@ -95,6 +99,10 @@ When starting a new page/element, do the module-existence check (`modules/`) and
 
 Native-iOS feel: reuse existing modules, every color/spacing/radius/size/duration is a `:root` token in `global.css` (never hardcoded), every clickable element has hover (only in `@media (hover: hover)`) and `:active` feedback, every state change animates via `modules/motion`, loading/empty/error states via `mock-network`/`skeleton`/`state-view`, forms validated in JS with inline errors, no `alert/confirm/prompt` (use `confirm-dialog`/`bottom-sheet`), a tap never does nothing, no `setTimeout` for UI sequencing, no inline `style`/`onclick`. Details: `.claude/rules/ui-interaction.md`
 
+
+### Reward feedback (every create / acquire / update / delete)
+
+Every successful create, acquired item (badge, points, member, …), update and delete plays `window.rewardBurst.play({ origin: <the tapped element>, label })` (`modules/reward-burst`: flash, shockwave rings, particles, floating badge). Fire it at tap time from the element that triggered the action, together with the toast, with a short translated `label` (e.g. `t("crew.reward_badge")`). After the action, refresh the screen in place (no skeleton flash over the effect, see `load(id, { silent: true })` in `pages/crew/crew.js`). The module handles `prefers-reduced-motion` itself. Pages that use it link `reward-burst.css` + `.js` and need `motion`; new create/update/delete flows without it are incomplete.
 
 ### Form fields, style guide, file length, layout (summary)
 

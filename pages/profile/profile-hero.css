@@ -157,13 +157,13 @@
 
 @media (hover: hover) {
   .profile-icon-button:hover {
-    background: var(--color-hover);
+    background-image: linear-gradient(var(--color-hover), var(--color-hover));
   }
 }
 
 .profile-icon-button:active {
   transform: scale(var(--press-scale));
-  background: var(--color-pressed);
+  background-image: linear-gradient(var(--color-pressed), var(--color-pressed));
 }
 
 .profile-next-star-hint {

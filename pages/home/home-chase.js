@@ -47,7 +47,11 @@ window.homeSections = window.homeSections || {};
     );
 
     row.append(medal, text, window.iconModule.renderIcon("chevron-right"));
-    row.addEventListener("click", soon);
+    row.addEventListener("click", function () {
+      const target = { quiz: "../mission/mission.html", article: "../knowledge/knowledge.html" }[kind];
+      if (target) window.pageTransition.go(target);
+      else soon();
+    });
     item.appendChild(row);
     return item;
   }

@@ -26,12 +26,12 @@
 }
 
 .kn-topic-chip:active {
-  background: var(--color-pressed);
+  background-image: linear-gradient(var(--color-pressed), var(--color-pressed));
 }
 
 @media (hover: hover) {
   .kn-topic-chip:hover {
-    background: var(--color-hover);
+    background-image: linear-gradient(var(--color-hover), var(--color-hover));
   }
 }
 
@@ -65,12 +65,12 @@
 }
 
 .kn-row:active {
-  background: var(--color-pressed);
+  background-image: linear-gradient(var(--color-pressed), var(--color-pressed));
 }
 
 @media (hover: hover) {
   .kn-row:hover {
-    background: var(--color-hover);
+    background-image: linear-gradient(var(--color-hover), var(--color-hover));
   }
 }
 

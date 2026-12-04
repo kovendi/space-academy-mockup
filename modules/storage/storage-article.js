@@ -1,0 +1,90 @@
+// Classic script (not a module). Article data layer: extends window.storage. Load it after
+// storage.js, seed-knowledge.js and seed-article.js. The player's reads live in the db:
+//   articlesRead[articleId] = { points }   (points banked when "Elolvastam" was tapped)
+//   articleTime[articleId] = seconds spent on the article page. From MIN_SECONDS on an unread
+//   article counts as "reading" (shows in "Continue"), its progress = time / reading time.
+// getKnowledge() / getProfile() merge it in, so lists, hero and chip update by themselves.
+(function () {
+  const storage = window.storage;
+  const localize = (value) => (window.SEED_EN ? window.SEED_EN.localize(value) : value);
+  const reads = () => storage.getDb().articlesRead || {};
+
+  const MIN_SECONDS = 60;
+  const MAX_PROGRESS = 95;
+  const times = () => storage.getDb().articleTime || {};
+
+  function withReads(data) {
+    const done = reads();
+    const spent = times();
+    const articles = (data.knowledge.articles || []).map((a) => {
+      if (done[a.id]) return { ...a, read: true, progress: 100 };
+      const seconds = spent[a.id] || 0;
+      if (a.read || seconds < MIN_SECONDS) return a;
+      const timed = Math.min(MAX_PROGRESS, Math.round((seconds / (a.minutes * 60)) * 100));
+      return { ...a, progress: Math.max(a.progress, timed, 1), isNew: false };
+    });
+    return { ...data, articles };
+  }
+
+  const getKnowledgeBase = storage.getKnowledge;
+  storage.getKnowledge = (options) => {
+    const data = getKnowledgeBase(options);
+    return { ...data, articles: withReads({ knowledge: data }).articles };
+  };
+
+  const getProfileBase = storage.getProfile;
+  storage.getProfile = (options) => {
+    const data = getProfileBase(options);
+    const earned = Object.values(reads()).reduce((sum, r) => sum + r.points, 0);
+    if (!earned || !data.player) return data;
+    const player = { ...data.player, seasonPoints: data.player.seasonPoints + earned, totalPoints: data.player.totalPoints + earned };
+    return { ...data, player };
+  };
+
+  // One article with its body blocks and `read`; null for an unknown id.
+  function getArticle(id) {
+    const knowledge = storage.getKnowledge();
+    const article = knowledge.articles.find((a) => a.id === id);
+    if (!article) return null;
+    const seed = window.SEED_ARTICLE || { bodies: {}, fallback: [] };
+    const topic = knowledge.topics.find((x) => x.id === article.topic);
+    const track = knowledge.tracks.find((x) => x.id === article.track);
+    const body = seed.bodies[id] || [article.summary, ...seed.fallback];
+    return { ...article, topicInfo: topic, trackInfo: track, body: localize(body) };
+  }
+
+  // Banks the points once; reading again later gives nothing. Returns true when points were granted.
+  function markArticleRead(id) {
+    const db = storage.getDb();
+    const all = db.articlesRead || {};
+    if (all[id]) return false;
+    const article = (window.SEED_KNOWLEDGE.articles || []).find((a) => a.id === id);
+    if (!article) return false;
+    all[id] = { points: article.points };
+    db.articlesRead = all;
+    storage.saveDb(db);
+    return true;
+  }
+
+  // Adds reading time for an unread article (called by the article page while it is open).
+  function addArticleTime(id, seconds) {
+    const db = storage.getDb();
+    if ((db.articlesRead || {})[id]) return;
+    const all = db.articleTime || {};
+    all[id] = (all[id] || 0) + seconds;
+    db.articleTime = all;
+    storage.saveDb(db);
+  }
+
+  function resetArticleReads() {
+    const db = storage.getDb();
+    delete db.articlesRead;
+    delete db.articleTime;
+    storage.saveDb(db);
+  }
+
+  storage.getArticle = getArticle;
+  storage.markArticleRead = markArticleRead;
+  storage.addArticleTime = addArticleTime;
+  storage.resetArticleReads = resetArticleReads;
+})();

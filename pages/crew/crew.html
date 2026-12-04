@@ -9,12 +9,32 @@
   <script src="../../modules/drag-scroll/drag-scroll.js"></script>
   <link rel="stylesheet" href="../../modules/iphone-frame/iphone-frame.css" />
   <link rel="stylesheet" href="../../modules/icon/icon.css" />
+  <link rel="stylesheet" href="../../modules/side-drawer/side-drawer.css" />
+  <link rel="stylesheet" href="../../modules/app-drawers/app-drawers.css" />
   <link rel="stylesheet" href="../../modules/top-appbar/top-appbar.css" />
-  <link rel="stylesheet" href="../../modules/profile-chip/profile-chip.css" />
   <link rel="stylesheet" href="../../modules/motion/motion.css" />
+  <link rel="stylesheet" href="../../modules/overlay/overlay.css" />
+  <link rel="stylesheet" href="../../modules/button/button.css" />
+  <link rel="stylesheet" href="../../modules/text-button/text-button.css" />
+  <link rel="stylesheet" href="../../modules/chips/chips.css" />
+  <link rel="stylesheet" href="../../modules/progress-bar/progress-bar.css" />
+  <link rel="stylesheet" href="../../modules/search-field/search-field.css" />
+  <link rel="stylesheet" href="../../modules/menu-list/menu-list.css" />
   <link rel="stylesheet" href="../../modules/bottom-nav/bottom-nav.css" />
+  <link rel="stylesheet" href="../../modules/skeleton/skeleton.css" />
   <link rel="stylesheet" href="../../modules/state-view/state-view.css" />
+  <link rel="stylesheet" href="../../modules/toast/toast.css" />
+  <link rel="stylesheet" href="../../modules/bottom-sheet/bottom-sheet.css" />
+  <link rel="stylesheet" href="../../modules/confirm-dialog/confirm-dialog.css" />
+  <link rel="stylesheet" href="../../modules/profile-chip/profile-chip.css" />
   <link rel="stylesheet" href="crew.css" />
+  <link rel="stylesheet" href="crew-parts.css" />
+  <link rel="stylesheet" href="crew-browse.css" />
+  <link rel="stylesheet" href="crew-detail.css" />
+  <link rel="stylesheet" href="crew-home.css" />
+  <link rel="stylesheet" href="../../modules/reward-burst/reward-burst.css" />
+  <link rel="stylesheet" href="crew-launch.css" />
+  <link rel="stylesheet" href="crew-pending.css" />
   <link rel="stylesheet" href="../../modules/page-transition/page-transition.css" />
   <script src="../../modules/page-transition/page-transition.js"></script>
   <script src="../../modules/theme/theme.js"></script>
@@ -25,6 +45,7 @@
 <body>
   <div id="screen-content">
     <div class="crew-page">
+      <video class="crew-bg" src="../../assets/deck-loop.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
       <div id="crew-top-appbar"></div>
       <div id="crew-content" class="crew-content"></div>
       <div id="crew-nav"></div>
@@ -33,24 +54,62 @@
 
   <script src="../../locales/hu.js"></script>
   <script src="../../locales/hu-app.js"></script>
+  <script src="../../locales/hu-crew.js"></script>
+  <script src="../../locales/hu-home.js"></script>
+  <script src="../../locales/hu-knowledge.js"></script>
+  <script src="../../locales/hu-mission.js"></script>
+  <script src="../../locales/hu-profile.js"></script>
   <script src="../../locales/hu-pwa.js"></script>
   <script src="../../locales/en.js"></script>
   <script src="../../locales/en-app.js"></script>
+  <script src="../../locales/en-crew.js"></script>
+  <script src="../../locales/en-home.js"></script>
+  <script src="../../locales/en-knowledge.js"></script>
+  <script src="../../locales/en-mission.js"></script>
+  <script src="../../locales/en-profile.js"></script>
   <script src="../../locales/en-pwa.js"></script>
   <script src="../../modules/i18n/i18n.js"></script>
   <script src="../../modules/icon/icon.js"></script>
   <script src="../../modules/motion/motion.js"></script>
+  <script src="../../modules/overlay/overlay.js"></script>
+  <script src="../../modules/side-drawer/side-drawer.js"></script>
+  <script src="../../modules/app-drawers/app-drawers.js"></script>
   <script src="../../modules/top-appbar/top-appbar.js"></script>
-  <script src="../../modules/profile-chip/profile-chip.js"></script>
+  <script src="../../modules/button/button.js"></script>
+  <script src="../../modules/text-button/text-button.js"></script>
+  <script src="../../modules/chips/chips.js"></script>
+  <script src="../../modules/progress-bar/progress-bar.js"></script>
+  <script src="../../modules/search-field/search-field.js"></script>
+  <script src="../../modules/menu-list/menu-list.js"></script>
   <script src="../../modules/bottom-nav/bottom-nav.js"></script>
+  <script src="../../modules/skeleton/skeleton.js"></script>
   <script src="../../modules/state-view/state-view.js"></script>
+  <script src="../../modules/toast/toast.js"></script>
+  <script src="../../modules/reward-burst/reward-burst.js"></script>
+  <script src="../../modules/bottom-sheet/bottom-sheet.js"></script>
+  <script src="../../modules/confirm-dialog/confirm-dialog.js"></script>
   <script src="../../modules/mock-settings/mock-settings.js"></script>
   <script src="../../modules/mock-network/mock-network.js"></script>
   <script src="../../modules/storage/seed-content.js"></script>
+  <script src="../../modules/storage/seed-crew.js"></script>
+  <script src="../../modules/storage/seed-en-crew.js"></script>
+  <script src="../../modules/storage/seed-home.js"></script>
+  <script src="../../modules/storage/seed-knowledge.js"></script>
+  <script src="../../modules/storage/seed-missions.js"></script>
   <script src="../../modules/storage/seed-profile.js"></script>
   <script src="../../modules/storage/seed-en.js"></script>
   <script src="../../modules/storage/storage.js"></script>
+  <script src="../../modules/storage/storage-crew.js"></script>
+  <script src="../../modules/profile-chip/profile-chip.js"></script>
   <script src="../../modules/iphone-frame/iphone-frame.js"></script>
+  <script src="crew-parts.js"></script>
+  <script src="crew-browse.js"></script>
+  <script src="crew-detail.js"></script>
+  <script src="crew-invite.js"></script>
+  <script src="crew-launch.js"></script>
+  <script src="crew-applicants.js"></script>
+  <script src="crew-home.js"></script>
+  <script src="crew-pending.js"></script>
   <script src="crew.js"></script>
 </body>
 </html>

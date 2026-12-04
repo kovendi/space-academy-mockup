@@ -38,3 +38,19 @@ Object.assign(window.LOCALES.en, {
   "knowledge.empty_title": "No articles yet",
   "knowledge.empty_message": "The first articles are coming soon.",
 });
+
+Object.assign(window.LOCALES.en, {
+  "article.title": "Article",
+  "article.minutes": "{m} min read",
+  "article.cta_read": "I read it (+{n} points)",
+  "article.reward": "+{n} points",
+  "article.toast_earned": "{n} points added",
+  "article.done_title": "Points earned",
+  "article.done_message": "You already got the points for this article. Reading it again earns no more, but you can come back any time.",
+  "article.read_again": "Read it again",
+  "article.read_badge": "Read · +{n} points",
+  "article.not_found_title": "No such article",
+  "article.not_found_message": "This article is not in the knowledge base.",
+  "article.not_found_action": "Back to the knowledge base",
+  "article.back_to_list": "Back to the knowledge base",
+});

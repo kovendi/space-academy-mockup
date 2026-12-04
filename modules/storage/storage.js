@@ -188,22 +188,40 @@ window.storage = (function () {
     const articles = knowledge.articles || [];
     const quizzes = ((window.SEED_MISSIONS && window.SEED_MISSIONS.quizzes) || []).map((q) => {
       const base = fresh ? { ...q, attempts: { ...q.attempts, used: 0 }, best: null } : q;
+      const played = getDb().quizProgress && getDb().quizProgress[q.id];
+      if (played) {
+        base.attempts = { ...base.attempts, used: base.attempts.used + played.tries };
+        base.best = Math.max(base.best || 0, played.best);
+      }
       return { ...base, articles: q.articles.map((id) => articles.find((a) => a.id === id)).filter(Boolean) };
     });
     const defaultTrack = (window.SEED_MISSIONS && window.SEED_MISSIONS.defaultTrack) || null;
     return { tracks: knowledge.tracks || [], quizzes, defaultTrack };
   }
 
+  // Quizzes finished in the app add their points and badge progress on top of the seed.
+  function applyQuizProgress(base) {
+    const played = Object.values(getDb().quizProgress || {});
+    if (!played.length) return base;
+    const points = played.reduce((sum, p) => sum + p.earned, 0);
+    const bump = { quiz_champion: played.filter((p) => p.first).length, flawless: played.filter((p) => p.perfect).length };
+    const player = { ...base.player, seasonPoints: base.player.seasonPoints + points, totalPoints: base.player.totalPoints + points };
+    const badges = (base.badges || []).map((b) => (bump[b.id] ? { ...b, current: b.current + bump[b.id] } : b));
+    return { ...base, player, badges };
+  }
+
   function getProfile({ fresh = false } = {}) {
     const { fresh: freshData, ...base } = window.SEED_PROFILE || {};
-    if (!fresh) return base;
-    return {
+    // The crew row follows the crew state (storage-crew.js) instead of the static seed.
+    base.crew = window.storage && window.storage.getCrewSummary ? window.storage.getCrewSummary() : base.crew;
+    if (!fresh) return applyQuizProgress(base);
+    return applyQuizProgress({
       ...base,
       ...freshData,
       badges: (base.badges || []).map((b) => ({ ...b, stars: 0, current: 0 })),
       professions: (base.professions || []).map((p) => ({ ...p, points: 0 })),
       specials: [],
-    };
+    });
   }
 
   return {

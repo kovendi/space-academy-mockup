@@ -3,7 +3,8 @@
 //
 // Profile chip for the top app bar: the player's avatar, nickname and season
 // points; tapping it opens the profile page. Used through top-appbar's `chip`
-// option. `compact: true` renders the avatar only (when the bar has a back arrow).
+// option. `compact: true` shows the avatar only (when the bar has a back arrow) — the text is still
+// rendered and revealed by CSS when the app bar is wide (tablet and up, `.top-appbar.is-wide`).
 //
 // Requires modules/i18n/i18n.js, modules/storage/storage.js (with the content and
 // profile seeds) and modules/page-transition/page-transition.js to be loaded first.
@@ -44,7 +45,7 @@ window.profileChipModule = (function () {
     avatar.setAttribute("aria-hidden", "true");
     link.appendChild(avatar);
 
-    if (!compact) {
+    {
       const text = document.createElement("span");
       text.className = "profile-chip-text";
       text.appendChild(renderSpan("profile-chip-name", player.nickname));

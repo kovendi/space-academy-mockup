@@ -44,7 +44,6 @@ window.homeSections = window.homeSections || {};
     const state = window.homeLogic.streakState(streak);
     const hero = el("section", "home-hero");
     hero.classList.add("theme-dark");
-    hero.appendChild(window.spaceSceneModule.renderSpaceScene({ variant: "home" }));
     hero.appendChild(renderSub(state));
     hero.appendChild(renderChips(player, streak, state));
     return hero;

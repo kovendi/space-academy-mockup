@@ -1,0 +1,81 @@
+/* Crew detail (sheet and pending view). */
+
+.crew-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-14);
+}
+
+.crew-detail-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-14);
+}
+
+.crew-detail-id {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.crew-detail-name {
+  margin: 0;
+  font-size: var(--font-size-title3);
+  font-weight: 800;
+}
+
+.crew-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-8);
+}
+
+.crew-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-8) 0;
+  border-radius: var(--radius-md);
+  background: var(--color-hover);
+}
+
+.crew-stat-value {
+  font-size: var(--font-size-headline);
+}
+
+.crew-stat-label {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption1);
+}
+
+.crew-apply {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-6);
+}
+
+.crew-fit {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-10);
+  padding: var(--space-12);
+  border-radius: var(--radius-md);
+  background: var(--color-hover);
+  color: var(--color-highlight);
+}
+
+.crew-fit-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  color: var(--color-text-main);
+  font-size: var(--font-size-subheadline);
+}
+
+.crew-roster {
+  display: flex;
+  flex-direction: column;
+}

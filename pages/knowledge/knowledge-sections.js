@@ -19,6 +19,10 @@ window.knowledgeSections = window.knowledgeSections || {};
     window.toastModule.showToast({ message: t("knowledge.coming_soon"), icon: "info" });
   }
 
+  function openArticle(article) {
+    window.pageTransition.go("../article/article.html?id=" + encodeURIComponent(article.id) + "&from=knowledge");
+  }
+
   function format(key, values) {
     return Object.keys(values).reduce((text, name) => text.replace("{" + name + "}", values[name]), t(key));
   }
@@ -47,14 +51,13 @@ window.knowledgeSections = window.knowledgeSections || {};
     return root;
   }
 
-  window.knowledgeSections.util = { el, soon, format, lookup, cover, trackTag };
+  window.knowledgeSections.util = { el, soon, openArticle, format, lookup, cover, trackTag };
 
   // --- Hero: overall reading progress -------------------------------------------------------
 
   window.knowledgeSections.renderHero = function (data) {
     const stats = window.knowledgeLogic.stats(data.knowledge.articles);
     const hero = el("section", "kn-hero");
-    hero.appendChild(window.spaceSceneModule.renderSpaceScene({ variant: "home" }));
 
     const left = stats.total - stats.read;
     const hintKey = stats.read === 0 ? "knowledge.hero_start" : left === 0 ? "knowledge.hero_done" : "knowledge.hero_next";
@@ -92,7 +95,7 @@ window.knowledgeSections = window.knowledgeSections || {};
     const cta = el("span", "kn-continue-cta", t("knowledge.continue_cta"));
     cta.appendChild(window.iconModule.renderIcon("chevron-right"));
     card.append(top, bar, cta);
-    card.addEventListener("click", soon);
+    card.addEventListener("click", () => openArticle(article));
     return card;
   }
 
@@ -122,7 +125,7 @@ window.knowledgeSections = window.knowledgeSections || {};
       el("span", "kn-points", format("knowledge.points", { n: article.points }))
     );
     tile.append(art, trackTag(maps.tracks[article.track]), el("span", "kn-card-title", article.title), meta);
-    tile.addEventListener("click", soon);
+    tile.addEventListener("click", () => openArticle(article));
     return tile;
   }
 

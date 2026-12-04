@@ -6,25 +6,7 @@
   gap: var(--space-12);
   padding: var(--space-16) var(--page-gutter);
   border-radius: var(--radius-xl);
-  background: var(--gradient-hero);
   color: var(--color-text-main);
-}
-
-.home-hero::before {
-  content: "";
-  position: absolute;
-  top: -60px;
-  right: -40px;
-  width: 180px;
-  height: 180px;
-  border-radius: var(--radius-round);
-  background: var(--color-glow-blue);
-  filter: blur(40px);
-  pointer-events: none;
-}
-
-.home-hero > :not(.space-scene) {
-  position: relative;
 }
 
 .home-hero-sub {

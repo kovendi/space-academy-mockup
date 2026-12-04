@@ -136,6 +136,9 @@ window.SEED_EN = (function () {
     "Informatikus alapvizsga": "Computer scientist basic exam",
     "Egyetlen próba: hogyan gondolkodik egy program?": "One try: how does a program think?",
   };
+  Object.assign(DICT, window.SEED_EN_CREW || {});
+  Object.assign(DICT, window.SEED_EN_QUIZ || {});
+  Object.assign(DICT, window.SEED_EN_ARTICLE || {});
   const RULES = [];
   const cache = {};
 

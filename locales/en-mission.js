@@ -45,4 +45,6 @@ Object.assign(window.LOCALES.en, {
   "mission.cta_replay": "Play again",
   "mission.cta_spent": "No tries left",
   "mission.coming_soon": "Coming soon",
+  "mission.arrive_points": "+{n} pts",
+  "mission.arrive_retry": "Brave try! The next round will be better.",
 });

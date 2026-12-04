@@ -15,8 +15,16 @@ window.homeSections = window.homeSections || {};
     return node;
   }
 
-  function comingSoon() {
-    window.toastModule.showToast({ message: window.i18n.t("home.coming_soon"), icon: "info" });
+  let homeData = null;
+
+  // Task -> screen: reading goes to the article in progress (or the suggested one), quizzes to the mission map.
+  function openTask(kind) {
+    if (kind === "quiz") return window.pageTransition.go("../mission/mission.html");
+    const articles = (homeData && homeData.home.articles) || [];
+    const article = window.homeLogic.resumeArticle(articles) || window.homeLogic.suggestedArticle(articles);
+    window.pageTransition.go(
+      article ? "../article/article.html?id=" + encodeURIComponent(article.articleId) + "&from=home" : "../knowledge/knowledge.html"
+    );
   }
 
   function renderStreakBanner(streak, state) {
@@ -51,7 +59,7 @@ window.homeSections = window.homeSections || {};
     row.appendChild(el("span", "home-task-title", t(taskKey(task.kind))));
     if (isNext) row.appendChild(el("span", "home-task-tag", t("home.task_next_tag")));
     row.appendChild(el("span", "home-task-points", t("home.mission_points").replace("{n}", task.reward)));
-    row.addEventListener("click", comingSoon);
+    row.addEventListener("click", () => openTask(task.kind));
     li.appendChild(row);
     return li;
   }
@@ -71,11 +79,12 @@ window.homeSections = window.homeSections || {};
       label: t("home.mission_cta_next").replace("{task}", t(taskKey(s.next.kind))),
       variant: "primary",
       fullWidth: true,
-      onClick: comingSoon,
+      onClick: () => openTask(s.next.kind),
     });
   }
 
   function renderMission(data) {
+    homeData = data;
     const t = window.i18n.t;
     const lang = document.documentElement.lang;
     const logic = window.homeLogic;

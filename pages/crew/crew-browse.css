@@ -1,0 +1,201 @@
+/* Browse view: hero, steps, list rows. */
+
+.crew-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-16);
+  border-radius: var(--radius-xl);
+  background: var(--gradient-hero);
+}
+
+.crew-hero::before {
+  content: "";
+  position: absolute;
+  top: -60px;
+  right: -40px;
+  width: 180px;
+  height: 180px;
+  border-radius: var(--radius-round);
+  background: var(--color-glow-blue);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.crew-hero > * {
+  position: relative;
+}
+
+.crew-hero-title {
+  margin: 0;
+  font-size: var(--font-size-title2);
+  font-weight: 800;
+}
+
+.crew-hero-text {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-subheadline);
+}
+
+.crew-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.crew-step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+  font-size: var(--font-size-footnote);
+}
+
+.crew-step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-xl);
+  height: var(--icon-xl);
+  border-radius: var(--radius-round);
+  background: var(--color-highlight);
+  color: var(--color-on-accent);
+  font-weight: 800;
+}
+
+.crew-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.crew-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: flex-start;
+  gap: var(--space-12);
+  width: 100%;
+  padding: var(--space-12) 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-separator);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+}
+
+.crew-row:active {
+  transform: scale(var(--press-scale));
+  background-image: linear-gradient(var(--color-pressed), var(--color-pressed));
+}
+
+@media (hover: hover) {
+  .crew-row:hover { background-image: linear-gradient(var(--color-hover), var(--color-hover)); }
+}
+
+.crew-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.crew-row-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.crew-row-title {
+  font-size: var(--font-size-headline);
+  font-weight: 700;
+}
+
+.crew-row-sub,
+.crew-row-members {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-footnote);
+}
+
+.crew-row-members {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.crew-row-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-4);
+  font-size: var(--font-size-subheadline);
+  color: var(--color-text-secondary);
+}
+
+.crew-row-side b {
+  color: var(--color-text-main);
+}
+
+.crew-row-rank {
+  font-size: var(--font-size-footnote);
+}
+
+/* Wide screens (tablet / desktop frame): the hero becomes a sticky side panel
+   with the steps stacked, search + list fill the right column. Container
+   query, because the frame scales the page and viewport media queries lie. */
+@container (min-width: 640px) {
+  .crew-feed--browse {
+    --crew-sticky-top: 72px;
+    display: grid;
+    grid-template-columns: minmax(260px, 5fr) 7fr;
+    grid-auto-rows: min-content;
+    column-gap: var(--space-24);
+    align-items: start;
+  }
+
+  .crew-feed--browse > * { grid-column: 2; }
+
+  .crew-feed--browse > .crew-hero {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    position: sticky;
+    top: var(--crew-sticky-top);
+    padding: var(--space-24) var(--space-20);
+    gap: var(--space-16);
+  }
+
+  .crew-feed--browse .crew-steps {
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+
+  /* Rows become rounded tiles, so hover / press tint has room around the content */
+  .crew-feed--browse .crew-row {
+    padding: var(--space-12);
+    border-bottom: 0;
+    border-radius: var(--radius-md);
+  }
+
+  .crew-feed--browse .crew-step {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-10);
+    font-size: var(--font-size-subheadline);
+  }
+}
+
+@container (min-width: 1000px) {
+  .crew-feed--browse .crew-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-24);
+  }
+}

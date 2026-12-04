@@ -5,9 +5,12 @@ document.querySelectorAll("[data-i18n]").forEach((el) => {
   el.textContent = t(el.dataset.i18n);
 });
 
-// App mark: replace with the project's logo (an <img> from assets/) when there is one.
+// App mark: the Space Academy emblem.
 const logo = document.getElementById("login-logo");
-logo.appendChild(window.iconModule.renderIcon("sparkles"));
+const logoImg = document.createElement("img");
+logoImg.src = "../../assets/space-academy-logo.svg";
+logoImg.alt = "";
+logo.appendChild(logoImg);
 
 document.getElementById("login-fields").appendChild(
   window.inputModule.renderInputStack([

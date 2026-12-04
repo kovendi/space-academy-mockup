@@ -5,6 +5,8 @@
 
 /* Bottom nav pinning: the content above it fills the remaining height. */
 .knowledge-page {
+  position: relative;
+  isolation: isolate;
   container: page / inline-size;
   min-height: 100%;
   display: flex;
@@ -55,16 +57,13 @@
   gap: var(--space-8);
   padding: var(--space-14) var(--page-gutter);
   border-radius: var(--radius-xl);
-  background: var(--gradient-hero);
-  color: var(--color-on-brand);
-}
-
-.kn-hero > :not(.space-scene) {
-  position: relative;
+  background: color-mix(in srgb, var(--color-background) 55%, transparent);
+  backdrop-filter: var(--backdrop-blur);
+  color: var(--color-text-main);
 }
 
 .kn-hero .kn-hint {
-  color: var(--color-on-brand);
+  color: var(--color-text-main);
 }
 
 .kn-hero-head {
@@ -123,4 +122,51 @@
   height: 120px;
   margin-inline: var(--page-gutter);
   border-radius: var(--radius-lg);
+}
+
+/* Looping Blender video (astronauts reading in the ship library) as the
+   backdrop. The scrim and the glass cards keep text readable in both themes. */
+.knowledge-bg-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* Sticky, screen-high: on a long page a full-height video would be scaled up
+   by object-fit: cover and zoom into the scene. */
+.knowledge-bg {
+  position: sticky;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100dvh;
+  max-height: 100%;
+  object-fit: cover;
+}
+
+.knowledge-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-background) 70%, transparent) 0%,
+    color-mix(in srgb, var(--color-background) 40%, transparent) 35%,
+    color-mix(in srgb, var(--color-background) 60%, transparent) 100%
+  );
+  pointer-events: none;
+}
+
+.knowledge-page .kn-topic,
+.knowledge-page .kn-list,
+.knowledge-page .kn-continue-card,
+.knowledge-page .kn-new-tile {
+  background: color-mix(in srgb, var(--color-card-background) 70%, transparent);
+  backdrop-filter: var(--backdrop-blur);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .knowledge-bg { display: none; }
 }

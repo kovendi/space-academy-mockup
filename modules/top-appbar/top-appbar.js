@@ -6,8 +6,8 @@
 // ...) and hands them in — the bar itself has no opinion on that content.
 //
 // The one exception: a fixed hamburger menu button is always appended as the
-// last element of the right slot (opens pages/menu/menu.html, the app's
-// global menu) so every page carries the same entry point to it, rightmost
+// last element of the right slot (opens the global menu side drawer,
+// modules/app-drawers) so every page carries the same entry point to it, rightmost
 // in the bar. Pass `hideMenuButton: true` to omit it — only the menu page
 // itself does this, since opening the menu from the menu makes no sense.
 //
@@ -56,15 +56,16 @@ window.topAppbarModule = (function () {
     button.setAttribute("aria-label", window.i18n.t("topbar.menu"));
     button.appendChild(window.iconModule.renderIcon("menu"));
     button.addEventListener("click", () => {
-      window.pageTransition.go("../menu/menu.html");
+      window.appDrawers.showMenu();
     });
     return button;
   }
 
   function renderBell() {
-    const link = document.createElement("a");
+    const link = document.createElement("button");
+    link.type = "button";
     link.className = "top-appbar-icon-button top-appbar-bell";
-    link.href = "../notifications/notifications.html";
+    link.addEventListener("click", () => window.appDrawers.showNotifications());
     link.setAttribute("aria-label", window.i18n.t("notifications.bell_label"));
     link.appendChild(window.iconModule.renderIcon("bell"));
     const user = window.storage && window.storage.getCurrentUser();
@@ -79,6 +80,8 @@ window.topAppbarModule = (function () {
   }
 
   // Circled back arrow: the circle makes it obvious this is a button.
+  const WIDE_MIN_WIDTH = 720; // same breakpoint as the pages' wide layout (@container page)
+
   function renderBackButton(onBack) {
     const button = document.createElement("button");
     button.type = "button";
@@ -119,6 +122,15 @@ window.topAppbarModule = (function () {
     requestAnimationFrame(update);
   }
 
+  // Tablet and wider: there is room, so the avatar keeps its name and points while scrolling.
+  function watchWidth(bar) {
+    if (!window.ResizeObserver) return;
+    new ResizeObserver(() => {
+      if (!bar.isConnected) return;
+      bar.classList.toggle("is-wide", bar.clientWidth >= WIDE_MIN_WIDTH);
+    }).observe(bar);
+  }
+
   function renderTopAppbar({ title, onBack, left, center, right, hideMenuButton, hideBell, chip, largeTitle = true } = {}) {
     const bar = document.createElement("header");
     bar.className = "top-appbar";
@@ -149,6 +161,8 @@ window.topAppbarModule = (function () {
     bar.appendChild(leftSlot);
     bar.appendChild(centerSlot);
     bar.appendChild(rightSlot);
+
+    watchWidth(bar);
 
     const fragment = document.createDocumentFragment();
     fragment.appendChild(bar);

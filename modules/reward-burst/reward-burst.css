@@ -1,0 +1,83 @@
+.reward-burst {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-toast);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.reward-burst--framed {
+  position: absolute;
+  inset: var(--frame-padding);
+  border-radius: var(--radius-xl);
+}
+
+.reward-burst-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* No label: the layer removes itself after the particles' time. */
+.reward-burst--auto {
+  animation: reward-layer-life var(--duration-reward) linear forwards;
+}
+
+@keyframes reward-layer-life {
+  to {
+    opacity: 1;
+  }
+}
+
+.reward-burst-badge {
+  position: absolute;
+  left: var(--burst-x);
+  top: var(--burst-y);
+  padding: var(--space-6) var(--space-14);
+  border-radius: var(--radius-pill);
+  background: var(--color-highlight);
+  color: var(--color-on-accent);
+  font-size: var(--font-size-headline);
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 0 var(--space-24) var(--color-glow-gold);
+  transform: translate(-50%, -50%);
+  animation: reward-badge var(--duration-reward) var(--ease-out) forwards;
+}
+
+@keyframes reward-badge {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -90%) scale(1.25);
+  }
+  30% {
+    transform: translate(-50%, -100%) scale(1);
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -260%) scale(1);
+  }
+}
+
+/* Reduced motion: global.css shortens durations; the badge just fades. */
+.reward-burst--static .reward-burst-badge {
+  animation-name: reward-badge-static;
+}
+
+@keyframes reward-badge-static {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}

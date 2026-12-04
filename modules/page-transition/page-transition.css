@@ -33,3 +33,16 @@ html:has(.page-leave-back) {
 @keyframes page-leave-back {
   to { transform: translateX(100%); }
 }
+
+/* Drawer pages (menu, notifications; <html data-page-drawer>): on a wide screen (tablet and up,
+   >= 720px frame/screen width) the page is a side panel docked to the right edge, so it slides
+   in only as far as its own width instead of covering the whole screen. */
+.iphone-screen { container: screen / inline-size; }
+
+@container screen (min-width: 720px) {
+  html[data-page-drawer] #screen-content {
+    width: min(100%, var(--page-drawer-width));
+    margin-left: auto;
+    box-shadow: var(--shadow-page-edge);
+  }
+}

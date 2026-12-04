@@ -20,13 +20,21 @@
   box-shadow: 0 var(--space-1) 0 var(--color-separator);
 }
 
-.top-appbar.is-titled .profile-chip-text {
+.top-appbar.is-titled:not(.is-wide) .profile-chip-text {
   max-width: 0;
   opacity: 0;
 }
 
-.top-appbar.is-titled .profile-chip {
+.top-appbar.is-titled:not(.is-wide) .profile-chip {
   gap: 0;
+}
+
+.top-appbar.is-wide .profile-chip--compact {
+  padding: var(--space-2) var(--space-10) var(--space-2) var(--space-2);
+}
+
+.top-appbar.is-wide .profile-chip--compact .profile-chip-text {
+  display: flex;
 }
 
 .top-appbar .profile-chip-text {
@@ -109,14 +117,14 @@
   .top-appbar-icon-button:hover,
   .top-appbar-menu-button:hover,
   .top-appbar-back-button:hover {
-    background: var(--color-hover);
+    background-image: linear-gradient(var(--color-hover), var(--color-hover));
   }
 }
 
 .top-appbar-icon-button:active,
 .top-appbar-menu-button:active,
 .top-appbar-back-button:active {
-  background: var(--color-pressed);
+  background-image: linear-gradient(var(--color-pressed), var(--color-pressed));
   transform: scale(0.92);
 }
 

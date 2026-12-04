@@ -28,6 +28,10 @@
   align-items: flex-end;
 }
 
+.overlay--end {
+  justify-content: flex-end;
+}
+
 .overlay--closing {
   animation: overlay-out var(--duration-base) var(--ease-ios) forwards;
 }

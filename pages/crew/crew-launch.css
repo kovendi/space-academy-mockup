@@ -1,0 +1,161 @@
+/* Launch overlay: the "you built something" moment. */
+
+.overlay:has(.crew-launch) {
+  padding: 0;
+  background: var(--color-brand-deep);
+}
+
+.crew-launch {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-12);
+  padding: var(--space-24);
+  background: radial-gradient(circle at 50% 38%, var(--color-brand-surface) 0%, var(--color-brand-deep) 70%);
+  text-align: center;
+}
+
+.crew-launch-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--crew-launch-ring);
+  max-width: 100%;
+  height: var(--flag-xl);
+  margin-bottom: var(--space-24);
+}
+
+.crew-launch-flag {
+  position: relative;
+  box-shadow: 0 0 var(--space-32) var(--color-glow-gold);
+  animation: crew-drop var(--duration-draw) var(--ease-ios) both, crew-glow var(--duration-live-pulse) var(--ease-in-out) var(--duration-draw) infinite alternate;
+}
+
+@keyframes crew-drop {
+  0% { opacity: 0; transform: translateY(calc(var(--crew-launch-fall) * -1)) scale(0.3) rotate(-18deg); }
+  70% { opacity: 1; transform: translateY(var(--space-8)) scale(1.12) rotate(4deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes crew-glow {
+  from { box-shadow: 0 0 var(--space-16) var(--color-glow-gold); }
+  to { box-shadow: 0 0 var(--space-32) var(--space-8) var(--color-glow-gold); }
+}
+
+/* Slowly turning sunburst behind the flag */
+.crew-launch-rays {
+  position: absolute;
+  width: calc(var(--crew-launch-ring) * 1.6);
+  aspect-ratio: 1;
+  border-radius: var(--radius-round);
+  background: repeating-conic-gradient(var(--color-glow-gold) 0deg 6deg, transparent 6deg 24deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 68%);
+  mask-image: radial-gradient(circle, #000 0%, transparent 68%);
+  opacity: 0.5;
+  animation: crew-rays-in var(--duration-slow) var(--ease-out) both, crew-spin calc(var(--duration-ambient) * 2) linear infinite;
+}
+
+@keyframes crew-rays-in { from { opacity: 0; } }
+@keyframes crew-spin { to { rotate: 360deg; } }
+
+.crew-launch-ring {
+  position: absolute;
+  width: var(--flag-xl);
+  aspect-ratio: 1;
+  border: var(--crew-seat-border) solid var(--color-highlight);
+  border-radius: var(--radius-round);
+  opacity: 0;
+  animation: crew-shockwave var(--duration-countup) var(--ease-out) var(--duration-base) both;
+}
+
+.crew-launch-ring--late { animation-delay: calc(var(--duration-base) + var(--duration-slow)); }
+
+@keyframes crew-shockwave {
+  from { opacity: 0.9; transform: scale(0.8); }
+  to { opacity: 0; transform: scale(3.2); }
+}
+
+/* Confetti bursts from the flag, then drifts down */
+.crew-launch-confetti {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+}
+
+.crew-confetti {
+  position: absolute;
+  width: var(--space-8);
+  height: var(--space-12);
+  border-radius: var(--radius-xs);
+  opacity: 0;
+  animation: crew-confetti var(--duration-countup) var(--ease-out) calc(var(--duration-base) + var(--delay)) both;
+}
+
+.crew-confetti--0 { background: var(--color-highlight); }
+.crew-confetti--1 { background: var(--color-primary); }
+.crew-confetti--2 { background: var(--color-accent); }
+.crew-confetti--3 { background: var(--color-positive); }
+.crew-confetti--4 { background: var(--color-negative); }
+.crew-confetti--5 { background: var(--color-text-main); }
+
+@keyframes crew-confetti {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0) scale(0.4); }
+  45% { opacity: 1; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(1); }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--dx) * 1.15), calc(var(--dy) + var(--crew-launch-fall))) rotate(calc(var(--rot) * 2)) scale(1);
+  }
+}
+
+/* Title words rise one by one */
+.crew-launch-title {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4) var(--space-8);
+  font-size: var(--font-size-large-title);
+  font-weight: 800;
+}
+
+.crew-launch-word {
+  animation: crew-rise var(--duration-slow) var(--ease-ios) both;
+  animation-delay: calc(var(--duration-slow) + var(--word-index) * var(--stagger-step) * 2);
+}
+
+@keyframes crew-rise {
+  from { opacity: 0; transform: translateY(var(--space-16)) scale(0.9); }
+}
+
+.crew-launch-text {
+  max-width: var(--crew-launch-ring);
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-callout);
+  animation: crew-rise var(--duration-slow) var(--ease-ios) calc(var(--duration-countup)) both;
+}
+
+.crew-launch-mates {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.crew-wave {
+  animation: crew-rise var(--duration-slow) var(--ease-ios) both;
+  animation-delay: calc(var(--wave-index) * var(--stagger-step) + var(--duration-countup));
+}
+
+.crew-launch-cta {
+  width: 100%;
+  max-width: var(--crew-launch-ring);
+  margin-top: var(--space-12);
+  animation: crew-rise var(--duration-slow) var(--ease-ios) calc(var(--duration-countup) + var(--duration-base)) both;
+}

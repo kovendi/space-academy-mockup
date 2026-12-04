@@ -17,7 +17,7 @@ function renderLanguage() {
     variant: "segmented",
     ariaLabel: t("settings.language_label"),
     activeId: window.i18n.getLanguage(),
-    items: Object.keys(window.LOCALES).map((code) => ({ id: code, label: t(`settings.language_${code}`) })),
+    items: Object.keys(window.LOCALES).map((code) => ({ id: code, label: t(`settings.language_${code}`), icon: "chat" })),
     onChange: (code) => {
       window.i18n.setLanguage(code);
       window.location.reload();
@@ -32,7 +32,7 @@ function renderTheme() {
     variant: "segmented",
     ariaLabel: t("theme.label"),
     activeId: window.theme.getTheme(),
-    items: window.theme.THEMES.map((id) => ({ id, label: t(`theme.${id}`) })),
+    items: window.theme.THEMES.map((id) => ({ id, label: t(`theme.${id}`), icon: { system: "sliders", dark: "star", light: "sparkles" }[id] })),
     onChange: (id) => window.theme.setTheme(id),
   });
   return renderSection("settings.group_theme", chips);
@@ -50,7 +50,7 @@ function renderScenarioPicker(name, labelKey, optionKeys) {
     variant: "segmented",
     ariaLabel: t(labelKey),
     activeId: window.mockSettings.get(name),
-    items: window.mockSettings.OPTIONS[name].map((id) => ({ id, label: t(optionKeys + id) })),
+    items: window.mockSettings.OPTIONS[name].map((id) => ({ id, label: t(optionKeys + id), icon: { normal: "check", slow: "clock", error: "exclamationmark-circle", empty: "info" }[id] })),
     onChange: (value) => {
       window.mockSettings.set(name, value);
       window.toastModule.showToast({ message: t("settings.mock_saved"), icon: "check" });

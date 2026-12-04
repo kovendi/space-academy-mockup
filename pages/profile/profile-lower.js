@@ -48,7 +48,9 @@
 
     row.appendChild(text);
     row.appendChild(window.iconModule.renderIcon("chevron-right"));
-    row.addEventListener("click", comingSoon);
+    row.addEventListener("click", function () {
+      window.pageTransition.go("../crew/crew.html");
+    });
     section.appendChild(row);
     return section;
   }

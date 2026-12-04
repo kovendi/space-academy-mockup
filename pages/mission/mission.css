@@ -6,6 +6,8 @@
 /* Bottom nav pinning: the content above it fills the remaining height. */
 .mission-page {
   container: page / inline-size;
+  position: relative;
+  isolation: isolate;
   min-height: 100%;
   display: flex;
   flex-direction: column;
@@ -13,6 +15,37 @@
 
 .mission-content {
   flex: 1;
+}
+
+/* Looping Blender video (ship flying into the infinite, star streaks and light
+   gates rushing past around the centre) as the backdrop. The scrim keeps the
+   map the focus and the text readable in both themes. */
+.mission-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.mission-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-background) 70%, transparent) 0%,
+    color-mix(in srgb, var(--color-background) 40%, transparent) 35%,
+    color-mix(in srgb, var(--color-background) 60%, transparent) 100%
+  );
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mission-bg { display: none; }
 }
 
 .mission-feed {

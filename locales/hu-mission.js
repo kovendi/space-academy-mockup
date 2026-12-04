@@ -45,4 +45,6 @@ Object.assign(window.LOCALES.hu, {
   "mission.cta_replay": "Újrajátszás",
   "mission.cta_spent": "Nincs több próba",
   "mission.coming_soon": "Hamarosan elérhető",
+  "mission.arrive_points": "+{n} pont",
+  "mission.arrive_retry": "Bátor próbálkozás! A következő menet jobb lesz.",
 });

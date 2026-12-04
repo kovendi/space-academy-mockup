@@ -5,8 +5,8 @@
 window.homeSections = window.homeSections || {};
 
 (function () {
-  function soon() {
-    window.toastModule.showToast({ message: window.i18n.t("home.coming_soon"), icon: "info" });
+  function openArticle(article) {
+    window.pageTransition.go("../article/article.html?id=" + encodeURIComponent(article.articleId) + "&from=home");
   }
 
   function renderCover(article) {
@@ -47,7 +47,7 @@ window.homeSections = window.homeSections || {};
     content.className = "home-continue";
     content.append(
       row,
-      window.buttonModule.renderButton({ label: t("home.continue_cta"), variant: "primary", onClick: soon })
+      window.buttonModule.renderButton({ label: t("home.continue_cta"), variant: "primary", onClick: () => openArticle(article) })
     );
 
     const quiz = quizzes.find(function (q) {
@@ -78,7 +78,7 @@ window.homeSections = window.homeSections || {};
     content.className = "home-continue";
     content.append(
       row,
-      window.buttonModule.renderButton({ label: t("home.continue_empty_cta"), variant: "primary", onClick: soon })
+      window.buttonModule.renderButton({ label: t("home.continue_empty_cta"), variant: "primary", onClick: () => openArticle(article) })
     );
     return window.cardModule.renderCard({ icon: "book", title: t("home.continue_empty_title"), content: content });
   }

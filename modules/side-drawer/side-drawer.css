@@ -1,0 +1,60 @@
+.side-drawer {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, var(--side-drawer-width));
+  height: 100%;
+  box-sizing: border-box;
+  background: var(--color-background);
+  box-shadow: var(--shadow-page-edge);
+  animation: side-drawer-in var(--duration-page) var(--ease-ios);
+}
+
+.overlay--closing .side-drawer {
+  animation: side-drawer-out var(--duration-page-leave) var(--ease-ios) forwards;
+}
+
+@keyframes side-drawer-in {
+  from { transform: translateX(100%); }
+}
+
+@keyframes side-drawer-out {
+  to { transform: translateX(100%); }
+}
+
+/* The overlay sits in the device frame, outside the screen: keep the notch clear on the phone frame. */
+.iphone-frame--mobile .side-drawer {
+  padding-top: var(--side-drawer-notch-inset);
+}
+
+.side-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  padding: var(--space-12) var(--page-gutter) var(--space-8);
+}
+
+.side-drawer-title {
+  margin: 0;
+  min-width: 0;
+  font-size: var(--font-size-title2);
+  font-weight: 800;
+  color: var(--color-text-main);
+}
+
+.side-drawer-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.side-drawer-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.side-drawer-body::-webkit-scrollbar {
+  display: none;
+}

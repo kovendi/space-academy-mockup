@@ -148,3 +148,37 @@
   from { transform: rotate(0deg) translateX(170px); }
   to { transform: rotate(360deg) translateX(170px); }
 }
+
+/* Video/image backdrop: visible at every width, dimmed from the left so the hero text stays readable. */
+.space-scene--media {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.space-scene-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.space-scene--media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--color-brand-deep) 85%, transparent) 0%,
+    color-mix(in srgb, var(--color-brand-deep) 35%, transparent) 70%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .space-scene-video {
+    display: none;
+  }
+}

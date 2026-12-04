@@ -32,6 +32,10 @@
   padding: var(--space-2);
 }
 
+.profile-chip--compact .profile-chip-text {
+  display: none;
+}
+
 .profile-chip-avatar {
   display: flex;
   align-items: center;

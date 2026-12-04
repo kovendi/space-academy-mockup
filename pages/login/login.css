@@ -11,47 +11,46 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   gap: var(--space-24);
   padding: var(--space-24);
 }
 
-/* Ambient brand light in the corners, kept away from the logo (no busy
-   background behind a logo). */
-.login-page::before,
-.login-page::after {
-  content: "";
+/* Looping space video as the page background; the scrim keeps text and
+   fields readable. */
+.login-bg {
   position: absolute;
-  z-index: -1;
-  width: 80%;
-  aspect-ratio: 1;
-  border-radius: var(--radius-round);
-  filter: blur(64px);
-  opacity: 0.35;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   pointer-events: none;
-  animation: login-drift var(--duration-ambient) var(--ease-in-out) infinite alternate;
 }
 
 .login-page::before {
-  top: -30%;
-  left: -40%;
-  background: var(--color-glow-blue);
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-background) 65%, transparent) 0%,
+    color-mix(in srgb, var(--color-background) 10%, transparent) 30%,
+    color-mix(in srgb, var(--color-background) 10%, transparent) 55%,
+    color-mix(in srgb, var(--color-background) 80%, transparent) 100%
+  );
+  pointer-events: none;
 }
 
-.login-page::after {
-  bottom: -30%;
-  right: -40%;
-  background: var(--color-glow-gold);
-  animation-direction: alternate-reverse;
-}
-
-@keyframes login-drift {
-  to {
-    transform: translate(12%, 10%) scale(1.1);
+@media (prefers-reduced-motion: reduce) {
+  .login-bg {
+    display: none;
   }
 }
 
 .login-header {
+  margin-bottom: auto; /* header up top, form at the bottom: the centre of the video stays free */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -70,9 +69,10 @@
   color: var(--color-accent);
 }
 
-.login-logo svg {
-  width: var(--icon-xl);
-  height: var(--icon-xl);
+.login-logo img {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .login-title {
