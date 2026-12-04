@@ -72,12 +72,12 @@ window.quizSections = window.quizSections || {};
   function renderPlay({ quiz, questions, onFinish }) {
     const t = window.i18n.t;
     const L = window.quizLogic;
-    const per = L.pointsPerAnswer(quiz);
     const root = el("div", "quiz-play");
     const answers = [];
     const clock = { limit: quiz.timeLimit * 60000, left: quiz.timeLimit * 60000, spent: 0, running: false, last: 0, frame: 0 };
     let index = 0;
     let points = 0;
+    let rightCount = 0;
     let combo = 0;
     let lastSecond = -1;
 
@@ -198,8 +198,10 @@ window.quizSections = window.quizSections || {};
       setMark(buttons[question.a], "check");
       if (correct) {
         combo += 1;
-        points += per;
-        floatGain(buttons[choice], fill(t("quiz.points_gain"), { n: per }));
+        const gain = L.pointsFor(quiz, rightCount + 1) - points;
+        rightCount += 1;
+        points += gain;
+        floatGain(buttons[choice], fill(t("quiz.points_gain"), { n: gain }));
         paintScore();
         paintStreak();
         if (combo >= L.COMBO_FROM) window.rewardBurst.play({ origin: buttons[choice], label: fill(t("quiz.combo_burst"), { n: combo }) });

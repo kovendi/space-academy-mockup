@@ -43,6 +43,18 @@ window.missionSections = window.missionSections || {};
     return layer;
   }
 
+  // "Still missing: 2 reads, 3 solves, 4 flawless" - or the all-clear.
+  function todoText(world) {
+    const t = window.i18n.t;
+    const m = world.missing;
+    if (!m.read && !m.solved && !m.perfect) return t("mission.world_todo_done");
+    const parts = [];
+    if (m.read) parts.push(fill(t("mission.todo_read"), { n: m.read }));
+    if (m.solved) parts.push(fill(t("mission.todo_solved"), { n: m.solved }));
+    if (m.perfect) parts.push(fill(t("mission.todo_perfect"), { n: m.perfect }));
+    return `${t("mission.world_todo")} ${parts.join(" · ")}`;
+  }
+
   function renderWorld(world, item, index) {
     const t = window.i18n.t;
     const banner = el("section", "mission-world");
@@ -57,11 +69,18 @@ window.missionSections = window.missionSections || {};
     text.append(el("span", "mission-world-kicker", t("mission.world")), el("h2", "mission-world-name", world.track.name));
 
     const score = el("div", "mission-world-score");
-    const stars = el("span", "mission-world-stars");
-    stars.append(window.iconModule.renderIcon("star-filled"), el("span", "", `${world.stars}/${world.maxStars}`));
-    const count = world.complete ? t("mission.world_complete") : fill(t("mission.world_progress"), { done: world.done, total: world.levels.length });
-    score.append(stars, el("span", "mission-world-count", count));
+    score.append(el("span", "mission-world-percent", `${world.percent}%`), el("span", "mission-world-count", t("mission.world_percent_label")));
     banner.append(orb, text, score);
+    const bar = el("div", "mission-world-bar");
+    bar.setAttribute("role", "progressbar");
+    bar.setAttribute("aria-valuemin", "0");
+    bar.setAttribute("aria-valuemax", "100");
+    bar.setAttribute("aria-valuenow", String(world.percent));
+    const fillBar = el("span", "mission-world-bar-fill");
+    place(fillBar, { p: world.percent });
+    bar.appendChild(fillBar);
+    banner.appendChild(bar);
+    banner.appendChild(el("p", "mission-world-todo", todoText(world)));
     return banner;
   }
 
@@ -71,7 +90,7 @@ window.missionSections = window.missionSections || {};
     for (let i = 0; i < STAR_COUNT; i += 1) {
       const star = window.iconModule.renderIcon("star-filled");
       star.classList.add("mission-star");
-      if (i < quiz.stars) star.classList.add("mission-star--lit");
+      if (quiz.slots[i]) star.classList.add("mission-star--lit");
       place(star, { s: i });
       row.appendChild(star);
     }
@@ -83,7 +102,8 @@ window.missionSections = window.missionSections || {};
     const meta = el("div", "mission-node-meta");
     if (quiz.state === "locked") {
       meta.classList.add("mission-node-meta--locked");
-      meta.append(window.iconModule.renderIcon("lock"), el("span", "", fill(t("mission.opens_in"), { n: quiz.opensInDays })));
+      const reason = quiz.lockReason === "parent" ? fill(t("mission.needs_parent"), { title: quiz.parentTitle }) : fill(t("mission.opens_in"), { n: quiz.opensInDays });
+      meta.append(window.iconModule.renderIcon("lock"), el("span", "", reason));
       return meta;
     }
     if (quiz.attempts.used > 0) {
@@ -91,12 +111,21 @@ window.missionSections = window.missionSections || {};
     } else {
       meta.appendChild(el("span", "", fill(t("mission.questions"), { n: quiz.questions })));
     }
-    if (quiz.boss) {
+    if (quiz.exam) {
+      const tag = el("span", "mission-node-tag");
+      tag.append(window.iconModule.renderIcon("shield"), el("span", "", t("mission.exam_tag")));
+      meta.appendChild(tag);
+    } else if (quiz.boss) {
       const tag = el("span", "mission-node-tag");
       tag.append(window.iconModule.renderIcon("shield"), el("span", "", t("mission.single_try")));
       meta.appendChild(tag);
     } else {
       meta.appendChild(el("span", "", fill(t("mission.tries"), { n: quiz.attempts.max })));
+    }
+    if (quiz.unread > 0) {
+      const read = el("span", "mission-node-tag mission-node-tag--read");
+      read.append(window.iconModule.renderIcon("book"), el("span", "", fill(t(quiz.unread === 1 ? "mission.unread_one" : "mission.unread_many"), { n: quiz.unread })));
+      meta.appendChild(read);
     }
     return meta;
   }
@@ -119,6 +148,7 @@ window.missionSections = window.missionSections || {};
     if (quiz.boss) node.classList.add("mission-node--boss");
     place(node, { x: item.x, y: item.y, tone: `var(--chart-${tone})`, i: index });
     node.dataset.quizId = quiz.id;
+    if (quiz.parentId) node.dataset.parentId = quiz.parentId;
 
     const button = el("button", "mission-node-btn");
     button.type = "button";
@@ -164,9 +194,9 @@ window.missionSections = window.missionSections || {};
   // Redraws the road for the current map width (node x positions are percentages).
   function drawPath(path, width, height, nodes, levelsById) {
     path.setAttribute("viewBox", `0 0 ${width} ${height}`);
-    const points = nodes.map((n) => ({ id: n.id, x: (n.x * width) / 100, y: n.y }));
+    const points = nodes.map((n) => ({ id: n.id, parentId: n.parentId, x: (n.x * width) / 100, y: n.y }));
     const segments = L.segments(points, levelsById);
-    const roads = segments.map((s) => svg("path", { d: L.curve(s.from, s.to), class: s.walked ? "mission-road mission-road--walked" : "mission-road", pathLength: "1" }));
+    const roads = segments.map((s) => svg("path", { d: L.curve(s.from, s.to), class: s.walked ? "mission-road mission-road--walked" : "mission-road", pathLength: "1", "data-to": s.to.id }));
     const dashes = segments.map((s) => svg("path", { d: L.curve(s.from, s.to), class: "mission-road-dash" }));
     path.replaceChildren(...roads, ...dashes);
   }

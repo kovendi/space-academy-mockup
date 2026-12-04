@@ -42,7 +42,11 @@ Object.assign(window.LOCALES.en, {
 Object.assign(window.LOCALES.en, {
   "article.title": "Article",
   "article.minutes": "{m} min read",
-  "article.cta_read": "I read it (+{n} points)",
+  "article.cta_read": "Claim +{n} points!",
+  "article.cta_wait": "+{n} points · {s} s left",
+  "article.claim_hint": "Keep reading, your points are charging…",
+  "article.toast_wait": "{s} more seconds to earn the points. Keep reading!",
+  "article.claim_ready": "Ready! Tap to bank your {n} points.",
   "article.reward": "+{n} points",
   "article.toast_earned": "{n} points added",
   "article.done_title": "Points earned",

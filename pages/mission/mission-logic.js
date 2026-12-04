@@ -5,26 +5,30 @@
 
 window.missionLogic = (function () {
   const MAX_STARS = 3;
-  // Share of correct answers needed for 3 / 2 / 1 stars (mock rule, see docs/mission-ui.md).
-  const STAR_STEPS = [
-    { min: 1, stars: 3 },
-    { min: 0.8, stars: 2 },
-    { min: 0.5, stars: 1 },
-  ];
+  // Every level has three star slots, earned in any order (see docs/mission-ui.md):
+  //   0 read     = every related article is read (no article = nothing to read, so it counts)
+  //   1 solved   = the quiz is solved (at least SOLVE_SHARE of the answers right)
+  //   2 perfect  = the quiz is solved without a mistake
+  const STAR_SLOTS = ["read", "solved", "perfect"];
+  const SOLVE_SHARE = 0.5;
 
   const NODE_ROW = 112;
-  const BANNER_ROW = 84;
+  const BANNER_ROW = 112;
   const PAD_BOTTOM = 40;
   const PAD_TOP = 56;
   const PATH_CENTER = 50;
   const PATH_SWING = 24;
   const PATH_WAVE = 1.4;
 
-  function starsFor(best, total) {
-    if (best === null || best === undefined || total <= 0) return 0;
-    const share = best / total;
-    const step = STAR_STEPS.find((s) => share >= s.min);
-    return step ? step.stars : 0;
+  // Related articles that are not read yet (articles are storage objects with a `read` flag).
+  function unreadArticles(articles) {
+    return (articles || []).filter((a) => !a || a.read !== true);
+  }
+
+  // Which of the three stars are lit: [read, solved, perfect]. `best` = best correct count so far.
+  function starSlots({ best, questions, unread }) {
+    const played = best !== null && best !== undefined && questions > 0;
+    return [unread === 0, played && best / questions >= SOLVE_SHARE, played && best >= questions];
   }
 
   function baseState(quiz) {
@@ -32,21 +36,40 @@ window.missionLogic = (function () {
     return quiz.attempts.used > 0 ? "done" : "open";
   }
 
-  // Adds level number, state (locked | done | current | open), stars, tries left, boss flag.
+  // Adds level number, state (locked | done | current | open), star slots, tries left, boss flag.
+  // The levels form a tree: `after` = id of the parent level (none = the root, the profession's
+  // entry exam). A level opens once its parent was played; the list lists parents before children.
+  // lockReason: "period" (opens in N days) | "parent" (the parent was not played yet).
   // The first open quiz that was never played is the "current" one (the recommended next step).
   function decorate(quizzes) {
+    const byId = {};
     const list = (quizzes || []).map((quiz, index) => {
       const triesLeft = Math.max(0, quiz.attempts.max - quiz.attempts.used);
-      const stars = starsFor(quiz.best, quiz.questions);
-      return {
+      const unread = unreadArticles(quiz.articles).length;
+      const slots = starSlots({ best: quiz.best, questions: quiz.questions, unread });
+      const parent = quiz.after ? byId[quiz.after] : null;
+      const parentOpen = !parent || parent.attempts.used > 0;
+      let state = baseState(quiz);
+      let lockReason = state === "locked" ? "period" : null;
+      if (!parentOpen && state !== "done") { state = "locked"; lockReason = lockReason || "parent"; }
+      const stars = slots.filter(Boolean).length;
+      const level = {
         ...quiz,
         level: index + 1,
-        state: baseState(quiz),
+        parentId: quiz.after || null,
+        parentTitle: parent ? parent.title : null,
+        state,
+        lockReason,
+        slots,
+        unread,
         stars,
         triesLeft,
         boss: quiz.attempts.max === 1,
-        canRetry: baseState(quiz) === "done" && triesLeft > 0 && stars < MAX_STARS,
+        exam: !quiz.after,
+        canRetry: state === "done" && triesLeft > 0 && !slots[2],
       };
+      byId[quiz.id] = level;
+      return level;
     });
     const current = list.find((q) => q.state === "open");
     if (current) current.state = "current";
@@ -59,7 +82,10 @@ window.missionLogic = (function () {
         const own = levels.filter((q) => q.track === track.id);
         const stars = own.reduce((sum, q) => sum + q.stars, 0);
         const done = own.filter((q) => q.state === "done").length;
+        const sum = summary(own);
         return {
+          percent: sum.percent,
+          missing: sum.missing,
           track,
           number: index + 1,
           levels: own,
@@ -87,19 +113,55 @@ window.missionLogic = (function () {
     return list.length ? list[0].id : null;
   }
 
+  // Progress of one profession: its percentage is the share of lit stars (3 per level), and
+  // `missing` counts the dark star slots by kind, so the player sees what is left to perfect it.
   function summary(levels) {
     const list = levels || [];
+    const stars = list.reduce((sum, q) => sum + q.stars, 0);
+    const maxStars = list.length * MAX_STARS;
     return {
       done: list.filter((q) => q.state === "done").length,
       total: list.length,
-      stars: list.reduce((sum, q) => sum + q.stars, 0),
-      maxStars: list.length * MAX_STARS,
+      stars,
+      maxStars,
+      percent: maxStars ? Math.round((stars / maxStars) * 100) : 0,
+      missing: {
+        read: list.filter((q) => !q.slots[0]).length,
+        solved: list.filter((q) => !q.slots[1]).length,
+        perfect: list.filter((q) => !q.slots[2]).length,
+      },
+      unreadArticles: list.reduce((sum, q) => sum + q.unread, 0),
       current: list.find((q) => q.state === "current") || null,
     };
   }
 
-  function pathX(index) {
-    return Math.round((PATH_CENTER + PATH_SWING * Math.sin(index * PATH_WAVE)) * 10) / 10;
+  const SPREAD_BASE = 30;
+  const SPREAD_PER_LANE = 7;
+  const SPREAD_MAX = 44;
+  const SWING_BRANCHED = 8;
+  const SWING_MANY = 6;
+
+  function pathX(index, lane, lanes) {
+    const branched = lanes > 1;
+    const spread = Math.min(SPREAD_MAX, SPREAD_BASE + Math.max(0, lanes - 2) * SPREAD_PER_LANE);
+    const offset = branched ? (lane / (lanes - 1) - 0.5) * spread : 0;
+    const swing = lanes > 2 ? SWING_MANY : branched ? SWING_BRANCHED : PATH_SWING;
+    return Math.round((PATH_CENTER + offset + swing * Math.sin(index * PATH_WAVE)) * 10) / 10;
+  }
+
+  // Lane (column) of every level: the first child continues its parent's lane, every further
+  // child opens a new lane. Returns { laneOf, lanes }.
+  function assignLanes(levels) {
+    const laneOf = {};
+    const used = {};
+    let lanes = 0;
+    levels.forEach((q) => {
+      if (!q.parentId || laneOf[q.parentId] === undefined) laneOf[q.id] = 0;
+      else if (!used[q.parentId]) { laneOf[q.id] = laneOf[q.parentId]; used[q.parentId] = true; }
+      else laneOf[q.id] = lanes;
+      lanes = Math.max(lanes, laneOf[q.id] + 1);
+    });
+    return { laneOf, lanes };
   }
 
   // Positions for the map, which grows upwards: the first world sits at the bottom.
@@ -109,10 +171,12 @@ window.missionLogic = (function () {
     let cursor = PAD_BOTTOM;
     let index = 0;
     worlds.forEach((world, worldIndex) => {
+      const { laneOf, lanes } = assignLanes(world.levels);
       items.push({ kind: "banner", worldIndex, fromBottom: cursor + BANNER_ROW / 2 });
       cursor += BANNER_ROW;
       world.levels.forEach((quiz) => {
-        items.push({ kind: "node", id: quiz.id, worldIndex, x: pathX(index), fromBottom: cursor + NODE_ROW / 2 });
+        const rootX = lanes > 1 && !quiz.parentId ? PATH_CENTER : pathX(index, laneOf[quiz.id], lanes);
+        items.push({ kind: "node", id: quiz.id, parentId: quiz.parentId, worldIndex, x: rootX, fromBottom: cursor + NODE_ROW / 2 });
         cursor += NODE_ROW;
         index += 1;
       });
@@ -127,15 +191,18 @@ window.missionLogic = (function () {
     return `M ${from.x} ${from.y} C ${from.x} ${mid}, ${to.x} ${mid}, ${to.x} ${to.y}`;
   }
 
-  // The path between consecutive nodes; "walked" up to and including the current level.
+  // The road from every level to its parent; "walked" once the parent was played and the
+  // level is reachable.
   function segments(nodes, levelsById) {
-    const out = [];
-    for (let i = 0; i < nodes.length - 1; i += 1) {
-      const next = levelsById[nodes[i + 1].id].state;
-      out.push({ from: nodes[i], to: nodes[i + 1], walked: next === "done" || next === "current" });
-    }
-    return out;
+    const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
+    return nodes
+      .filter((n) => n.parentId && byId[n.parentId])
+      .map((n) => ({
+        from: byId[n.parentId],
+        to: n,
+        walked: levelsById[n.parentId].state === "done" && levelsById[n.id].state !== "locked",
+      }));
   }
 
-  return { MAX_STARS, NODE_ROW, BANNER_ROW, starsFor, decorate, groupWorlds, professions, pickTrack, summary, pathX, layout, curve, segments };
+  return { MAX_STARS, STAR_SLOTS, NODE_ROW, BANNER_ROW, unreadArticles, starSlots, decorate, groupWorlds, professions, pickTrack, summary, pathX, layout, curve, segments };
 })();

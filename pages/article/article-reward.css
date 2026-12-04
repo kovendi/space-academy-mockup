@@ -1,6 +1,100 @@
 /* Reward block under the text: claim button, then the "points earned" panel. */
 .article-claim {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
   min-height: var(--tap-min);
+  font-weight: 800;
+  isolation: isolate;
+}
+
+.article-claim-label {
+  position: relative;
+  z-index: 1;
+}
+
+.article-claim-star {
+  position: relative;
+  z-index: 1;
+  width: var(--icon-md);
+  height: var(--icon-md);
+  color: var(--color-warning);
+}
+
+/* Charging: dark glass with a bright bar that fills as the seconds pass. */
+.article-claim.is-locked {
+  background: color-mix(in srgb, var(--color-background) 78%, transparent);
+  color: var(--color-text-main);
+  box-shadow: inset 0 0 0 var(--space-1) color-mix(in srgb, var(--color-accent) 70%, transparent);
+  backdrop-filter: var(--backdrop-blur);
+}
+
+.article-claim.is-ready .article-claim-fill {
+  display: none;
+}
+
+.article-claim-fill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  transform-origin: left center;
+  transform: scaleX(var(--p, 0));
+  transition: transform 1s linear;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--color-accent) 55%, transparent), color-mix(in srgb, var(--color-primary) 55%, transparent));
+}
+
+.article-claim.is-locked .article-claim-star {
+  opacity: 0.7;
+}
+
+/* Ready: solid and still; only the unlock moment animates (one pop, two soft glows). */
+.article-claim.is-ready {
+  background: linear-gradient(90deg, var(--color-accent), var(--color-primary));
+  color: var(--color-on-primary);
+}
+
+.article-claim.is-unlocked {
+  animation: article-unlock 600ms var(--ease-out), article-glow 1.2s var(--ease-in-out) 600ms 2;
+}
+
+.article-claim.is-denied {
+  animation: article-shake var(--duration-slow) var(--ease-out);
+}
+
+@keyframes article-glow {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-primary) 55%, transparent); }
+  50% { box-shadow: 0 0 var(--space-16) var(--space-4) color-mix(in srgb, var(--color-primary) 55%, transparent); }
+}
+
+@keyframes article-unlock {
+  0% { transform: scale(0.96); }
+  40% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes article-shake {
+  25% { transform: translateX(calc(var(--space-4) * -1)); }
+  75% { transform: translateX(var(--space-4)); }
+}
+
+.article-claim-hint {
+  margin: var(--space-8) 0 0;
+  text-align: center;
+  font-size: var(--font-size-caption1);
+  color: var(--color-text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article-claim,
+  .article-claim.is-unlocked {
+    animation: none;
+  }
+  .article-claim-fill {
+    transition: none;
+  }
 }
 
 .article-reward--earned {

@@ -166,7 +166,6 @@
   font-size: var(--font-size-subheadline);
 }
 
-.quiz-points-bonus { color: var(--color-highlight); font-weight: 700; }
 
 .quiz-points-note {
   max-width: 34ch;

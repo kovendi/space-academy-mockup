@@ -65,7 +65,8 @@ window.quizSections = window.quizSections || {};
     const stars = Array.from({ length: window.missionLogic.MAX_STARS }, (_, i) => {
       const star = el("span", "quiz-star");
       star.appendChild(window.iconModule.renderIcon("star-filled"));
-      if (i < quiz.stars && i >= r.stars) star.classList.add("quiz-star--kept");
+      star.setAttribute("title", window.i18n.t(`mission.star_${window.missionLogic.STAR_SLOTS[i]}`));
+      if (r.slots[i] && !r.newSlots.includes(i)) star.classList.add("quiz-star--kept");
       return star;
     });
     row.append(...stars);
@@ -76,14 +77,18 @@ window.quizSections = window.quizSections || {};
     const t = window.i18n.t;
     const lines = [];
     if (r.stars >= window.missionLogic.MAX_STARS) lines.push(t("quiz.res_all_stars"));
-    else if (r.toNextStar > 0) lines.push(fill(t(r.stars === 0 ? "quiz.res_first_star" : "quiz.res_next_star"), { n: r.toNextStar }));
+    else {
+      if (!r.slots[0]) lines.push(fill(t(r.unread === 1 ? "quiz.res_star_read_one" : "quiz.res_star_read"), { n: r.unread }));
+      if (!r.slots[1]) lines.push(t("quiz.res_star_solved"));
+      else if (!r.slots[2]) lines.push(t("quiz.res_star_perfect"));
+    }
     lines.push(r.triesLeft > 0 ? fill(t("quiz.res_tries_left"), { n: r.triesLeft }) : t("quiz.res_no_tries"));
     const box = el("div", "quiz-hint");
     lines.forEach((line) => box.appendChild(el("p", "quiz-hint-line", line)));
     return box;
   }
 
-  function renderPoints(r, per) {
+  function renderPoints(r) {
     const t = window.i18n.t;
     const box = el("section", "quiz-points");
     const value = el("span", "quiz-points-value");
@@ -91,8 +96,7 @@ window.quizSections = window.quizSections || {};
     if (r.earned > 0) {
       value.textContent = "+0";
       const lines = el("div", "quiz-points-lines");
-      lines.appendChild(el("span", "", fill(t("quiz.res_breakdown"), { n: r.correct, per })));
-      if (r.bonus > 0) lines.appendChild(el("span", "quiz-points-bonus", `${t("quiz.res_bonus")} +${r.bonus}`));
+      lines.appendChild(el("span", "", fill(t("quiz.res_breakdown"), { n: r.correct, total: r.total })));
       box.append(value, label, lines);
     } else {
       box.classList.add("quiz-points--none");
@@ -172,7 +176,7 @@ window.quizSections = window.quizSections || {};
     const root = el("div", `quiz-result quiz-result--${r.verdict}`);
     const { hero, medal } = renderHero(r, ctx.timeUp, ctx.ms);
     const { row: starRow, stars } = renderStars(r, ctx.quiz);
-    const points = renderPoints(r, window.quizLogic.pointsPerAnswer(ctx.quiz));
+    const points = renderPoints(r);
     const season = renderSeason(ctx.season);
     const badges = ctx.badges.map(renderBadge);
     const hint = renderHint(r, ctx.quiz);
@@ -208,7 +212,7 @@ window.quizSections = window.quizSections || {};
     // The choreography. Runs once the view is in the page.
     async function run() {
       await play(medal, "quiz-medal--in");
-      for (let i = 0; i < r.stars; i += 1) {
+      for (const i of r.newSlots) {
         await play(stars[i], "quiz-star--lit");
         window.rewardBurst.play({ origin: stars[i] });
       }

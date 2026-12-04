@@ -53,8 +53,11 @@ function renderArticle(article) {
 
   if (article.read) showEarned(false);
   else {
-    reward.appendChild(B.renderClaim(article, claim));
-    startTracking(article.id);
+    const min = window.storage.ARTICLE_MIN_SECONDS;
+    const left = () => Math.max(0, min - window.storage.getArticleTime(article.id));
+    const gate = B.renderClaim(article, claim, left(), min);
+    reward.appendChild(gate.node);
+    startTracking(article.id, () => gate.update(left()), left);
   }
 
   const text = document.createElement("article");
@@ -66,13 +69,18 @@ function renderArticle(article) {
 }
 
 // Counts the seconds the page is open and visible; the storage turns a minute into "reading".
-const TICK_MS = 5000;
+const TICK_MS = 1000;
 let tracker = null;
 
-function startTracking(id) {
+// Ticks every second (visible tab only); the claim button unlocks once the minimum time is reached.
+function startTracking(id, onTick, left) {
   stopTracking();
+  if (left() === 0) return;
   tracker = setInterval(() => {
-    if (!document.hidden) window.storage.addArticleTime(id, TICK_MS / 1000);
+    if (document.hidden) return;
+    window.storage.addArticleTime(id, TICK_MS / 1000);
+    onTick();
+    if (left() === 0) stopTracking();
   }, TICK_MS);
 }
 

@@ -21,10 +21,15 @@ window.missionSections = window.missionSections || {};
     for (let i = 0; i < window.missionLogic.MAX_STARS; i += 1) {
       const star = window.iconModule.renderIcon("star-filled");
       star.classList.add("mission-star");
-      if (i < quiz.stars) star.classList.add("mission-star--lit");
+      if (quiz.slots[i]) star.classList.add("mission-star--lit");
       row.appendChild(star);
     }
     return row;
+  }
+
+  function lockedText(quiz) {
+    const t = window.i18n.t;
+    return quiz.lockReason === "parent" ? fill(t("mission.sheet_needs_parent"), { title: quiz.parentTitle }) : t("mission.sheet_locked");
   }
 
   function renderHero(quiz, world) {
@@ -41,8 +46,44 @@ window.missionSections = window.missionSections || {};
     const side = el("div", "mission-sheet-side");
     side.append(badge, renderStars(quiz));
     hero.append(side, text);
-    hero.appendChild(el("p", "mission-sheet-result", quiz.state === "locked" ? t("mission.sheet_locked") : result));
+    hero.appendChild(el("p", "mission-sheet-result", quiz.state === "locked" ? lockedText(quiz) : result));
     return hero;
+  }
+
+  // The three stars and exactly what earns each one, in any order.
+  function renderStarGuide(quiz) {
+    const t = window.i18n.t;
+    const read = quiz.articles.filter((a) => a.read).length;
+    const played = quiz.attempts.used > 0 && quiz.best !== null;
+    const rows = [
+      {
+        title: t("mission.star_read"),
+        note: !quiz.articles.length ? t("mission.star_read_none") : quiz.unread === 0 ? t("mission.star_read_all") : fill(t("mission.star_read_left"), { read, total: quiz.articles.length }),
+      },
+      {
+        title: t("mission.star_solved"),
+        note: quiz.slots[1] ? t("mission.star_done") : played ? fill(t("mission.star_solved_try"), { correct: quiz.best, need: Math.ceil(quiz.questions * 0.5 - 1e-9) }) : t("mission.star_solved_new"),
+      },
+      {
+        title: t("mission.star_perfect"),
+        note: quiz.slots[2] ? t("mission.star_done") : played ? fill(t("mission.star_perfect_try"), { correct: quiz.best, total: quiz.questions }) : t("mission.star_perfect_new"),
+      },
+    ];
+    const box = el("section", "mission-sheet-guide");
+    box.appendChild(el("h3", "mission-sheet-articles-title", t("mission.star_guide_title")));
+    const list = el("ul", "mission-guide-list");
+    rows.forEach((row, i) => {
+      const item = el("li", `mission-guide-row${quiz.slots[i] ? " mission-guide-row--lit" : ""}`);
+      const star = window.iconModule.renderIcon("star-filled");
+      star.classList.add("mission-star");
+      if (quiz.slots[i]) star.classList.add("mission-star--lit");
+      const text = el("span", "mission-guide-text");
+      text.append(el("span", "mission-guide-title", row.title), el("span", "mission-guide-note", row.note));
+      item.append(star, text);
+      list.appendChild(item);
+    });
+    box.append(list, el("p", "mission-sheet-legend", t("mission.star_any_order")));
+    return box;
   }
 
   function stat(icon, value, label) {
@@ -57,7 +98,7 @@ window.missionSections = window.missionSections || {};
     const t = window.i18n.t;
     const row = el("div", "mission-sheet-stats");
     row.appendChild(stat("chat-outline", quiz.questions, t("mission.sheet_questions")));
-    row.appendChild(stat("bolt", fill(t("mission.sheet_tries_left"), { left: quiz.triesLeft, max: quiz.attempts.max }), t("mission.sheet_tries")));
+    row.appendChild(stat("bolt", fill(t("mission.sheet_tries_left"), { used: quiz.attempts.used, max: quiz.attempts.max }), t("mission.sheet_tries")));
     if (quiz.timeLimit > 0) row.appendChild(stat("clock", fill(t("mission.sheet_minutes"), { n: quiz.timeLimit }), t("mission.sheet_time")));
     row.appendChild(stat("star", `+${quiz.points}`, t("mission.sheet_reward")));
     return row;
@@ -99,7 +140,7 @@ window.missionSections = window.missionSections || {};
     const read = quiz.articles.filter((a) => a.read).length;
     const box = el("section", "mission-sheet-articles");
     const head = el("div", "mission-sheet-articles-head");
-    head.append(el("h3", "mission-sheet-articles-title", t("mission.sheet_articles")), el("span", "mission-sheet-articles-count", fill(t("mission.sheet_articles_count"), { read, total: quiz.articles.length })));
+    head.append(el("h3", "mission-sheet-articles-title", t(quiz.unread ? "mission.sheet_articles_star" : "mission.sheet_articles")), el("span", "mission-sheet-articles-count", fill(t("mission.sheet_articles_count"), { read, total: quiz.articles.length })));
     box.appendChild(head);
     quiz.articles.forEach((a) => box.appendChild(renderArticle(a)));
     return box;
@@ -112,7 +153,7 @@ window.missionSections = window.missionSections || {};
     let variant = "primary";
     let disabled = false;
     if (quiz.state === "locked") {
-      label = fill(t("mission.opens_in"), { n: quiz.opensInDays });
+      label = quiz.lockReason === "parent" ? t("mission.cta_locked") : fill(t("mission.opens_in"), { n: quiz.opensInDays });
       disabled = true;
     } else if (quiz.state === "done" && quiz.triesLeft === 0) {
       label = t("mission.cta_spent");
@@ -142,9 +183,9 @@ window.missionSections = window.missionSections || {};
     content.appendChild(renderStats(quiz));
     const warning = renderWarning(quiz);
     if (warning) content.appendChild(warning);
+    content.appendChild(renderStarGuide(quiz));
     const articles = renderArticles(quiz);
     if (articles) content.appendChild(articles);
-    if (quiz.state !== "locked") content.appendChild(el("p", "mission-sheet-legend", window.i18n.t("mission.sheet_legend")));
     content.appendChild(renderCta(quiz, () => holder.close()));
     const sheet = window.bottomSheetModule.showBottomSheet({ title: quiz.title, content });
     holder.close = sheet.close;

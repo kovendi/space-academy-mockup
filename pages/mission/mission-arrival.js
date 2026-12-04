@@ -39,8 +39,14 @@ window.missionSections = window.missionSections || {};
 
   // The avatar rides the road pieces between two levels; the screen follows it.
   async function travel(map, from, to) {
-    const nodes = Array.from(map.querySelectorAll(".mission-node"));
-    const pieces = Array.from(map.querySelectorAll(".mission-road")).slice(nodes.indexOf(from), nodes.indexOf(to));
+    // The road pieces from `from` down the tree to `to` (nothing if `to` is not below `from`).
+    const chain = [];
+    let at = to;
+    while (at && at !== from) {
+      chain.unshift(map.querySelector(`.mission-road[data-to="${at.dataset.quizId}"]`));
+      at = at.dataset.parentId ? map.querySelector(`[data-quiz-id="${at.dataset.parentId}"]`) : null;
+    }
+    const pieces = at === from ? chain.filter(Boolean) : [];
     const source = to.querySelector(".mission-avatar");
     if (!pieces.length || !source) return;
     const lengths = pieces.map((piece) => piece.getTotalLength());
@@ -79,7 +85,8 @@ window.missionSections = window.missionSections || {};
     const won = arrival.verdict !== "fail";
     const current = feed.querySelector(".mission-node--current");
     const rides = arrival.firstFinish && current && current !== node;
-    const gained = Array.from(node.querySelectorAll(".mission-star")).slice(arrival.prevStars, arrival.stars);
+    const starNodes = Array.from(node.querySelectorAll(".mission-star"));
+    const gained = (arrival.newSlots || []).map((i) => starNodes[i]).filter(Boolean);
 
     map.classList.add("mission-map--spot");
     node.classList.add("mission-node--arriving");

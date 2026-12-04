@@ -32,6 +32,19 @@
     return { ...data, articles: withReads({ knowledge: data }).articles };
   };
 
+  // The mission map resolves its quizzes' related articles itself, so the reads are merged in here
+  // too: an article read anywhere (knowledge base, another quiz) lights the read star.
+  const getMissionsBase = storage.getMissions;
+  storage.getMissions = (options) => {
+    const data = getMissionsBase(options);
+    const merged = withReads({ knowledge: getKnowledgeBase(options) }).articles;
+    const fresh = (a) => {
+      const now = merged.find((m) => m.id === a.id);
+      return now ? { ...a, read: now.read, progress: now.progress, isNew: now.isNew } : a;
+    };
+    return { ...data, quizzes: data.quizzes.map((q) => ({ ...q, articles: q.articles.map(fresh) })) };
+  };
+
   const getProfileBase = storage.getProfile;
   storage.getProfile = (options) => {
     const data = getProfileBase(options);
@@ -58,6 +71,7 @@
     const db = storage.getDb();
     const all = db.articlesRead || {};
     if (all[id]) return false;
+    if (getArticleTime(id) < MIN_SECONDS) return false;
     const article = (window.SEED_KNOWLEDGE.articles || []).find((a) => a.id === id);
     if (!article) return false;
     all[id] = { points: article.points };
@@ -83,6 +97,10 @@
     storage.saveDb(db);
   }
 
+  const getArticleTime = (id) => times()[id] || 0;
+
+  storage.ARTICLE_MIN_SECONDS = MIN_SECONDS;
+  storage.getArticleTime = getArticleTime;
   storage.getArticle = getArticle;
   storage.markArticleRead = markArticleRead;
   storage.addArticleTime = addArticleTime;

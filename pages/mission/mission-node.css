@@ -331,6 +331,10 @@
   color: var(--chart-6);
 }
 
+.mission-node-tag--read {
+  color: var(--color-primary);
+}
+
 .mission-node-tag .icon {
   width: var(--icon-xs);
   height: var(--icon-xs);

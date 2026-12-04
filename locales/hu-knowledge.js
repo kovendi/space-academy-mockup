@@ -42,7 +42,11 @@ Object.assign(window.LOCALES.hu, {
 Object.assign(window.LOCALES.hu, {
   "article.title": "Cikk",
   "article.minutes": "{m} perc olvasás",
-  "article.cta_read": "Elolvastam (+{n} pont)",
+  "article.cta_read": "Begyűjtöm a +{n} pontot!",
+  "article.cta_wait": "+{n} pont · még {s} mp",
+  "article.claim_hint": "Olvass tovább, a pont lassan töltődik…",
+  "article.toast_wait": "Még {s} mp, és jár a pont. Olvass tovább!",
+  "article.claim_ready": "Kész! Koppints, és a tiéd a {n} pont.",
   "article.reward": "+{n} pont",
   "article.toast_earned": "{n} pont jóváírva",
   "article.done_title": "Pont megszerezve",

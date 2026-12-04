@@ -42,14 +42,14 @@ window.missionSections = window.missionSections || {};
 
     const streakText = t("mission.hud_streak").replace("{n}", streak.current);
     const doneText = t("mission.hud_done").replace("{done}", summary.done).replace("{total}", summary.total);
-    const starsText = t("mission.hud_stars").replace("{n}", summary.stars).replace("{max}", summary.maxStars);
+    const starsText = t("mission.hud_percent").replace("{n}", summary.percent);
 
     const chips = document.createElement("div");
     chips.className = "mission-chips";
     chips.append(
       chip("flame", streak.current, "mission-chip--streak", streakText),
       chip("check", `${summary.done}/${summary.total}`, "mission-chip--done", doneText),
-      chip("star-filled", `${summary.stars}/${summary.maxStars}`, "mission-chip--stars", starsText),
+      chip("star-filled", `${summary.percent}%`, "mission-chip--stars", starsText),
     );
     hud.appendChild(chips);
     if (summary.current) hud.appendChild(renderJump(onJump));

@@ -53,12 +53,41 @@ window.articleBody = (function () {
   }
 
   // Reward block: the claim button before reading, the "points earned" panel after.
-  function renderClaim(article, onClaim) {
+  // Game-style claim button: a fill bar charges while the player reads, then it unlocks with a glow.
+  // Locked uses aria-disabled (not `disabled`) so a tap still answers with a shake and a toast.
+  function renderClaim(article, onClaim, secondsLeft, totalSeconds) {
     const block = el("section", "article-reward article-reward--claim");
-    const button = window.buttonModule.renderButton({ label: format("article.cta_read", { n: article.points }), onClick: () => onClaim(button) });
+    const button = window.buttonModule.renderButton({ label: "" });
     button.classList.add("article-claim");
-    block.appendChild(button);
-    return block;
+    const fill = el("span", "article-claim-fill");
+    fill.setAttribute("aria-hidden", "true");
+    const label = button.querySelector(".app-button-label");
+    label.classList.add("article-claim-label");
+    const star = window.iconModule.renderIcon("star");
+    star.classList.add("article-claim-star");
+    button.prepend(fill, star);
+    const hint = el("p", "article-claim-hint");
+    let locked = secondsLeft > 0;
+    button.addEventListener("click", () => {
+      if (!locked) return onClaim(button);
+      window.motion.replay(button, "is-denied");
+      window.toastModule.showToast({ message: format("article.toast_wait", { s: button.dataset.left }), icon: "clock" });
+    });
+    function update(left) {
+      const wasLocked = locked;
+      locked = left > 0;
+      button.dataset.left = left;
+      button.classList.toggle("is-locked", locked);
+      button.classList.toggle("is-ready", !locked);
+      button.setAttribute("aria-disabled", String(locked));
+      fill.style.setProperty("--p", String(1 - left / totalSeconds));
+      label.textContent = locked ? format("article.cta_wait", { s: left, n: article.points }) : format("article.cta_read", { n: article.points });
+      hint.textContent = format(locked ? "article.claim_hint" : "article.claim_ready", { n: article.points });
+      if (wasLocked && !locked) window.motion.replay(button, "is-unlocked");
+    }
+    update(secondsLeft);
+    block.append(button, hint);
+    return { node: block, update };
   }
 
   function renderEarned(article, { onAgain, onList, celebrate }) {

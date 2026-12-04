@@ -120,9 +120,11 @@
   top: calc(var(--y) * 1px);
   height: var(--mission-banner-height);
   margin-top: calc(var(--mission-banner-height) / -2);
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-content: center;
   align-items: center;
-  gap: var(--space-12);
+  gap: var(--space-4) var(--space-12);
   padding: 0 var(--space-12);
   border-radius: var(--radius-lg);
   background: color-mix(in srgb, var(--color-brand-deep) 88%, transparent);
@@ -194,19 +196,36 @@
   gap: var(--space-2);
 }
 
-.mission-world-stars {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-4);
-  font-size: var(--font-size-callout);
+.mission-world-percent {
+  font-size: var(--font-size-title2);
   font-weight: 800;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
+  color: var(--chart-6);
 }
 
-.mission-world-stars .icon {
-  width: var(--icon-md);
-  height: var(--icon-md);
-  color: var(--chart-6);
+.mission-world-bar {
+  grid-column: 1 / -1;
+  height: var(--space-6);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-text-main) 14%, transparent);
+  overflow: hidden;
+}
+
+.mission-world-bar-fill {
+  display: block;
+  height: 100%;
+  width: calc(var(--p) * 1%);
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--tone), var(--chart-6));
+}
+
+.mission-world-todo {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--font-size-caption1);
+  line-height: 1.25;
+  color: var(--color-text-secondary);
 }
 
 .mission-world-count {
@@ -214,7 +233,7 @@
   color: var(--color-text-secondary);
 }
 
-.mission-world--complete .mission-world-count {
+.mission-world--complete .mission-world-todo {
   color: var(--color-positive);
   font-weight: 700;
 }

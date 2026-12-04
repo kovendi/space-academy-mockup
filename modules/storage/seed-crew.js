@@ -11,18 +11,18 @@
   window.SEED_CREW = {
     // Everyone who can appear in a crew, as an applicant, or as a candidate.
     people: [
-      person("p1", "Holdjáró", "aurora", "👽", 1420, 6310, [["Csillagászat", 88], ["Naprendszer", 74]]),
-      person("p2", "RakétaRéka", "sunset", "🤖", 1180, 4890, [["Rakéták", 91], ["Űrhajózás", 66]]),
-      person("p3", "Kozmo", "void", "🦊", 960, 3720, [["Naprendszer", 79], ["Rakéták", 60]]),
-      person("p4", "NovaNóra", "nebula", "🚀", 870, 5100, [["Csillagászat", 83], ["Exobolygók", 70]]),
-      person("p5", "Orbitálisz", "aurora", "🛰️", 640, 2210, [["Űrhajózás", 85], ["Naprendszer", 55]]),
-      person("p6", "Csillagpor", "sunset", "🌟", 1530, 7020, [["Exobolygók", 86], ["Csillagászat", 80]]),
-      person("p7", "Meteor Máté", "void", "☄️", 410, 1180, [["Rakéták", 72], ["Űrhajózás", 49]]),
-      person("p8", "Galaxis Gergő", "nebula", "🪐", 1090, 4440, [["Naprendszer", 90], ["Csillagászat", 61]]),
-      person("p9", "Napvihar", "sunset", "☀️", 720, 2980, [["Naprendszer", 68], ["Exobolygók", 58]]),
-      person("p10", "Kometa Kata", "aurora", "🌠", 1300, 5560, [["Űrhajózás", 92], ["Rakéták", 77]]),
-      person("p11", "Pulzár", "void", "🔭", 530, 1640, [["Csillagászat", 74], ["Exobolygók", 63]]),
-      person("p12", "Szupernóva", "nebula", "💫", 980, 3890, [["Rakéták", 81], ["Naprendszer", 70]]),
+      person("p1", "Holdjáró", "aurora", "👽", 1420, 6310, [["Csillagász", 88], ["Pilóta", 74]]),
+      person("p2", "RakétaRéka", "sunset", "🤖", 1180, 4890, [["Mérnök", 91], ["Informatikus", 66]]),
+      person("p3", "Kozmo", "void", "🦊", 960, 3720, [["Pilóta", 79], ["Mérnök", 60]]),
+      person("p4", "NovaNóra", "nebula", "🚀", 870, 5100, [["Csillagász", 83], ["Biológus", 70]]),
+      person("p5", "Orbitálisz", "aurora", "🛰️", 640, 2210, [["Informatikus", 85], ["Pilóta", 55]]),
+      person("p6", "Csillagpor", "sunset", "🌟", 1530, 7020, [["Biológus", 86], ["Csillagász", 80]]),
+      person("p7", "Meteor Máté", "void", "☄️", 410, 1180, [["Mérnök", 72], ["Informatikus", 49]]),
+      person("p8", "Galaxis Gergő", "nebula", "🪐", 1090, 4440, [["Pilóta", 90], ["Csillagász", 61]]),
+      person("p9", "Napvihar", "sunset", "☀️", 720, 2980, [["Pilóta", 68], ["Orvos", 72]]),
+      person("p10", "Kometa Kata", "aurora", "🌠", 1300, 5560, [["Informatikus", 92], ["Mérnök", 77]]),
+      person("p11", "Pulzár", "void", "🔭", 530, 1640, [["Csillagász", 74], ["Biológus", 63]]),
+      person("p12", "Szupernóva", "nebula", "💫", 980, 3890, [["Mérnök", 81], ["Orvos", 70]]),
     ],
     // Open crews. `members` are people ids (the first one leads), flag = layers.
     crews: [
@@ -38,6 +38,6 @@
     flagBases: ["indigo", "sky", "mint", "gold", "rose", "violet", "pink", "teal"],
     flagPatterns: ["none", "split", "stripe", "diag", "check"],
     flagEmblems: ["🚀", "🌟", "🪐", "🦊", "🐺", "🐉", "🛰️", "☄️", "🌙", "👽", "🤖", "🔭"],
-    topics: ["Naprendszer", "Rakéták", "Csillagászat", "Űrhajózás", "Exobolygók"],
+    topics: ["Csillagász", "Pilóta", "Mérnök", "Orvos", "Biológus", "Informatikus"],
   };
 })();

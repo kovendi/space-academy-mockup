@@ -143,7 +143,7 @@ function finish(data, quiz, levels, questions, answers, { timeUp, ms }) {
   window.storage.setQuizArrival({
     id: quiz.id,
     verdict: summary.verdict,
-    prevStars: quiz.stars,
+    newSlots: summary.newSlots,
     stars: summary.stars,
     earned: summary.earned,
     firstFinish: summary.firstFinish,

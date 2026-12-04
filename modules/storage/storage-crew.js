@@ -38,7 +38,8 @@
   function mePerson() {
     // Raw seed on purpose: storage.getProfile() itself asks for the crew summary.
     const profile = window.SEED_PROFILE;
-    const strengths = (profile.strengths || []).slice().sort((a, b) => b.me - a.me).map((s) => ({ name: s.name, score: s.me }));
+    // Crew strengths are the professions; the player's score is the profession points.
+    const strengths = (profile.professions || []).filter((s) => s.points > 0).map((s) => ({ name: s.name, score: Math.min(100, s.points) })).sort((a, b) => b.score - a.score);
     return {
       id: ME,
       nickname: profile.player.nickname,
@@ -55,7 +56,7 @@
     return seed().people.find((p) => p.id === id) || null;
   }
 
-  // The topics where `strengths` beat everyone in the crew (a new strength for the team).
+  // The professions where `strengths` beat everyone in the crew (a new strength for the team).
   function fitFor(strengths, teamStrengths) {
     return strengths
       .map((s) => {
