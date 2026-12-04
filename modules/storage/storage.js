@@ -233,13 +233,29 @@ window.storage = (function () {
     return content().feed || [];
   }
 
+  // Daily mission: reading an article / finishing a quiz today ticks that task (userData.taskDay = { date, article, quiz }).
+  function markTaskDone(kind) {
+    const cur = getUserData("taskDay");
+    const day = cur && cur.date === todayKey() ? cur : { date: todayKey() };
+    if (day[kind]) return;
+    day[kind] = true;
+    setUserData("taskDay", day);
+  }
+
+  function withTaskProgress(tasks) {
+    const day = getUserData("taskDay");
+    const today = day && day.date === todayKey() ? day : {};
+    return tasks.map((task) => ({ ...task, done: task.done || !!today[task.kind] }));
+  }
+
   function getHome(options) {
     const fresh = startsFresh(options);
     const base = window.SEED_HOME || {};
-    if (!fresh) return base;
+    const seedTasks = (base.today && base.today.tasks) || [];
+    if (!fresh) return { ...base, today: { ...base.today, tasks: withTaskProgress(seedTasks) } };
     return {
       ...base,
-      today: { ...base.today, tasks: ((base.today && base.today.tasks) || []).map((task) => ({ ...task, done: false })) },
+      today: { ...base.today, tasks: withTaskProgress(seedTasks.map((task) => ({ ...task, done: false }))) },
       articles: (base.articles || []).map((a) => ({ ...a, progress: 0, read: false })),
       rival: null,
       crewToday: 0,
@@ -271,10 +287,42 @@ window.storage = (function () {
     return { tracks: knowledge.tracks || [], quizzes, defaultTrack };
   }
 
+  // Streaks: finishing a quiz / reading an article today closes that kind's streak day. The flag
+  // is stored per day (userData.streakDay = { date, knowledge, quiz }) and added on top of the seed run.
+  const STREAK_LENGTH = 6;
+  const todayKey = () => new Date().toISOString().slice(0, 10);
+
+  function markStreakDay(kind) {
+    const cur = getUserData("streakDay");
+    const day = cur && cur.date === todayKey() ? cur : { date: todayKey() };
+    if (day[kind]) return;
+    day[kind] = true;
+    setUserData("streakDay", day);
+  }
+
+  function hasStreakDay(kind) {
+    const day = getUserData("streakDay");
+    return !!(day && day.date === todayKey() && day[kind]);
+  }
+
+  function applyStreaks(base) {
+    const day = getUserData("streakDay");
+    if (!day || day.date !== todayKey() || !base.streak) return base;
+    const streak = { ...base.streak };
+    ["knowledge", "quiz"].forEach((kind) => {
+      const s = streak[kind];
+      if (!day[kind] || !s || s.todayDone) return;
+      const current = Math.min(STREAK_LENGTH, s.current + 1);
+      streak[kind] = { ...s, current, todayDone: true, completed: s.completed + (current === STREAK_LENGTH ? 1 : 0) };
+    });
+    return { ...base, streak };
+  }
+
   // Quizzes finished in the app add their points and badge progress on top of the seed.
   function applyQuizProgress(base) {
     const played = Object.values(getUserData("quizProgress") || {});
-    if (!played.length) return base;
+    if (!played.length) return applyStreaks(base);
+    base = applyStreaks(base);
     const points = played.reduce((sum, p) => sum + p.earned, 0);
     const bump = { quiz_champion: played.filter((p) => p.first).length, flawless: played.filter((p) => p.perfect).length };
     const player = { ...base.player, seasonPoints: base.player.seasonPoints + points, totalPoints: base.player.totalPoints + points };
@@ -308,6 +356,9 @@ window.storage = (function () {
     saveDb,
     getUserData,
     setUserData,
+    markStreakDay,
+    markTaskDone,
+    hasStreakDay,
     startsFresh,
     getUsers,
     addUser,

@@ -194,7 +194,7 @@
   --duration-draw: 1400ms;
   --duration-countup: 1100ms;
   --duration-reward: 1500ms;
-  --duration-live-pulse: 2000ms;
+  --duration-live-pulse: 2000ms; --duration-flame: 900ms; --duration-ember: 1800ms; --duration-flame-pop: 700ms;
   --duration-ambient: 14s;
   --page-max-width: 1280px;
   --wide-gutter: 24px;

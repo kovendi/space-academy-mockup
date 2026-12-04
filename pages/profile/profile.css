@@ -59,7 +59,7 @@
   border-radius: var(--radius-lg);
 }
 
-/* Looping Blender video (astronaut asleep in the crew quarters) as the
+/* Looping Blender video (astronaut walking around the cabin) as the
    backdrop. The scrim and the glass cards keep text readable in both themes. */
 .profile-bg {
   position: absolute;

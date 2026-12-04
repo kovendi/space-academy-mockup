@@ -45,6 +45,18 @@
     return { ...data, quizzes: data.quizzes.map((q) => ({ ...q, articles: q.articles.map(fresh) })) };
   };
 
+  // The home screen's article list follows the player's reads and reading progress too.
+  const getHomeBase = storage.getHome;
+  storage.getHome = (options) => {
+    const data = getHomeBase(options);
+    const merged = withReads({ knowledge: getKnowledgeBase(options) }).articles;
+    const articles = (data.articles || []).map((a) => {
+      const now = merged.find((m) => m.id === a.id);
+      return now ? { ...a, read: now.read, progress: now.progress, isNew: now.isNew } : a;
+    });
+    return { ...data, articles };
+  };
+
   const getProfileBase = storage.getProfile;
   storage.getProfile = (options) => {
     const data = getProfileBase(options);
@@ -75,6 +87,8 @@
     if (!article) return false;
     all[id] = { points: article.points };
     storage.setUserData("articlesRead", all);
+    storage.markStreakDay("knowledge");
+    storage.markTaskDone("article");
     return true;
   }
 

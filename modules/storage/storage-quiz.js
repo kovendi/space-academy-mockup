@@ -38,6 +38,8 @@
       perfect: old.perfect || correct === total,
     };
     storage.setUserData("quizProgress", all);
+    storage.markStreakDay("quiz");
+    storage.markTaskDone("quiz");
     return all[quizId];
   }
 

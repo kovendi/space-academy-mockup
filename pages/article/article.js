@@ -51,8 +51,10 @@ function renderArticle(article) {
     showEarned(true);
   }
 
-  if (article.read) showEarned(false);
-  else {
+  if (article.read) {
+    showEarned(false);
+    startRereadStreak(reward);
+  } else {
     const min = window.storage.ARTICLE_MIN_SECONDS;
     const left = () => Math.max(0, min - window.storage.getArticleTime(article.id));
     const gate = B.renderClaim(article, claim, left(), min);
@@ -66,6 +68,24 @@ function renderArticle(article) {
   flow.append(text, reward);
   window.motion.stagger(flow);
   return flow;
+}
+
+// Re-reading an already read article banks no points, but a full minute of reading still keeps
+// today's knowledge streak burning.
+function startRereadStreak(origin) {
+  if (window.storage.hasStreakDay("knowledge")) return;
+  let seconds = 0;
+  const min = window.storage.ARTICLE_MIN_SECONDS;
+  stopTracking();
+  tracker = setInterval(() => {
+    if (document.hidden) return;
+    seconds += TICK_MS / 1000;
+    if (seconds < min) return;
+    stopTracking();
+    window.storage.markStreakDay("knowledge");
+    window.rewardBurst.play({ origin, label: t("article.streak_reward") });
+    window.toastModule.showToast({ message: t("article.streak_toast"), icon: "flame" });
+  }, TICK_MS);
 }
 
 // Counts the seconds the page is open and visible; the storage turns a minute into "reading".

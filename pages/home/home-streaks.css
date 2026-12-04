@@ -65,8 +65,45 @@
 }
 
 .home-streak-pip--today {
-  background: var(--color-warning);
+  position: relative;
+  background: linear-gradient(120deg, var(--color-warning), var(--color-negative), var(--color-warning));
+  background-size: 200% 100%;
   color: var(--color-on-accent);
+  animation:
+    home-streak-pop var(--duration-flame-pop) var(--ease-out) both,
+    home-streak-fire var(--duration-flame) var(--ease-in-out) infinite alternate;
+}
+
+/* The burning flame: flickers (scale + tilt) and throws embers upward. */
+.home-streak-pip--today .icon {
+  transform-origin: 50% 90%;
+  animation: home-streak-flicker var(--duration-flame) var(--ease-in-out) infinite alternate;
+}
+
+.home-streak-pip--today::before,
+.home-streak-pip--today::after {
+  content: "";
+  position: absolute;
+  bottom: 60%;
+  left: 40%;
+  width: var(--space-4);
+  height: var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-warning);
+  opacity: 0;
+  pointer-events: none;
+  animation: home-streak-ember var(--duration-ember) var(--ease-out) infinite;
+}
+
+.home-streak-pip--today::after {
+  left: 58%;
+  animation-delay: calc(var(--duration-ember) / 2);
+}
+
+.home-streak--done .home-streak-icon {
+  color: var(--color-warning);
+  transform-origin: 50% 90%;
+  animation: home-streak-flicker var(--duration-flame) var(--ease-in-out) infinite alternate;
 }
 
 .home-streak-pip--next {
@@ -85,8 +122,37 @@
   50% { opacity: 0.55; }
 }
 
+@keyframes home-streak-pop {
+  0% { transform: scale(0.6); filter: brightness(2); }
+  55% { transform: scale(1.18); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+@keyframes home-streak-fire {
+  0% { background-position: 0% 50%; box-shadow: 0 0 var(--space-6) var(--color-warning); }
+  100% { background-position: 100% 50%; box-shadow: 0 0 var(--space-12) var(--color-negative); }
+}
+
+@keyframes home-streak-flicker {
+  0% { transform: scale(1) rotate(-6deg); }
+  35% { transform: scale(1.22) rotate(5deg); }
+  70% { transform: scale(0.94) rotate(-3deg); }
+  100% { transform: scale(1.28) rotate(6deg); }
+}
+
+@keyframes home-streak-ember {
+  0% { opacity: 0; transform: translate(0, 0) scale(1); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--space-4), calc(var(--space-16) * -1)) scale(0.2); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .home-streak-pip--next { animation: none; }
+  .home-streak-pip--next,
+  .home-streak-pip--today,
+  .home-streak-pip--today .icon,
+  .home-streak--done .home-streak-icon { animation: none; }
+  .home-streak-pip--today::before,
+  .home-streak-pip--today::after { display: none; }
 }
 
 .home-streak-text,

@@ -49,6 +49,8 @@ Object.assign(window.LOCALES.en, {
   "article.claim_ready": "Ready! Tap to bank your {n} points.",
   "article.reward": "+{n} points",
   "article.toast_earned": "{n} points added",
+  "article.streak_reward": "Streak continues!",
+  "article.streak_toast": "Your knowledge streak keeps burning",
   "article.done_title": "Points earned",
   "article.done_message": "You already got the points for this article. Reading it again earns no more, but you can come back any time.",
   "article.read_again": "Read it again",

@@ -49,6 +49,8 @@ Object.assign(window.LOCALES.hu, {
   "article.claim_ready": "Kész! Koppints, és a tiéd a {n} pont.",
   "article.reward": "+{n} pont",
   "article.toast_earned": "{n} pont jóváírva",
+  "article.streak_reward": "Sorozat folytatva!",
+  "article.streak_toast": "A tudástár sorozatod ég tovább",
   "article.done_title": "Pont megszerezve",
   "article.done_message": "Ezért a cikkért már megkaptad a pontot. Újraolvasásért nem jár több, de bármikor visszatérhetsz hozzá.",
   "article.read_again": "Újra elolvasom",
