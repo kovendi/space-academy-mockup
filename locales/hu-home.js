@@ -50,7 +50,7 @@ Object.assign(window.LOCALES.hu, {
   "home.rival_title": "Előzd meg a riválisod",
   "home.rival_place": "Most a {place}. vagy a kategóriádban",
   "home.rival_text": "Még {n} pont, és megelőzöd {name} játékost ({place}. hely).",
-  "home.rival_cta": "Pontot szerzek",
+  "home.rival_cta": "Ranglista megnyitása",
   "home.crew_title": "Legénység",
   "home.crew_members": "{n} / {limit} tag",
   "home.crew_text": "Ma {n} kvízt oldott meg a legénységed.",

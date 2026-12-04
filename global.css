@@ -68,6 +68,9 @@
   --color-brand-deep: #0b1230;
   --color-glow-gold: rgba(223, 255, 125, 0.4);
   --color-glow-blue: rgba(81, 200, 255, 0.42);
+  --color-medal-gold: #f2bd48;
+  --color-medal-silver: #c5cde6;
+  --color-medal-bronze: #d98b57;
 
   /* Device frame chrome (desktop only, theme-independent) */
   --frame-desk-background: #2b2f31;
@@ -195,6 +198,8 @@
   --wide-gutter: 24px;
   --wide-gap: 16px;
   --wide-profile-col: 340px;
+  --lb-avatar-podium: 60px; --lb-avatar-first: 80px; --lb-rank-col: 28px; --lb-content-max: 640px;
+  --lb-step-1: 92px; --lb-step-2: 68px; --lb-step-3: 52px;
   --scene-star: rgba(255, 255, 255, 0.9);
   --scene-planet-blue: radial-gradient(circle at 32% 28%, var(--color-glow-blue), var(--chart-2) 55%, var(--color-brand-deep) 100%);
   --scene-planet-gold: radial-gradient(circle at 32% 28%, var(--color-glow-gold), var(--chart-8) 55%, var(--color-brand-deep) 100%);

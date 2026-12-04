@@ -22,6 +22,13 @@ window.profileSections = window.profileSections || {};
     }
   }
 
+  // Deep link: the tile opens the board it stands for (the mock has no category filter).
+  function leaderboardQuery(rank) {
+    const period = rank.id === "all_time" || rank.id === "category_all_time" ? "all" : "season";
+    const query = "scope=players&period=" + period;
+    return rank.id === "role" ? query + "&role=" + encodeURIComponent(rank.role) : query;
+  }
+
   function renderTrend(rank) {
     const t = window.i18n.t;
     const trend = window.profileLogic.trendOf(rank.previous, rank.place);
@@ -55,7 +62,7 @@ window.profileSections = window.profileSections || {};
 
     tile.append(label, place, renderTrend(rank));
     tile.addEventListener("click", function () {
-      window.toastModule.showToast({ message: window.i18n.t("profile.coming_soon"), icon: "info" });
+      window.pageTransition.go("../leaderboard/leaderboard.html?" + leaderboardQuery(rank));
     });
     return tile;
   }

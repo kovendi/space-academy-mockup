@@ -73,6 +73,8 @@ Object.assign(window.LOCALES.en, {
   "menu.group_account": "Account",
   "menu.notifications_title": "Notifications",
   "menu.notifications_description": "Messages and alerts",
+  "menu.leaderboard_title": "Leaderboards",
+  "menu.leaderboard_description": "Player and crew standings",
   "menu.settings_title": "Settings",
   "menu.settings_description": "Language, theme, demo scenarios",
   "menu.logout_title": "Log out",

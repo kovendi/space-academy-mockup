@@ -1,0 +1,113 @@
+/* Ranked rows from place 4 down: legible glass tiles. */
+
+.lb-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.lb-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.lb-row {
+  display: grid;
+  grid-template-columns: var(--lb-rank-col) auto 1fr auto;
+  align-items: center;
+  gap: var(--space-10);
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: var(--space-8) var(--space-12);
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-md);
+  background: var(--color-glass);
+  -webkit-backdrop-filter: var(--backdrop-blur);
+  backdrop-filter: var(--backdrop-blur);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+}
+
+.lb-row:active {
+  transform: scale(var(--press-scale));
+  background-image: linear-gradient(var(--color-pressed), var(--color-pressed));
+}
+
+@media (hover: hover) {
+  .lb-row:hover { background-image: linear-gradient(var(--color-hover), var(--color-hover)); }
+}
+
+.lb-row--me {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.lb-row-place {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-headline);
+  font-weight: 800;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.lb-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.lb-row-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.lb-row-nick {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.lb-row-sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption1);
+}
+
+.lb-row-end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.lb-row-end b {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Movement since last week: arrow + number (never colour alone). */
+.lb-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-caption1);
+  font-weight: 700;
+}
+
+.lb-trend .icon {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+
+.lb-trend--up { color: var(--color-positive); }
+.lb-trend--down { color: var(--color-negative); }
+.lb-trend--same { color: var(--color-text-secondary); }

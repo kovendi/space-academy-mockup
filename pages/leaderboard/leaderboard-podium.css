@@ -1,0 +1,118 @@
+/* Top 3 podium: 2nd, 1st, 3rd with rising steps. */
+
+.lb-podium {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: end;
+  gap: var(--space-8);
+  padding-top: var(--space-8);
+}
+
+.lb-pod {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.lb-pod:active {
+  transform: scale(var(--press-scale));
+}
+
+.lb-pod-crown {
+  display: inline-flex;
+  color: var(--color-medal-gold);
+  animation: lb-crown var(--duration-glow) ease-in-out infinite;
+}
+
+.lb-pod-crown .icon {
+  width: var(--icon-2xl);
+  height: var(--icon-2xl);
+}
+
+@keyframes lb-crown {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(calc(var(--space-4) * -1)) rotate(4deg); }
+}
+
+.lb-pod-figure {
+  display: inline-flex;
+  border-radius: var(--radius-round);
+  animation: lb-pop var(--duration-slow) var(--ease-ios) both;
+}
+
+/* Smaller figure for 2nd / 3rd, larger for the winner. */
+.lb-pod--1 .crew-avatar { width: var(--lb-avatar-first); height: var(--lb-avatar-first); font-size: var(--font-size-large-title); }
+.lb-pod--2 .crew-avatar,
+.lb-pod--3 .crew-avatar { width: var(--lb-avatar-podium); height: var(--lb-avatar-podium); font-size: var(--font-size-title2); }
+.lb-pod--1 .crew-flag { width: var(--lb-avatar-first); height: var(--lb-avatar-first); font-size: var(--font-size-large-title); }
+.lb-pod--2 .crew-flag,
+.lb-pod--3 .crew-flag { width: var(--lb-avatar-podium); height: var(--lb-avatar-podium); font-size: var(--font-size-title2); }
+
+.lb-pod--1 .lb-pod-figure { box-shadow: 0 0 0 var(--space-2) var(--color-medal-gold), 0 0 24px var(--color-glow-gold); }
+.lb-pod--2 .lb-pod-figure { box-shadow: 0 0 0 var(--space-2) var(--color-medal-silver); }
+.lb-pod--3 .lb-pod-figure { box-shadow: 0 0 0 var(--space-2) var(--color-medal-bronze); }
+.lb-pod--1 .crew-flag,
+.lb-pod--2 .crew-flag,
+.lb-pod--3 .crew-flag { border-radius: var(--radius-lg); }
+.lb-pod--1 .lb-pod-figure:has(.crew-flag),
+.lb-pod--2 .lb-pod-figure:has(.crew-flag),
+.lb-pod--3 .lb-pod-figure:has(.crew-flag) { border-radius: var(--radius-lg); }
+
+@keyframes lb-pop {
+  from { opacity: 0; transform: translateY(var(--space-16)) scale(0.8); }
+  to { opacity: 1; transform: none; }
+}
+
+.lb-pod-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-size-subheadline);
+  font-weight: 700;
+}
+
+.lb-pod-points {
+  color: var(--color-primary);
+  font-size: var(--font-size-footnote);
+  font-variant-numeric: tabular-nums;
+}
+
+.lb-pod-step {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  padding-top: var(--space-8);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  color: var(--color-on-accent);
+  transform-origin: bottom;
+  animation: lb-rise var(--duration-slow) var(--ease-ios) both;
+}
+
+.lb-pod-place {
+  font-size: var(--font-size-title2);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.lb-pod--1 .lb-pod-step { height: var(--lb-step-1); background: linear-gradient(to bottom, var(--color-medal-gold), color-mix(in srgb, var(--color-medal-gold) 35%, transparent)); }
+.lb-pod--2 .lb-pod-step { height: var(--lb-step-2); background: linear-gradient(to bottom, var(--color-medal-silver), color-mix(in srgb, var(--color-medal-silver) 30%, transparent)); animation-delay: var(--duration-fast); }
+.lb-pod--3 .lb-pod-step { height: var(--lb-step-3); background: linear-gradient(to bottom, var(--color-medal-bronze), color-mix(in srgb, var(--color-medal-bronze) 30%, transparent)); animation-delay: calc(var(--duration-fast) * 2); }
+
+@keyframes lb-rise {
+  from { transform: scaleY(0); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+.lb-pod--me .lb-pod-name { color: var(--color-primary); }

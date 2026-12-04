@@ -40,6 +40,7 @@ The default palette below is the starting brand (navy + gold); the product's own
 | `--color-glass` / `--color-glass-border` | `rgba(26,25,61,.72)` / `rgba(244,244,247,.08)` | `rgba(255,255,255,.78)` / `rgba(35,33,87,.08)` | frosted floating surfaces (bottom nav), with `--backdrop-blur` |
 | `--color-brand-deep` | `#15143B` | `#15143B` | lower end of the brand hero gradient |
 | `--color-glow-gold` / `--color-glow-blue` | `rgba(186,140,93,.5)` / `rgba(102,151,204,.42)` | same | blurred decorative glows (login, hero), never behind a logo |
+| `--color-medal-gold` / `-silver` / `-bronze` | `#F2BD48` / `#C5CDE6` / `#D98B57` | same | leaderboard podium surfaces (text on them: `--color-on-accent`) |
 
 Rules:
 

@@ -24,4 +24,11 @@ window.SEED_EN_CREW = {
   "Kometa Kata": "Comet Kate",
   "Pulzár": "Pulsar",
   "Szupernóva": "Supernova",
+  "Aszteroida Ádám": "Asteroid Adam",
+  "Hold Hanna": "Moon Hannah",
+  "Kvazár": "Quasar",
+  "Üstökös Ubul": "Comet Ubul",
+  "Plazma Pál": "Plasma Paul",
+  "Naplemente": "Sunset",
+  "Ion Iván": "Ion Ivan",
 };

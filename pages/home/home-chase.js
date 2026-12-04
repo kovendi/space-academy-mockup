@@ -10,6 +10,10 @@ window.homeSections = window.homeSections || {};
     window.toastModule.showToast({ message: window.i18n.t("home.coming_soon"), icon: "info" });
   }
 
+  function openLeaderboard() {
+    window.pageTransition.go("../leaderboard/leaderboard.html?scope=players&period=season");
+  }
+
   function chaseKey(kind) {
     return "home.chase_" + kind;
   }
@@ -89,7 +93,7 @@ window.homeSections = window.homeSections || {};
       .replace("{place}", rival.place);
     content.appendChild(el("p", "home-rival-text", text));
     content.appendChild(
-      window.buttonModule.renderButton({ label: t("home.rival_cta"), variant: "secondary", onClick: soon })
+      window.buttonModule.renderButton({ label: t("home.rival_cta"), variant: "secondary", onClick: openLeaderboard })
     );
 
     return window.cardModule.renderCard({

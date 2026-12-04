@@ -1,0 +1,189 @@
+#screen-content {
+  height: 100%;
+  overflow-x: clip;
+}
+
+.leaderboard-page {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Bottom nav pinning: the content above it fills the remaining height. */
+.leaderboard-content {
+  flex: 1;
+  padding: 0 var(--page-gutter) var(--space-16);
+}
+
+.lb-feed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  max-width: var(--lb-content-max);
+  margin-inline: auto;
+}
+
+.lb-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.lb-roles[hidden] {
+  display: none;
+}
+
+.lb-swap {
+  animation: lb-swap var(--duration-base) var(--ease-out);
+}
+
+@keyframes lb-swap {
+  from { opacity: 0; transform: translateY(var(--space-8)); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Season clock / scope line */
+.lb-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-footnote);
+}
+
+.lb-info .icon {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  color: var(--color-primary);
+}
+
+.lb-info-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.lb-info-count {
+  font-weight: 600;
+}
+
+/* "Where am I" card */
+.lb-standing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  padding: var(--space-12) var(--space-14);
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-glass);
+  -webkit-backdrop-filter: var(--backdrop-blur-glass);
+  backdrop-filter: var(--backdrop-blur-glass);
+  box-shadow: var(--shadow-card);
+}
+
+.lb-standing-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-14);
+}
+
+.lb-standing-place {
+  display: flex;
+  flex-direction: column;
+}
+
+.lb-standing-place small {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption2);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.lb-standing-place b {
+  color: var(--color-primary);
+  font-size: var(--font-size-large-title);
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.lb-standing-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  font-size: var(--font-size-footnote);
+  color: var(--color-text-secondary);
+}
+
+.lb-standing-info b {
+  color: var(--color-text-main);
+  font-size: var(--font-size-headline);
+}
+
+.lb-standing--note {
+  align-items: flex-start;
+}
+
+.lb-note-text {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-footnote);
+}
+
+/* Skeletons sized to the final layout */
+.lb-skeleton-controls { height: var(--tap-min); border-radius: var(--radius-md); }
+.lb-skeleton-podium { height: 220px; border-radius: var(--radius-xl); }
+.lb-skeleton-row { height: 60px; border-radius: var(--radius-md); }
+
+/* Control hierarchy: scope = solid segmented (primary); period = text tabs with an
+   underline; roles = quiet outlined chips. */
+.lb-period.chips--chips {
+  gap: var(--space-16);
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--color-separator);
+}
+
+.lb-period .chips-item,
+.lb-period .chips-item--active {
+  min-height: var(--tap-min);
+  padding: 0 var(--space-2);
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-subheadline);
+}
+
+.lb-period .chips-item--active {
+  border-bottom-color: var(--color-primary);
+  color: var(--color-text-main);
+  font-weight: 700;
+}
+
+.lb-roles .chips--chips {
+  gap: var(--space-6);
+  margin: 0 calc(-1 * var(--page-gutter));
+}
+
+.lb-roles .chips--chips .chips-item {
+  min-height: 30px;
+  padding: var(--space-4) var(--space-12);
+  border: 1px solid var(--color-separator);
+  background: none;
+  font-size: var(--font-size-footnote);
+}
+
+.lb-roles .chips--chips .chips-item--active {
+  border-color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 16%, transparent);
+  color: var(--color-primary);
+}
+
+.lb-period .chips-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}

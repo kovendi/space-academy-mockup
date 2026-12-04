@@ -12,6 +12,7 @@ window.LOCALES.hu = {
   "nav.knowledge": "Tudástár",
   "nav.mission": "Küldetés",
   "nav.crew": "Legénység",
+  "nav.leaderboard": "Ranglisták",
   "topbar.profile": "Profil megnyitása",
   "topbar.points": "{n} pont",
   "carousel.label": "Kiemelt tartalmak",

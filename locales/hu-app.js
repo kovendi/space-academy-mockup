@@ -73,6 +73,8 @@ Object.assign(window.LOCALES.hu, {
   "menu.group_account": "Fiók",
   "menu.notifications_title": "Értesítések",
   "menu.notifications_description": "Üzenetek és figyelmeztetések",
+  "menu.leaderboard_title": "Ranglisták",
+  "menu.leaderboard_description": "Játékosok és legénységek helyezései",
   "menu.settings_title": "Beállítások",
   "menu.settings_description": "Nyelv, téma, demo forgatókönyvek",
   "menu.logout_title": "Kijelentkezés",

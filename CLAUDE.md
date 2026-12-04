@@ -15,6 +15,7 @@ Docs index:
 - `docs/mission-ui.md` — digest + open questions of the mission screen (saga map of quiz levels, worlds, stars, level sheet).
 - `docs/crew-ui.md` — digest of the crew screens (browse, detail sheet, apply/pending, member + leader home, create/edit with flag builder) and the open questions.
 - `docs/quiz-ui.md` — digest + open questions of the quiz screen (countdown, answer feedback, result celebration, scoring rules).
+- `docs/leaderboard-ui.md` — digest + open questions of the leaderboard screen (players / crews, season / all time, roles, podium, standing).
 - `docs/background-animation.md` — how to make and wire looping Blender video backdrops (pipeline, ffmpeg encode, page CSS, gotchas). Read it before adding a new background video.
 - `docs/app-chrome-ui.md` — digest of the app chrome: top bar (profile chip, title, bell, hamburger) and the bottom nav (Központ, Küldetés, Legénység, Tudástár).
 

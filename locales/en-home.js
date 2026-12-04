@@ -50,7 +50,7 @@ Object.assign(window.LOCALES.en, {
   "home.rival_title": "Overtake your rival",
   "home.rival_place": "Currently rank {place} in your category",
   "home.rival_text": "{n} more points and you overtake {name} (rank {place}).",
-  "home.rival_cta": "Earn points",
+  "home.rival_cta": "Open leaderboard",
   "home.crew_title": "Crew",
   "home.crew_members": "{n} / {limit} members",
   "home.crew_text": "Your crew solved {n} quizzes today.",

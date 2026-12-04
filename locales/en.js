@@ -10,6 +10,7 @@ window.LOCALES.en = {
   "nav.knowledge": "Library",
   "nav.mission": "Mission",
   "nav.crew": "Crew",
+  "nav.leaderboard": "Leaderboards",
   "topbar.profile": "Open profile",
   "topbar.points": "{n} points",
   "carousel.label": "Highlights",

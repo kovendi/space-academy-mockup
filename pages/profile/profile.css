@@ -87,7 +87,7 @@
 
 .profile-page .card,
 .profile-page .profile-rank-tile {
-  background: color-mix(in srgb, var(--color-card-background) 70%, transparent);
+  background: color-mix(in srgb, var(--color-card-background) 86%, transparent);
   backdrop-filter: var(--backdrop-blur);
 }
 

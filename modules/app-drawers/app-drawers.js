@@ -38,6 +38,7 @@ window.appDrawers = (function () {
         {
           title: t("menu.group_main"),
           items: [
+            { icon: "trophy", title: t("menu.leaderboard_title"), description: t("menu.leaderboard_description"), onSelect: () => window.pageTransition.go("../leaderboard/leaderboard.html") },
             { icon: "mail", title: t("menu.notifications_title"), description: t("menu.notifications_description"), onSelect: () => drawer.close(showNotifications) },
           ],
         },
