@@ -99,11 +99,12 @@ window.bottomNavModule = (function () {
       link.addEventListener("click", (event) => {
         if (item.id === activeId || event.metaKey || event.ctrlKey || event.shiftKey) return;
         event.preventDefault();
-        const before = indicator.style.transform + indicator.hidden;
+        const before = indicator.style.transform;
+        const wasHidden = indicator.hidden;
         setActive(item.id);
         writeLast(item.id);
-        // No glide (indicator already there / hidden) means no transitionend: go right away.
-        navigateAfterSlide(indicator, item.href, before !== indicator.style.transform + indicator.hidden);
+        // No glide (indicator already there / was hidden, so no transition runs) means no transitionend: go right away.
+        navigateAfterSlide(indicator, item.href, !wasHidden && before !== indicator.style.transform);
       });
 
       links.push(link);
