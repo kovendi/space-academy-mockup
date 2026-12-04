@@ -100,9 +100,63 @@
   display: none;
 }
 
-.login-demo-hint {
-  margin: 0;
+
+/* Language switch, top right of the header area. */
+.login-lang {
+  position: absolute;
+  top: calc(var(--screen-inset-top) + var(--space-8));
+  right: var(--space-12);
+}
+
+.login-more {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  width: 100%;
+  max-width: 340px;
+  margin-top: calc(-1 * var(--space-8));
+}
+
+.login-or {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
   font-size: var(--font-size-footnote);
   color: var(--color-text-secondary);
-  text-align: center;
+}
+
+.login-or::before,
+.login-or::after {
+  content: "";
+  flex: 1;
+  height: var(--space-1);
+  background: var(--color-separator);
+}
+
+.login-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: var(--space-16);
+}
+
+.login-links .app-text-button {
+  font-size: var(--font-size-footnote);
+}
+
+.login-links .login-link--accent {
+  color: var(--color-accent);
+}
+
+.login-sheet-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding-bottom: var(--space-8);
+}
+
+.login-sheet-text {
+  margin: 0;
+  font-size: var(--font-size-subheadline);
+  color: var(--color-text-secondary);
 }

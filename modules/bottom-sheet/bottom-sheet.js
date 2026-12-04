@@ -26,9 +26,8 @@
 //   </script>
 
 window.bottomSheetModule = (function () {
-  // Phase 4 adds the real registration page; until then the sheet leads to the
-  // login page, which is the entry point of the demo.
-  const REGISTER_URL = "../login/login.html";
+  // The sheet leads to the registration page.
+  const REGISTER_URL = "../register/register.html";
 
   function showBottomSheet({ title, content, onClose } = {}) {
     const sheet = document.createElement("div");

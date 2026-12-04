@@ -1,0 +1,424 @@
+#screen-content {
+  height: 100%;
+  overflow-x: clip;
+}
+
+.register-page {
+  --register-avatar-sm: 40px;
+  --register-avatar-lg: 96px;
+  --register-hero: 148px;
+  --register-hero-avatar: 120px;
+  --register-seg-height: 4px;
+  --register-column: 440px;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-8) var(--page-gutter) var(--space-16);
+  gap: var(--space-12);
+}
+
+/* ---- Backdrops: space loop for the wizard, the forge loop while the account is built ---- */
+
+.register-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  transition: opacity var(--duration-page) var(--ease-ios);
+}
+
+.register-bg--forge {
+  opacity: 0;
+}
+
+.register-page[data-mode="forge"] .register-bg--forge {
+  opacity: 1;
+}
+
+.register-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-background) 80%, transparent) 0%,
+    color-mix(in srgb, var(--color-background) 55%, transparent) 45%,
+    color-mix(in srgb, var(--color-background) 88%, transparent) 100%
+  );
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .register-bg {
+    display: none;
+  }
+}
+
+/* ---- Header: back arrow, step segments, readiness ---- */
+
+.register-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding-top: var(--screen-inset-top);
+  transition: opacity var(--duration-base) var(--ease-ios);
+}
+
+.register-page[data-mode="forge"] .register-header,
+.register-page[data-mode="forge"] .register-actions {
+  display: none;
+}
+
+.register-back {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  flex: none;
+  border: none;
+  border-radius: var(--radius-round);
+  background: color-mix(in srgb, var(--color-background) 60%, transparent);
+  color: var(--color-text-main);
+  cursor: pointer;
+  transition: opacity var(--duration-fast) var(--ease-ios);
+}
+
+.register-back:active {
+  opacity: 0.6;
+}
+
+@media (hover: hover) {
+  .register-back:hover {
+    background: var(--color-card-border);
+  }
+}
+
+.register-progress {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.register-segments {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.register-seg {
+  flex: 1;
+  height: var(--register-seg-height);
+  border-radius: var(--radius-pill);
+  background: var(--color-separator);
+  transition: background var(--duration-slow) var(--ease-ios);
+}
+
+.register-seg.is-done {
+  background: var(--color-accent);
+}
+
+.register-seg.is-active {
+  background: color-mix(in srgb, var(--color-accent) 55%, transparent);
+}
+
+.register-progress-text {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-size-caption1);
+  color: var(--color-text-secondary);
+}
+
+.register-progress-text b {
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Step panels ---- */
+
+.register-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-14);
+  min-width: 0;
+}
+
+.register-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-14);
+}
+
+.register-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.register-kicker {
+  margin: 0;
+  font-size: var(--font-size-caption1);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.register-title {
+  margin: 0;
+  font-size: var(--font-size-title2);
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.register-text {
+  margin: 0;
+  font-size: var(--font-size-subheadline);
+  color: var(--color-text-secondary);
+}
+
+.register-field-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  font-size: var(--font-size-footnote);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.register-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.register-error {
+  margin: 0;
+}
+
+.register-error:empty {
+  display: none;
+}
+
+.register-or {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  font-size: var(--font-size-footnote);
+  color: var(--color-text-secondary);
+}
+
+.register-or::before,
+.register-or::after {
+  content: "";
+  flex: 1;
+  height: var(--space-1);
+  background: var(--color-separator);
+}
+
+/* Password strength: four segments that light up with the level. */
+.register-strength {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: var(--font-size-caption1);
+  color: var(--color-text-secondary);
+}
+
+.register-strength[hidden] {
+  display: none;
+}
+
+.register-strength-bars {
+  flex: 1;
+  display: flex;
+  gap: var(--space-4);
+}
+
+.register-strength-bar {
+  flex: 1;
+  height: var(--register-seg-height);
+  border-radius: var(--radius-pill);
+  background: var(--color-separator);
+  transition: background var(--duration-base) var(--ease-ios);
+}
+
+.register-strength[data-level="0"] .register-strength-bar.is-on {
+  background: var(--color-negative);
+}
+
+.register-strength[data-level="1"] .register-strength-bar.is-on {
+  background: var(--chart-8);
+}
+
+.register-strength[data-level="2"] .register-strength-bar.is-on {
+  background: var(--color-positive);
+}
+
+.register-strength[data-level="3"] .register-strength-bar.is-on {
+  background: var(--color-accent);
+}
+
+.register-strength-label {
+  min-width: 64px;
+  text-align: right;
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+/* ---- Avatar (preview, picker, card) ---- */
+
+.register-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--register-avatar-sm);
+  height: var(--register-avatar-sm);
+  border-radius: var(--radius-round);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.register-avatar--lg {
+  width: var(--register-avatar-lg);
+  height: var(--register-avatar-lg);
+  font-size: 52px;
+}
+
+.register-avatar--nebula,
+.register-swatch--nebula {
+  background: var(--gradient-avatar-nebula);
+}
+
+.register-avatar--aurora,
+.register-swatch--aurora {
+  background: var(--gradient-avatar-aurora);
+}
+
+.register-avatar--sunset,
+.register-swatch--sunset {
+  background: var(--gradient-avatar-sunset);
+}
+
+.register-avatar--void,
+.register-swatch--void {
+  background: var(--gradient-avatar-void);
+}
+
+.register-preview {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-4) 0;
+}
+
+.register-bounce {
+  animation: register-bounce var(--duration-star-pop) var(--ease-out);
+}
+
+@keyframes register-bounce {
+  0% {
+    transform: scale(0.82);
+  }
+  60% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.register-swatches,
+.register-characters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.register-swatch,
+.register-character {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  border: var(--space-2) solid transparent;
+  border-radius: var(--radius-round);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    transform var(--duration-fast) var(--ease-ios),
+    border-color var(--duration-fast) var(--ease-ios);
+}
+
+.register-character {
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-background) 55%, transparent);
+  border-color: var(--color-separator);
+}
+
+.register-swatch[aria-pressed="true"],
+.register-character[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  transform: scale(1.06);
+}
+
+.register-swatch:active,
+.register-character:active {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) {
+  .register-swatch:hover,
+  .register-character:hover {
+    border-color: var(--color-text-secondary);
+  }
+}
+
+/* Step 4: who is boarding, one row. */
+.register-who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.register-who-name {
+  margin: 0;
+  font-size: var(--font-size-headline);
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.register-who-meta {
+  margin: 0;
+  font-size: var(--font-size-footnote);
+  color: var(--color-text-secondary);
+}
+
+/* ---- Actions ---- */
+
+.register-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Tablet / desktop: one centred column instead of a stretched form. */
+.register-header,
+.register-content,
+.register-actions {
+  width: 100%;
+  max-width: var(--register-column);
+}

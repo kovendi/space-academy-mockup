@@ -91,6 +91,45 @@ window.storage = (function () {
     localStorage.removeItem(SESSION_KEY);
   }
 
+  // ---- Registration / social / developer sign-in ------------------------------------
+  // A user with a `player` record ({ nickname, category, avatar }) has a finished profile and
+  // starts from the "fresh" profile seed (0 points); a Google user gets one after onboarding.
+
+  const CATEGORY_LABELS = { student: "Diák", highschool: "Középiskolás", university: "Egyetemista", teacher: "Tanár", adult: "Felnőtt" };
+  const GMAIL_WORDS = ["nova", "orbit", "kozmosz", "rakéta", "galaxis", "meteor", "kometa", "pulzar"].map((w) => w.normalize("NFD").replace(/[\u0300-\u036f]/g, ""));
+
+  function newId() {
+    return "u" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+  }
+
+  function randomGmail() {
+    const word = GMAIL_WORDS[Math.floor(Math.random() * GMAIL_WORDS.length)];
+    return `${word}.${100 + Math.floor(Math.random() * 900)}.${Math.floor(Math.random() * 90 + 10)}@gmail.com`;
+  }
+
+  function buildPlayer({ nickname, category, avatar }) {
+    return { nickname, category: CATEGORY_LABELS[category] || CATEGORY_LABELS.adult, categoryId: category, avatar };
+  }
+
+  function registerUser({ email, password, nickname, category, avatar, inviteCode }) {
+    const user = { id: newId(), username: email, password, name: nickname, createdAt: Date.now(), inviteCode: inviteCode || "", player: buildPlayer({ nickname, category, avatar }) };
+    return addUser(user);
+  }
+
+  // "Continue with Google" (mock): a random gmail address, no password, profile still to set up.
+  function signInWithGoogle() {
+    const email = randomGmail();
+    return addUser({ id: newId(), username: email, password: "", name: email.split("@")[0], google: true, createdAt: Date.now(), player: null });
+  }
+
+  function completeProfile(id, profile) {
+    return updateUser(id, { name: profile.nickname, inviteCode: profile.inviteCode || "", player: buildPlayer(profile) });
+  }
+
+  function isEmailTaken(email) {
+    return !!findUserByUsername(email.trim().toLowerCase());
+  }
+
   // ---- Login lock: from the 5th failed attempt the user waits 5, 10, 30, then 60 s ----
 
   const LOGIN_FREE_ATTEMPTS = 5;
@@ -214,6 +253,12 @@ window.storage = (function () {
     const { fresh: freshData, ...base } = window.SEED_PROFILE || {};
     // The crew row follows the crew state (storage-crew.js) instead of the static seed.
     base.crew = window.storage && window.storage.getCrewSummary ? window.storage.getCrewSummary() : base.crew;
+    const me = getCurrentUser();
+    if (me && me.player) {
+      // Registered players start from zero with their own nickname, category and avatar.
+      const start = { ...base, ...freshData, crew: base.crew, player: { ...freshData.player, ...me.player }, badges: (base.badges || []).map((b) => ({ ...b, stars: 0, current: 0 })), professions: (base.professions || []).map((p) => ({ ...p, points: 0 })), specials: [] };
+      return applyQuizProgress(start);
+    }
     if (!fresh) return applyQuizProgress(base);
     return applyQuizProgress({
       ...base,
@@ -236,6 +281,10 @@ window.storage = (function () {
     setCurrentUser,
     getCurrentUser,
     logout,
+    registerUser,
+    signInWithGoogle,
+    completeProfile,
+    isEmailTaken,
     getLoginLockSeconds,
     registerLoginFailure,
     clearLoginFailures,

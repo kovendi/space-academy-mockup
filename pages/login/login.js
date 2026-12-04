@@ -45,6 +45,11 @@ function goHome() {
   window.location.href = "../home/home.html";
 }
 
+function goTo(url) {
+  if (window.pageTransition) window.pageTransition.go(url);
+  else window.location.href = url;
+}
+
 const usernameInput = document.getElementById("login-username");
 const passwordInput = document.getElementById("login-password");
 const errorSlot = document.getElementById("login-error");
@@ -139,6 +144,92 @@ document.getElementById("login-form").addEventListener("submit", (event) => {
     })
     .catch(() => showLoginError("state.error_message"));
 });
+
+// ---- Language switch ------------------------------------------------------------------
+
+document.getElementById("login-lang").appendChild(
+  window.chipsModule.renderChips({
+    variant: "segmented",
+    ariaLabel: t("login.language"),
+    activeId: window.i18n.getLanguage(),
+    items: [
+      { id: "hu", label: "HU" },
+      { id: "en", label: "EN" },
+    ],
+    onChange: (code) => {
+      window.i18n.setLanguage(code);
+      window.location.reload();
+    },
+  }),
+);
+
+// ---- Google (mock: a random gmail address, then the profile setup) ----------------------
+
+const googleLogo = document.createElement("img");
+googleLogo.src = "../../assets/logo-google.svg";
+googleLogo.alt = "";
+const googleButton = window.buttonModule.renderButton({
+  label: t("login.google"),
+  variant: "outline",
+  iconNode: googleLogo,
+  onClick: () => {
+    window.buttonModule.setButtonLoading(googleButton, true);
+    window.mockNetwork
+      .request("login-google", () => window.storage.signInWithGoogle())
+      .then((user) => {
+        window.storage.setCurrentUser(user.id);
+        window.toastModule.showToast({ message: t("login.google_toast").replace("{email}", user.username), icon: "check" });
+        goTo("../register/register.html?google=1");
+      })
+      .catch(() => {
+        window.buttonModule.setButtonLoading(googleButton, false);
+        showLoginError("state.error_message");
+      });
+  },
+});
+document.getElementById("login-google").appendChild(googleButton);
+
+// ---- Links: register, forgot password ---------------------------------
+
+function sheetForm(children) {
+  const form = document.createElement("form");
+  form.className = "login-sheet-form";
+  form.noValidate = true;
+  form.append(...children);
+  return form;
+}
+
+function sheetText(key) {
+  const p = document.createElement("p");
+  p.className = "login-sheet-text";
+  p.textContent = t(key);
+  return p;
+}
+
+function openForgotSheet() {
+  const field = window.inputModule.renderInput({ id: "forgot-email", label: t("login.username_label"), placeholder: t("login.username_placeholder"), name: "email", icon: "mail", required: true });
+  const emailEl = field.querySelector("input");
+  const submit = window.buttonModule.renderButton({ label: t("login.forgot_submit"), type: "submit" });
+  window.buttonModule.requireFilled(submit, [emailEl]);
+  const form = sheetForm([sheetText("login.forgot_text"), window.inputModule.renderInputStack([field]), submit]);
+  const sheet = window.bottomSheetModule.showBottomSheet({ title: t("login.forgot_title"), content: form });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    window.buttonModule.setButtonLoading(submit, true);
+    window.mockNetwork.delay().then(() => {
+      sheet.close();
+      window.toastModule.showToast({ message: t("login.forgot_sent"), icon: "mail" });
+    });
+  });
+}
+
+const links = document.getElementById("login-links");
+const registerLink = window.textButtonModule.renderTextButton({ label: t("login.register_link"), onClick: () => goTo("../register/register.html") });
+registerLink.classList.add("login-link--accent");
+links.append(
+  registerLink,
+  window.textButtonModule.renderTextButton({ label: t("login.forgot_link"), onClick: openForgotSheet }),
+);
 
 if (!window.iphoneFrame.isRealMobileDevice()) {
   document.body.appendChild(window.iphoneFrame.renderIphoneFrame(document.getElementById("screen-content")));

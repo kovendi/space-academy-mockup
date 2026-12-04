@@ -1,0 +1,233 @@
+@property --forge-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* ---- Forge: the account is built piece by piece ---- */
+
+.register-forge {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-16);
+  padding-bottom: var(--space-8);
+  text-align: center;
+}
+
+.register-forge-hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--register-hero);
+  height: var(--register-hero);
+  margin-bottom: auto;
+  margin-top: var(--space-32);
+}
+
+.register-forge-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-round);
+  background: conic-gradient(var(--color-accent) var(--forge-angle), var(--color-separator) 0);
+  mask: radial-gradient(farthest-side, transparent calc(100% - var(--space-6)), #000 calc(100% - var(--space-4)));
+  transition: --forge-angle var(--duration-slow) var(--ease-out);
+}
+
+.register-forge-avatar {
+  width: var(--register-hero-avatar);
+  height: var(--register-hero-avatar);
+  font-size: 64px;
+  filter: grayscale(1) brightness(0.6);
+  transition: filter var(--duration-slow) var(--ease-out);
+}
+
+.register-forge[data-stage="1"] .register-forge-ring { --forge-angle: 90deg; }
+.register-forge[data-stage="2"] .register-forge-ring { --forge-angle: 180deg; }
+.register-forge[data-stage="3"] .register-forge-ring { --forge-angle: 270deg; }
+.register-forge[data-stage="4"] .register-forge-ring { --forge-angle: 360deg; }
+.register-forge[data-stage="1"] .register-forge-avatar { filter: grayscale(0.75) brightness(0.72); }
+.register-forge[data-stage="2"] .register-forge-avatar { filter: grayscale(0.5) brightness(0.84); }
+.register-forge[data-stage="3"] .register-forge-avatar { filter: grayscale(0.25) brightness(0.94); }
+.register-forge[data-stage="4"] .register-forge-avatar { filter: none; }
+
+.register-forge[data-stage="4"] .register-forge-hero {
+  animation: register-glow var(--duration-glow) var(--ease-in-out) infinite;
+  border-radius: var(--radius-round);
+}
+
+@keyframes register-glow {
+  50% {
+    box-shadow: 0 0 var(--space-32) var(--color-glow-blue);
+  }
+}
+
+.register-forge-title {
+  margin: 0;
+  font-size: var(--font-size-title2);
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.register-steps {
+  width: 100%;
+  max-width: 340px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  text-align: left;
+}
+
+.register-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  font-size: var(--font-size-subheadline);
+  color: var(--color-text-secondary);
+  transition: color var(--duration-base) var(--ease-ios);
+}
+
+.register-step.is-active,
+.register-step.is-done {
+  color: var(--color-text-main);
+}
+
+.register-step-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-round);
+  border: var(--space-2) solid var(--color-separator);
+  color: var(--color-on-accent);
+}
+
+.register-step.is-active .register-step-mark {
+  border-color: var(--color-accent);
+  border-top-color: transparent;
+  animation: register-spin var(--duration-spinner) linear infinite;
+}
+
+.register-step.is-done .register-step-mark {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  animation: register-bounce var(--duration-star-pop) var(--ease-out);
+}
+
+.register-step-mark .icon {
+  width: 14px;
+  height: 14px;
+}
+
+@keyframes register-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Finished: the cadet card with a light sweep, then the way in. */
+.register-card {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-8);
+  width: 100%;
+  max-width: 340px;
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-brand-surface) 80%, transparent);
+  border: var(--space-1) solid var(--color-card-border);
+  text-align: left;
+}
+
+.register-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--color-text-main) 22%, transparent) 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: register-sweep var(--duration-shimmer) var(--ease-in-out) 1 var(--duration-slow) both;
+  pointer-events: none;
+}
+
+@keyframes register-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.register-card-cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.register-card-key {
+  font-size: var(--font-size-caption2);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.register-card-value {
+  font-size: var(--font-size-subheadline);
+  font-weight: 700;
+  color: var(--color-text-main);
+  overflow-wrap: anywhere;
+}
+
+.register-forge-done {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.register-forge-text {
+  margin: 0;
+  font-size: var(--font-size-subheadline);
+  color: var(--color-text-secondary);
+}
+
+/* ---- Warp jump into mission control ---- */
+
+.register-warp {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 45%, var(--color-text-main) 0%, var(--color-accent) 18%, var(--color-brand-deep) 60%);
+  font-size: var(--font-size-footnote);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-on-accent);
+}
+
+.register-warp--go {
+  pointer-events: auto;
+  animation: register-warp-go var(--duration-page) var(--ease-in-out) both;
+}
+
+@keyframes register-warp-go {
+  from {
+    opacity: 0;
+    clip-path: circle(0% at 50% 45%);
+  }
+  to {
+    opacity: 1;
+    clip-path: circle(100% at 50% 45%);
+  }
+}

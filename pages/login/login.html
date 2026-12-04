@@ -22,6 +22,8 @@
   <link rel="stylesheet" href="../../modules/text-button/text-button.css" />
   <link rel="stylesheet" href="../../modules/banner/banner.css" />
   <link rel="stylesheet" href="../../modules/state-view/state-view.css" />
+  <link rel="stylesheet" href="../../modules/chips/chips.css" />
+  <link rel="stylesheet" href="../../modules/bottom-sheet/bottom-sheet.css" />
   <link rel="stylesheet" href="login.css" />
   <link rel="stylesheet" href="../../modules/page-transition/page-transition.css" />
   <script src="../../modules/page-transition/page-transition.js"></script>
@@ -34,6 +36,7 @@
   <div id="screen-content">
     <div class="login-page theme-dark">
       <video class="login-bg" src="../../assets/mission-loop.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+      <div class="login-lang" id="login-lang"></div>
       <div class="login-header">
         <span class="login-logo" id="login-logo"></span>
         <h1 class="login-app-name sr-only" data-i18n="app.name"></h1>
@@ -46,7 +49,11 @@
         <div id="login-error" class="login-error"></div>
         <div id="login-submit-button"></div>
       </form>
-      <p class="login-demo-hint" data-i18n="login.demo_hint"></p>
+      <div class="login-more">
+        <div class="login-or"><span data-i18n="login.or"></span></div>
+        <div id="login-google"></div>
+        <div class="login-links" id="login-links"></div>
+      </div>
     </div>
   </div>
 
@@ -71,6 +78,8 @@
   <script src="../../modules/text-button/text-button.js"></script>
   <script src="../../modules/banner/banner.js"></script>
   <script src="../../modules/state-view/state-view.js"></script>
+  <script src="../../modules/chips/chips.js"></script>
+  <script src="../../modules/bottom-sheet/bottom-sheet.js"></script>
   <script src="../../modules/mock-settings/mock-settings.js"></script>
   <script src="../../modules/mock-network/mock-network.js"></script>
   <script src="../../modules/storage/seed-content.js"></script>
