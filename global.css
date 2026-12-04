@@ -209,6 +209,7 @@
   --backdrop-blur: blur(12px) saturate(140%);
   /* Space-glass monitor panel (over video backdrops) */
   --glass-monitor-color: color-mix(in srgb, var(--color-background) 68%, transparent);
+  --glass-monitor-strong: color-mix(in srgb, var(--color-background) 88%, transparent);
   --glass-monitor-bg: linear-gradient(160deg, color-mix(in srgb, var(--color-background) 78%, transparent) 0%, color-mix(in srgb, var(--color-background) 58%, transparent) 100%);
   --glass-monitor-border: color-mix(in srgb, var(--color-primary) 32%, transparent);
   --glass-monitor-shine: color-mix(in srgb, var(--color-primary) 55%, transparent);

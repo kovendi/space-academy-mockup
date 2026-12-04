@@ -192,7 +192,7 @@
   }
 }
 
-@container (min-width: 1000px) {
+@container (min-width: 1500px) {
   .crew-feed--browse .crew-list {
     display: grid;
     grid-template-columns: 1fr 1fr;
