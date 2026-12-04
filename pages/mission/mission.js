@@ -31,13 +31,15 @@ function renderSkeleton() {
 
 // Levels, progress and the road belong to one profession at a time.
 function buildModel(data, trackId) {
-  const levels = L.decorate(data.missions.quizzes.filter((q) => q.track === trackId));
+  const levels = L.decorate(L.withLive(data.missions.quizzes, trackId));
   const worlds = L.groupWorlds(data.missions.tracks, levels);
-  return { levels, worlds, layout: L.layout(worlds), summary: L.summary(levels), profile: data.profile };
+  // Live quizzes are drawn on the map but do not count towards the profession's progress.
+  return { levels, worlds, layout: L.layout(worlds), summary: L.summary(levels.filter((q) => !q.isLive)), profile: data.profile };
 }
 
+// Where the page opens: an open live quiz first (it will not wait), else the next level.
 function currentNode(feed) {
-  return feed.querySelector(".mission-node--current");
+  return feed.querySelector(".mission-node--live") || feed.querySelector(".mission-node--current");
 }
 
 function jumpToCurrent(feed) {
@@ -58,7 +60,7 @@ function renderMission(data, trackId) {
   top.className = "mission-top";
   top.append(
     s.renderSwitcher({ professions, activeId: trackId, onChange: (id) => selectTrack(data, id, top) }),
-    s.renderHud({ summary: model.summary, streak: data.profile.streak, onJump: () => jumpToCurrent(feed) }),
+    s.renderHud({ summary: model.summary, streak: data.profile.streak.quiz, onJump: () => jumpToCurrent(feed) }),
   );
   feed.appendChild(top);
   feed.appendChild(s.renderMap({
@@ -142,8 +144,10 @@ function load() {
       const trackId = L.pickTrack(professions, window.storage.getMissionTrack(), data.missions.defaultTrack);
       const arrival = window.storage.takeQuizArrival();
       const arrivalTrack = arrival && data.missions.quizzes.find((q) => q.id === arrival.id);
-      const feed = renderMission(data, arrivalTrack ? arrivalTrack.track : trackId);
-      if (arrivalTrack) window.storage.setMissionTrack(arrivalTrack.track);
+      // A live quiz has no profession of its own: the map stays on the open one.
+      const arrivalId = arrivalTrack && arrivalTrack.track ? arrivalTrack.track : trackId;
+      const feed = renderMission(data, arrivalId);
+      if (arrivalTrack && arrivalTrack.track) window.storage.setMissionTrack(arrivalTrack.track);
       const arrive = arrivalTrack ? window.missionSections.prepareArrival(feed, arrival) : null;
       show(feed, !arrive);
       if (arrive) arrive.run().then(() => trackCurrent(feed));

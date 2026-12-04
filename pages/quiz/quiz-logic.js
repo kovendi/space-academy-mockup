@@ -59,9 +59,9 @@ window.quizLogic = (function () {
   // play): a child that this play just opened first, then any other open level after it.
   function nextLevel(levels, quiz) {
     const index = levels.findIndex((q) => q.id === quiz.id);
-    const playable = (q) => q.opensInDays === 0 && q.triesLeft > 0 && q.id !== quiz.id;
+    const playable = (q) => q.opensInDays === 0 && q.triesLeft > 0 && q.id !== quiz.id && q.state !== "locked" && q.state !== "expired";
     return levels.find((q) => q.parentId === quiz.id && playable(q))
-      || levels.slice(index + 1).find((q) => q.state !== "locked" && q.triesLeft > 0)
+      || levels.slice(index + 1).find((q) => q.state !== "locked" && q.state !== "expired" && q.triesLeft > 0)
       || null;
   }
 

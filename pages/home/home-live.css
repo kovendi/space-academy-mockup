@@ -1,0 +1,350 @@
+/* Live card (the admin's live event, pinned above the hero) + its detail sheet. Space-glass like
+   the other home cards; the red --color-live carries the "it is on right now" signal, always with
+   a text label next to it. */
+
+.home-live {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  padding: var(--space-12);
+  border-radius: var(--radius-lg);
+  background-color: var(--glass-monitor-color);
+  -webkit-backdrop-filter: var(--backdrop-blur-glass);
+  backdrop-filter: var(--backdrop-blur-glass);
+  box-shadow:
+    inset 0 0 0 var(--space-1) color-mix(in srgb, var(--color-live) 55%, transparent),
+    inset 0 var(--space-1) 0 var(--glass-monitor-shine),
+    0 0 var(--space-24) color-mix(in srgb, var(--color-live) 22%, transparent),
+    var(--shadow-card);
+}
+
+.home-live--upcoming {
+  box-shadow:
+    inset 0 0 0 var(--space-1) var(--glass-monitor-border),
+    inset 0 var(--space-1) 0 var(--glass-monitor-shine),
+    0 0 var(--space-24) var(--glass-monitor-glow),
+    var(--shadow-card);
+}
+
+.home-live-main {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-8);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-main);
+  font: inherit;
+  text-align: start;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.home-live-main:active {
+  opacity: 0.75;
+}
+
+@media (hover: hover) {
+  .home-live-main:hover .home-live-title {
+    text-decoration: underline;
+  }
+}
+
+.home-live-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.home-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-2) var(--space-8);
+  border-radius: var(--radius-pill);
+  background: var(--color-live);
+  color: var(--color-on-live);
+  font-size: var(--font-size-caption1);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+}
+
+.home-live-pill--upcoming {
+  background: var(--color-brand-surface);
+  color: var(--color-on-brand);
+}
+
+.home-live-pill--quiz {
+  background: var(--color-warning);
+  color: var(--color-on-accent);
+}
+
+.home-live-dot {
+  width: var(--space-8);
+  height: var(--space-8);
+  border-radius: var(--radius-round);
+  background: currentColor;
+}
+
+.home-live-pill--upcoming .home-live-dot {
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-live-pill--live .home-live-dot {
+    animation: home-live-blink var(--duration-pulse) var(--ease-in-out) infinite alternate;
+  }
+}
+
+@keyframes home-live-blink {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0.35; transform: scale(0.7); }
+}
+
+.home-live-shares {
+  display: inline-flex;
+  flex: 1;
+  gap: var(--space-6);
+}
+
+.home-live-top > .icon {
+  flex: none;
+  width: var(--icon-md);
+  height: var(--icon-md);
+  color: var(--color-text-secondary);
+}
+
+.home-live-share {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-8);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-text-main) 14%, transparent);
+  font-size: var(--font-size-caption1);
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.home-live-share .icon {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+
+.home-live-title {
+  font-size: var(--font-size-title3);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.home-live-host {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: var(--font-size-footnote);
+  color: var(--color-text-main);
+  opacity: 0.85;
+}
+
+.home-live-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--icon-2xl);
+  height: var(--icon-2xl);
+  border-radius: var(--radius-round);
+  font-size: var(--font-size-caption2);
+  font-weight: 800;
+  color: var(--color-on-brand);
+}
+
+.home-live-host-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Status: countdown / broadcast progress / quiz window */
+.home-live-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-8);
+}
+
+.home-live-status-label,
+.home-live-status-note {
+  font-size: var(--font-size-footnote);
+  color: var(--color-text-main);
+  opacity: 0.85;
+}
+
+.home-live-clock {
+  font-size: var(--font-size-title2);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-live-bar {
+  flex: 1 0 100%;
+  height: var(--space-6);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-text-main) 18%, transparent);
+  overflow: hidden;
+}
+
+.home-live-bar-fill {
+  display: block;
+  width: calc(var(--p, 0) * 1%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-live);
+  transition: width var(--duration-slow) var(--ease-out);
+}
+
+/* Sheet */
+.home-live-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.home-live-sheet-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+.home-live-sheet-summary {
+  margin: 0;
+  font-size: var(--font-size-subheadline);
+  line-height: 1.4;
+  color: var(--color-text-main);
+}
+
+.home-live-sheet-host {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.home-live-sheet-host-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.home-live-sheet-label {
+  margin: 0;
+  font-size: var(--font-size-caption1);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-secondary);
+}
+
+.home-live-sheet-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.home-live-sheet-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-live-sheet-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-6) 0;
+  font-size: var(--font-size-subheadline);
+  color: var(--color-text-secondary);
+}
+
+.home-live-sheet-row .icon {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+
+.home-live-sheet-row--on {
+  color: var(--color-text-main);
+  font-weight: 700;
+}
+
+.home-live-sheet-row--on .icon {
+  color: var(--color-live);
+}
+
+.home-live-content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: var(--space-8) 0;
+  border: 0;
+  border-top: 1px solid var(--color-separator);
+  background: none;
+  color: var(--color-text-main);
+  font: inherit;
+  text-align: start;
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+.home-live-sheet-list li:first-child .home-live-content {
+  border-top: 0;
+}
+
+.home-live-content:active {
+  background-image: linear-gradient(var(--color-pressed), var(--color-pressed));
+}
+
+@media (hover: hover) {
+  .home-live-content:hover {
+    background-image: linear-gradient(var(--color-hover), var(--color-hover));
+  }
+}
+
+.home-live-content-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--icon-2xl);
+  height: var(--icon-2xl);
+  border-radius: var(--radius-round);
+  background: var(--color-hover);
+}
+
+.home-live-content-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.home-live-content-kind,
+.home-live-content-note {
+  font-size: var(--font-size-caption1);
+  color: var(--color-text-secondary);
+}
+
+.home-live-content-title {
+  font-size: var(--font-size-subheadline);
+  font-weight: 600;
+}
+
+.home-live-content--done .home-live-content-icon {
+  background: var(--color-positive);
+  color: var(--color-on-primary);
+}
+
+.home-live-content--done .home-live-content-note {
+  font-weight: 700;
+  color: var(--color-positive);
+}

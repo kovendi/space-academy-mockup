@@ -36,7 +36,8 @@ function renderHome(data) {
   const feed = document.createElement("div");
   feed.className = "home-feed";
   const sections = [
-    ["hero", s.renderHero],
+    ["live", s.renderLive],
+    ["streaks", s.renderStreaks],
     ["mission", s.renderMission],
     ["continue", s.renderContinue],
     ["quizzes", s.renderQuizzes],
@@ -77,7 +78,7 @@ function load() {
   window.mockNetwork
     .request("home", () => {
       const fresh = window.mockNetwork.isEmptyMock();
-      return { home: window.storage.getHome({ fresh }), profile: window.storage.getProfile({ fresh }) };
+      return { home: window.storage.getHome({ fresh }), profile: window.storage.getProfile({ fresh }), live: window.storage.getLive({ fresh }) };
     })
     .then((data) => show(renderHome(data)))
     .catch(() => show(renderError()));

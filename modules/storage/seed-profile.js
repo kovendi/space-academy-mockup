@@ -6,7 +6,12 @@
 
 window.SEED_PROFILE = {
   player: { nickname: "KoviLevi", category: "Felnőtt", avatar: { background: "nebula", character: "🧑‍🚀" }, totalPoints: 4820, seasonName: "3. szezon", seasonPoints: 860 },
-  streak: { current: 12, best: 21, week: [true, true, true, false, false, false, false], todayIndex: 3 },
+  // Two separate 6-day streaks (knowledge base, quiz). A missed day restarts the run at 0; nothing else is lost.
+  // current = days in the run (counting today when todayDone), completed = full 6-day runs ever finished.
+  streak: {
+    knowledge: { current: 4, completed: 2, todayDone: false },
+    quiz: { current: 2, completed: 1, todayDone: true },
+  },
   ranks: [
     { id: "season", place: 14, previous: 16 },
     { id: "all_time", place: 31, previous: 31 },
@@ -50,7 +55,10 @@ window.SEED_PROFILE = {
   invites: { count: 2 },
   fresh: {
     player: { nickname: "KoviLevi", category: "Felnőtt", avatar: { background: "nebula", character: "🧑‍🚀" }, totalPoints: 0, seasonName: "3. szezon", seasonPoints: 0 },
-    streak: { current: 0, best: 0, week: [false, false, false, false, false, false, false], todayIndex: 3 },
+    streak: {
+      knowledge: { current: 0, completed: 0, todayDone: false },
+      quiz: { current: 0, completed: 0, todayDone: false },
+    },
     ranks: [],
     strengths: [],
     crew: null,

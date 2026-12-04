@@ -1,20 +1,26 @@
-// Daily streak card: week strip + summary line.
+// Streaks card: the knowledge-base and quiz 6-day streaks, each a dot row + status line.
 // Adds renderStreak to window.profileSections.
 
 window.profileSections = window.profileSections || {};
 
 (function () {
-  // Keys date.weekday_short_0..6 exist in the locales; built here so the key check sees a plain variable.
-  function weekdayKey(n) {
-    return "date.weekday_short_" + n;
-  }
+  const KINDS = [
+    { kind: "knowledge", icon: "book", title: "profile.streak_knowledge" },
+    { kind: "quiz", icon: "bolt", title: "profile.streak_quiz" },
+  ];
 
   const DOT_ICONS = {
     done: "check",
     "today-done": "flame",
     "today-open": "play",
-    missed: "close",
     future: null,
+  };
+
+  const STATE_KEYS = {
+    complete: "profile.streak_complete",
+    done: "profile.streak_done",
+    "at-risk": "profile.streak_open",
+    empty: "profile.streak_empty",
   };
 
   function el(tag, className, text) {
@@ -24,59 +30,41 @@ window.profileSections = window.profileSections || {};
     return node;
   }
 
-  function renderWeek(streak) {
-    const t = window.i18n.t;
-    const logic = window.profileLogic;
-    const states = logic.weekStrip(streak.week, streak.todayIndex);
+  function renderDots(streak) {
     const row = el("div", "profile-week");
-    states.forEach((state, i) => {
-      const day = el("div", "profile-day");
-      day.appendChild(el("span", "profile-day-label", window.i18n.t(weekdayKey(logic.weekdayIndex(i)))));
+    row.setAttribute("aria-hidden", "true");
+    window.profileLogic.streakDots(streak).forEach((state) => {
       const dot = el("span", `profile-day-dot profile-day-dot--${state}`);
       const icon = DOT_ICONS[state];
-      if (icon) {
-        const iconEl = window.iconModule.renderIcon(icon);
-        iconEl.setAttribute("aria-hidden", "true");
-        dot.appendChild(iconEl);
-      }
-      day.appendChild(dot);
-      row.appendChild(day);
+      if (icon) dot.appendChild(window.iconModule.renderIcon(icon));
+      row.appendChild(dot);
     });
     return row;
   }
 
-  function renderSummary(streak) {
+  function renderRow(def, streak) {
     const t = window.i18n.t;
-    const summary = el("div", "profile-streak-summary");
+    const logic = window.profileLogic;
+    const row = el("div", "profile-streak-row");
 
-    const count = el("div", "profile-streak-count");
-    const flame = window.iconModule.renderIcon("flame");
-    flame.classList.add("profile-flame");
-    count.appendChild(flame);
-    count.appendChild(el("span", "profile-streak-number", String(streak.current)));
-    count.appendChild(el("span", "profile-streak-days", t("profile.streak_days").replace("{n}", streak.current)));
-    summary.appendChild(count);
-
-    let key = "profile.streak_open";
-    if (streak.current === 0) key = "profile.streak_empty";
-    else if (window.profileLogic.streakState(streak.week, streak.todayIndex) === "done-today") key = "profile.streak_done";
-    summary.appendChild(el("p", "profile-streak-text", t(key)));
-    return summary;
+    const head = el("div", "profile-streak-count");
+    const icon = window.iconModule.renderIcon(def.icon);
+    icon.classList.add("profile-flame");
+    head.append(icon, el("span", "profile-streak-label", t(def.title)));
+    head.appendChild(el("span", "profile-streak-days", t("profile.streak_count").replace("{n}", streak.current).replace("{total}", logic.STREAK_LENGTH)));
+    head.appendChild(el("span", "profile-hint profile-streak-completed", t("profile.streak_completed").replace("{n}", streak.completed)));
+    row.append(head, renderDots(streak));
+    row.appendChild(el("p", "profile-streak-text", t(STATE_KEYS[logic.streakState(streak)])));
+    return row;
   }
 
   function renderStreak(data) {
     const t = window.i18n.t;
-    const streak = data.streak;
     const content = el("div", "profile-streak");
-    content.appendChild(renderWeek(streak));
-    content.appendChild(renderSummary(streak));
+    KINDS.forEach((def) => content.appendChild(renderRow(def, data.streak[def.kind])));
+    content.appendChild(el("p", "profile-streak-text profile-streak-rule", t("profile.streak_rule")));
 
-    return window.cardModule.renderCard({
-      icon: "flame",
-      title: t("profile.streak_title"),
-      headerRight: el("span", "profile-hint", t("profile.streak_best").replace("{n}", streak.best)),
-      content,
-    });
+    return window.cardModule.renderCard({ icon: "flame", title: t("profile.streak_title"), content });
   }
 
   window.profileSections.renderStreak = renderStreak;

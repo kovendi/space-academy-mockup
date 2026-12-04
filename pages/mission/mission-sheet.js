@@ -29,6 +29,7 @@ window.missionSections = window.missionSections || {};
 
   function lockedText(quiz) {
     const t = window.i18n.t;
+    if (quiz.lockReason === "live") return t("live.sheet_locked");
     return quiz.lockReason === "parent" ? fill(t("mission.sheet_needs_parent"), { title: quiz.parentTitle }) : t("mission.sheet_locked");
   }
 
@@ -37,16 +38,18 @@ window.missionSections = window.missionSections || {};
     const hero = el("div", "mission-sheet-hero");
     hero.style.setProperty("--tone", `var(--chart-${world.track.tone})`);
     const badge = el("span", "mission-sheet-level", String(quiz.level));
-    if (quiz.state === "locked") badge.replaceChildren(window.iconModule.renderIcon("lock"));
+    if (quiz.isLive) badge.replaceChildren(window.iconModule.renderIcon("mic"));
+    else if (quiz.state === "locked") badge.replaceChildren(window.iconModule.renderIcon("lock"));
     const text = el("div", "mission-sheet-hero-text");
-    text.append(el("span", "mission-sheet-track", world.track.name), el("p", "mission-sheet-hint", quiz.hint));
+    text.append(el("span", "mission-sheet-track", quiz.isLive ? t("live.sheet_kicker") : world.track.name), el("p", "mission-sheet-hint", quiz.hint));
     const result = quiz.attempts.used > 0
       ? fill(t("mission.sheet_best"), { correct: quiz.best, total: quiz.questions })
       : t("mission.sheet_new");
     const side = el("div", "mission-sheet-side");
     side.append(badge, renderStars(quiz));
     hero.append(side, text);
-    hero.appendChild(el("p", "mission-sheet-result", quiz.state === "locked" ? lockedText(quiz) : result));
+    const line = quiz.state === "locked" ? lockedText(quiz) : quiz.missed ? t("live.sheet_missed") : result;
+    hero.appendChild(el("p", "mission-sheet-result", line));
     return hero;
   }
 
@@ -104,8 +107,25 @@ window.missionSections = window.missionSections || {};
     return row;
   }
 
+  // Live quiz: the window it can be played in, and what a closed one means.
+  function renderLiveBanner(quiz) {
+    const t = window.i18n.t;
+    const lm = window.liveModule;
+    const lang = document.documentElement.lang;
+    const now = Date.now();
+    const time = lm.timeOfDay(quiz.live.closesAt, lang);
+    if (quiz.state === "locked") {
+      return window.bannerModule.renderBanner({ text: fill(t("live.banner_upcoming"), { start: lm.timeOfDay(quiz.live.opensAt, lang), end: time }), variant: "info", icon: "clock" });
+    }
+    if (quiz.state === "expired") {
+      return window.bannerModule.renderBanner({ text: t(quiz.missed ? "live.banner_missed" : "live.banner_done"), variant: quiz.missed ? "warning" : "info", icon: quiz.missed ? "exclamationmark-circle" : "check" });
+    }
+    return window.bannerModule.renderBanner({ text: fill(t("live.banner_open"), { time, n: lm.minutesLeft(quiz.live.closesAt - now) }), variant: "warning", icon: "mic" });
+  }
+
   function renderWarning(quiz) {
     const t = window.i18n.t;
+    if (quiz.isLive) return renderLiveBanner(quiz);
     let key = null;
     if (quiz.boss && quiz.triesLeft > 0) key = quiz.articles.length ? "mission.sheet_warn_single_articles" : "mission.sheet_warn_single";
     else if (quiz.triesLeft === 1 && quiz.attempts.max > 1) key = "mission.sheet_warn_last";
@@ -152,8 +172,12 @@ window.missionSections = window.missionSections || {};
     let label = t("mission.cta_start");
     let variant = "primary";
     let disabled = false;
-    if (quiz.state === "locked") {
-      label = quiz.lockReason === "parent" ? t("mission.cta_locked") : fill(t("mission.opens_in"), { n: quiz.opensInDays });
+    if (quiz.state === "expired") {
+      label = t("live.cta_closed");
+      disabled = true;
+    } else if (quiz.state === "locked") {
+      if (quiz.lockReason === "live") label = t("live.cta_locked");
+      else label = quiz.lockReason === "parent" ? t("mission.cta_locked") : fill(t("mission.opens_in"), { n: quiz.opensInDays });
       disabled = true;
     } else if (quiz.state === "done" && quiz.triesLeft === 0) {
       label = t("mission.cta_spent");

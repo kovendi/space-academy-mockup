@@ -23,9 +23,29 @@ window.homeLogic = (function () {
     };
   }
 
+  const STREAK_LENGTH = 6;
+
+  // complete: full 6/6 run; done: today's activity counted; at-risk: run alive but today still open; empty: no run.
   function streakState(streak) {
-    if (streak.week[streak.todayIndex]) return "done";
+    if (streak.current >= STREAK_LENGTH) return "complete";
+    if (streak.todayDone) return "done";
     return streak.current > 0 ? "at-risk" : "empty";
+  }
+
+  // The streaks that still need today's activity, with what to do for each. Runs closest to finishing come first.
+  function streakAdvice(streaks, articles, quizzes) {
+    const rail = quizRail(quizzes, articles);
+    return ["knowledge", "quiz"]
+      .map((kind) => {
+        const s = streaks[kind];
+        const state = streakState(s);
+        let target = null;
+        if (kind === "knowledge") target = resumeArticle(articles) || suggestedArticle(articles);
+        else target = rail.find((q) => q.state === "ready") || null;
+        return { kind, state, current: s.current, remaining: STREAK_LENGTH - s.current, target };
+      })
+      .filter((a) => a.state === "at-risk" || a.state === "empty")
+      .sort((a, b) => (a.state === b.state ? b.current - a.current : a.state === "at-risk" ? -1 : 1));
   }
 
   function resumeArticle(articles) {
@@ -61,5 +81,5 @@ window.homeLogic = (function () {
     return entry ? entry.place : null;
   }
 
-  return { percent, missionState, streakState, resumeArticle, minutesLeft, suggestedArticle, quizRail, chaseList, rankOf };
+  return { STREAK_LENGTH, percent, missionState, streakState, streakAdvice, resumeArticle, minutesLeft, suggestedArticle, quizRail, chaseList, rankOf };
 })();

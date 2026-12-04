@@ -16,6 +16,7 @@ Docs index:
 - `docs/crew-ui.md` — digest of the crew screens (browse, detail sheet, apply/pending, member + leader home, create/edit with flag builder) and the open questions.
 - `docs/quiz-ui.md` — digest + open questions of the quiz screen (countdown, answer feedback, result celebration, scoring rules).
 - `docs/leaderboard-ui.md` — digest + open questions of the leaderboard screen (players / crews, season / all time, roles, podium, standing).
+- `docs/live-ui.md` — digest + open questions of live events (admin-set broadcast with content, home live card, live quiz on the mission map, demo scenarios).
 - `docs/background-animation.md` — how to make and wire looping Blender video backdrops (pipeline, ffmpeg encode, page CSS, gotchas). Read it before adding a new background video.
 - `docs/app-chrome-ui.md` — digest of the app chrome: top bar (profile chip, title, bell, hamburger) and the bottom nav (Központ, Küldetés, Legénység, Tudástár).
 
@@ -82,7 +83,7 @@ When the user says an element is repeating and should be a "common module" (e.g.
 - Before building any element, check if a matching module already exists — if so, reuse/import it instead of recreating it.
 - Do not duplicate/reimplement an existing module's markup on a new page — import it.
 
-Current modules: action-bar, app-drawers, banner, bottom-nav, bottom-sheet, button, card, carousel, chips, code-step, confirm-dialog, datepicker, drag-scroll, i18n, icon, input, iphone-frame, menu-list, mock-network, mock-settings, money, motion, overlay, page-transition, profile-chip, progress-bar, pwa, reward-burst, search-field, side-drawer, skeleton, space-scene, state-view, storage, tabs, tag-color, text-button, theme, toast, toggle, top-appbar, validators. Each file's header comment documents its usage. Logic-only modules without paired CSS: i18n, storage, theme, money, tag-color, mock-network, mock-settings, validators (`pwa/pwa.js` is logic-only too; its install card has `pwa.css`). Keep this list current when a module is added or removed.
+Current modules: action-bar, app-drawers, banner, bottom-nav, bottom-sheet, button, card, carousel, chips, code-step, confirm-dialog, datepicker, drag-scroll, i18n, icon, input, iphone-frame, live, menu-list, mock-network, mock-settings, money, motion, overlay, page-transition, profile-chip, progress-bar, pwa, reward-burst, search-field, side-drawer, skeleton, space-scene, state-view, storage, tabs, tag-color, text-button, theme, toast, toggle, top-appbar, validators. Each file's header comment documents its usage. Logic-only modules without paired CSS: i18n, storage, live, theme, money, tag-color, mock-network, mock-settings, validators (`pwa/pwa.js` is logic-only too; its install card has `pwa.css`). Keep this list current when a module is added or removed.
 
 Optional chart modules (`chart`, `sparkline`, `bar-chart`) are in `~/.claude/skills/mockup-maker/extras/charts/` — copy them in only when the product needs charts.
 

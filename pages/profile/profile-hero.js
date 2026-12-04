@@ -113,7 +113,7 @@ window.profileSections = window.profileSections || {};
     strip.appendChild(points.wrap);
 
     const streak = stat("flame", t("profile.stat_streak"), "profile-flame");
-    window.motion.countUp(streak.value, data.streak.current, (v) => String(Math.round(v)));
+    window.motion.countUp(streak.value, Math.max(data.streak.knowledge.current, data.streak.quiz.current), (v) => String(Math.round(v)));
     strip.appendChild(streak.wrap);
 
     const rank = stat("trophy", t("profile.stat_rank"));

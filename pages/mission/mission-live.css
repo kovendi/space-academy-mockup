@@ -1,0 +1,136 @@
+/* Live quiz node (an admin's live event): independent of the professions, hangs off the entry
+   exam. States: locked (opens with the broadcast), live (open now, red pulse), done, expired
+   (closed: grey, but it still tells whether the player did it). */
+
+.mission-node--live {
+  --size: calc(var(--mission-node) * 1.15);
+}
+
+.mission-node-mic {
+  position: relative;
+  width: var(--icon-2xl);
+  height: var(--icon-2xl);
+}
+
+.mission-node--live .mission-node-core,
+.mission-node--event.mission-node--done .mission-node-core {
+  box-shadow:
+    0 var(--space-4) 0 color-mix(in srgb, var(--color-live) 40%, var(--color-brand-deep)),
+    0 0 0 var(--space-4) var(--color-live),
+    0 0 var(--space-24) color-mix(in srgb, var(--color-live) 65%, transparent),
+    inset 0 var(--space-2) 0 color-mix(in srgb, var(--color-text-main) 45%, transparent);
+}
+
+.mission-node--live .mission-node-btn,
+.mission-node--event.mission-node--done .mission-node-btn {
+  color: var(--color-on-live);
+}
+
+.mission-node--live .mission-node-btn::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--space-4));
+  border-radius: var(--radius-round);
+  border: var(--space-2) solid var(--color-live);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mission-node--live .mission-node-btn::after {
+    animation: mission-pulse var(--duration-live-pulse) var(--ease-out) infinite;
+  }
+}
+
+/* Not open yet: the dull planet gets a dashed red ring ("it is coming") */
+.mission-node--event.mission-node--locked .mission-node-btn::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--space-6));
+  border-radius: var(--radius-round);
+  border: var(--space-2) dashed var(--color-live);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* Closed: grey scale, whatever the result */
+.mission-node--expired .mission-node-core,
+.mission-node--expired .mission-node-mic {
+  filter: grayscale(1);
+}
+
+.mission-node--expired .mission-node-btn {
+  color: var(--color-text-secondary);
+}
+
+.mission-node--expired .mission-node-core {
+  background: radial-gradient(circle at 32% 26%, color-mix(in srgb, var(--color-text-secondary) 40%, var(--color-brand-surface)), var(--color-brand-surface) 70%);
+  box-shadow:
+    0 var(--space-4) 0 var(--color-brand-deep),
+    inset 0 var(--space-2) 0 color-mix(in srgb, var(--color-text-main) 14%, transparent);
+}
+
+.mission-node--expired .mission-node-title {
+  color: var(--color-text-secondary);
+}
+
+.mission-node-bubble--live {
+  background: var(--color-live);
+  color: var(--color-on-live);
+}
+
+.mission-node-bubble--live::after {
+  border-top-color: var(--color-live);
+}
+
+/* Meta line: pill, result, missed / done tags */
+.mission-node-meta--live {
+  align-items: center;
+}
+
+.mission-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-1) var(--space-6);
+  border-radius: var(--radius-pill);
+  background: var(--color-live);
+  color: var(--color-on-live);
+  font-size: var(--font-size-caption2);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.mission-live-dot {
+  width: var(--space-6);
+  height: var(--space-6);
+  border-radius: var(--radius-round);
+  background: var(--color-on-live);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mission-live-dot {
+    animation: mission-live-blink var(--duration-pulse) var(--ease-in-out) infinite alternate;
+  }
+}
+
+@keyframes mission-live-blink {
+  from { opacity: 1; }
+  to { opacity: 0.3; }
+}
+
+.mission-live-done,
+.mission-live-missed {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 700;
+}
+
+.mission-live-done {
+  color: var(--color-positive);
+}
+
+.mission-live-missed {
+  color: var(--color-text-secondary);
+}

@@ -12,6 +12,8 @@ Object.assign(window.LOCALES.hu, {
   "mission.state_done": "teljesítve, {n} csillag",
   "mission.state_current": "következő küldetés",
   "mission.state_open": "nyitva",
+  "mission.state_live": "élő kvíz, nyitva",
+  "mission.state_expired": "lejárt",
   "mission.state_locked": "zárolva",
   "mission.bubble_start": "Indulj!",
   "mission.questions": "{n} kérdés",

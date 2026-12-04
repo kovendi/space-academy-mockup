@@ -8,6 +8,13 @@
 
 window.SEED_QUIZ = {
   sets: {
+    live1: [
+      { q: "Mit nevezünk egy fekete lyuk eseményhorizontjának?", o: ["A lyuk legfényesebb gyűrűjét", "Azt a határt, amelyen túlról semmi, még a fény sem tud visszatérni", "A lyukat körülvevő csillagfelhőt", "A lyuk közepén lévő pontot"], a: 1, why: "Az eseményhorizonton belül a szökési sebesség nagyobb a fénysebességnél, ezért onnan semmi sem jöhet vissza. Nem fizikai felület, hanem egy határ." },
+      { q: "Hogyan keletkezik a legtöbb csillagtömegű fekete lyuk?", o: ["Két bolygó ütközéséből", "Egy nagy tömegű csillag összeomlásából az élete végén", "Egy üstökös becsapódásából", "A sötét anyag összesűrűsödéséből"], a: 1, why: "Amikor egy nagyon nagy tömegű csillag kifogy a fűtőanyagból, a magja összeomlik, és ha elég nehéz marad, fekete lyukká válik." },
+      { q: "Mit látunk valójában a fekete lyukakról a távcsövekkel?", o: ["Magát a lyukat közelről", "A körülötte forgó, felforrósodott anyag fényét és az árnyékot", "A lyuk belsejét", "Semmit, mert láthatatlanok"], a: 1, why: "A lyuk maga nem világít, de a körülötte örvénylő anyag erősen izzik. Az Event Horizon Telescope képe ezt a fényes gyűrűt és a közepén lévő árnyékot mutatta meg." },
+      { q: "Mi van a Tejútrendszer közepén?", o: ["Egy hatalmas csillag", "Egy szupernagy tömegű fekete lyuk", "Egy üres térrész", "Egy sötét bolygó"], a: 1, why: "A Sagittarius A* a Nap tömegének körülbelül négymilliószorosa. A közelében keringő csillagok pályájából következtettek a létezésére." },
+      { q: "Beleeshet-e a Nap egy fekete lyukba?", o: ["Igen, hamarosan", "Nem: a Nap nem elég nehéz, hogy fekete lyukká váljon, és a közelben sincs ilyen", "Igen, mert minden csillag erre jut", "Csak ha az üstökösök meglökik"], a: 1, why: "A Napból fehér törpe lesz, nem fekete lyuk. A legközelebbi ismert fekete lyuk is több ezer fényévre van tőlünk." },
+    ],
     m10: [
       { q: "Mi a legnagyobb kihívás a növénytermesztésben a Nemzetközi Űrállomáson?", o: ["Túl sok a napfény", "A mikrogravitáció: a víz és a gyökerek másképp viselkednek", "A talaj túl nehéz", "Állandó szél fúj"], a: 1, why: "Súlytalanságban a víz nem folyik lefelé, hanem a növény köré gömbölyödik. A gyökereknek ezért külön kell megmutatni, merre van a víz." },
       { q: "Melyik gázt veszik fel a növények a fotoszintézishez?", o: ["Oxigént", "Nitrogént", "Szén-dioxidot", "Héliumot"], a: 2, why: "A növény szén-dioxidból és vízből, fény segítségével cukrot készít, közben oxigént ad le. A zárt űrhajóban ez a körforgás a légzést is segíti." },

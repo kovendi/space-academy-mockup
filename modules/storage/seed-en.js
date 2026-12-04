@@ -155,6 +155,12 @@ window.SEED_EN = (function () {
     "Hogyan találja meg a gép a tűt a szénakazalban?": "How does a machine find a needle in a haystack?",
     "Informatikus alapvizsga": "Computer scientist basic exam",
     "Egyetlen próba: hogyan gondolkodik egy program?": "One try: how does a program think?",
+    "Élő adás: mi történik egy fekete lyuk szélén?": "Live broadcast: what happens at the edge of a black hole?",
+    "Dr. Szabó Márta asztrofizikus élőben mesél a fekete lyukakról, és válaszol a kérdéseidre. A kvíz az adásról szól: aki ott volt, könnyebben válaszol.": "Astrophysicist Dr. Márta Szabó talks about black holes live and answers your questions. The quiz is about the broadcast: whoever was there answers more easily.",
+    "Dr. Szabó Márta": "Dr. Márta Szabó",
+    "Asztrofizikus": "Astrophysicist",
+    "Élő kvíz: fekete lyukak": "Live quiz: black holes",
+    "Az élő adásról szól: aki végignézte, könnyen válaszol. Csak az adás alatt és utána egy rövid ideig játszható.": "It is about the live broadcast: whoever watched it all answers easily. Playable only during the broadcast and for a short while after.",
   };
   Object.assign(DICT, window.SEED_EN_CREW || {});
   Object.assign(DICT, window.SEED_EN_QUIZ || {});

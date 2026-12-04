@@ -1,4 +1,4 @@
-// Home daily mission card: streak banner, points bar, task list and the next-task button.
+// Home daily mission card: points bar, task list and the next-task button.
 // Adds renderMission to window.homeSections.
 
 window.homeSections = window.homeSections || {};
@@ -25,21 +25,6 @@ window.homeSections = window.homeSections || {};
     window.pageTransition.go(
       article ? "../article/article.html?id=" + encodeURIComponent(article.articleId) + "&from=home" : "../knowledge/knowledge.html"
     );
-  }
-
-  function renderStreakBanner(streak, state) {
-    const t = window.i18n.t;
-    if (state === "at-risk") {
-      return window.bannerModule.renderBanner({
-        text: t("home.streak_at_risk").replace("{n}", streak.current),
-        variant: "warning",
-        icon: "flame",
-      });
-    }
-    if (state === "empty") {
-      return window.bannerModule.renderBanner({ text: t("home.streak_start"), variant: "info", icon: "flame" });
-    }
-    return null;
   }
 
   function renderTask(task, isNext) {
@@ -88,13 +73,9 @@ window.homeSections = window.homeSections || {};
     const t = window.i18n.t;
     const lang = document.documentElement.lang;
     const logic = window.homeLogic;
-    const streak = data.profile.streak;
     const s = logic.missionState(data.home.today.tasks);
-    const state = logic.streakState(streak);
 
     const content = el("div", "home-mission");
-    const banner = renderStreakBanner(streak, state);
-    if (banner) content.appendChild(banner);
     content.appendChild(
       window.progressBarModule.renderProgressBar({
         label: t("home.mission_points_label"),

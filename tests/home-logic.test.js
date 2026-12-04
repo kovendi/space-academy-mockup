@@ -39,18 +39,29 @@ const P = window.SEED_PROFILE;
 }
 
 // E4 streakState
-assert.equal(
-  L.streakState({ current: 12, week: [true, true, true, false, false, false, false], todayIndex: 3 }),
-  "at-risk"
-);
-assert.equal(
-  L.streakState({ current: 12, week: [true, true, true, true, false, false, false], todayIndex: 3 }),
-  "done"
-);
-assert.equal(
-  L.streakState({ current: 0, week: [false, false, false, false, false, false, false], todayIndex: 3 }),
-  "empty"
-);
+assert.equal(L.streakState({ current: 4, todayDone: false }), "at-risk");
+assert.equal(L.streakState({ current: 2, todayDone: true }), "done");
+assert.equal(L.streakState({ current: 0, todayDone: false }), "empty");
+assert.equal(L.streakState({ current: 6, todayDone: true }), "complete");
+
+// E4b streakAdvice: only streaks that still need today's activity, at-risk first
+{
+  const adv = L.streakAdvice(P.streak, H.articles, H.quizzes);
+  assert.equal(adv.length, 1);
+  assert.equal(adv[0].kind, "knowledge");
+  assert.equal(adv[0].state, "at-risk");
+  assert.equal(adv[0].remaining, 2);
+  assert.equal(adv[0].target.id, "a1");
+  const both = L.streakAdvice(
+    { knowledge: { current: 0, todayDone: false }, quiz: { current: 3, todayDone: false } },
+    H.articles,
+    H.quizzes
+  );
+  assert.deepEqual(both.map((a) => a.kind), ["quiz", "knowledge"]);
+  assert.equal(both[0].target.id, "q2");
+  const none = L.streakAdvice({ knowledge: { current: 6, todayDone: true }, quiz: { current: 1, todayDone: true } }, H.articles, H.quizzes);
+  assert.equal(none.length, 0);
+}
 
 // E5 resume / suggested
 {

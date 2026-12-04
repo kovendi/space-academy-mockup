@@ -94,7 +94,7 @@ function renderIntro(quiz, onDone) {
   box.className = "quiz-intro";
   const kicker = document.createElement("span");
   kicker.className = "quiz-intro-kicker";
-  kicker.textContent = `${t("quiz.mission")} ${quiz.level}`;
+  kicker.textContent = quiz.isLive ? t("live.quiz_kicker") : `${t("quiz.mission")} ${quiz.level}`;
   const title = document.createElement("h2");
   title.className = "quiz-intro-title";
   title.textContent = quiz.title;
@@ -201,11 +201,15 @@ function load() {
     .then((data) => {
       const raw = data.missions.quizzes.find((q) => q.id === quizId);
       if (!raw) { show(renderMissing()); return; }
-      const levels = L.decorate(data.missions.quizzes.filter((q) => q.track === raw.track));
+      // A live quiz belongs to no profession: it opens on the map's current one.
+      const professions = L.professions(data.missions.tracks, data.missions.quizzes);
+      const trackId = raw.live ? L.pickTrack(professions, window.storage.getMissionTrack(), data.missions.defaultTrack) : raw.track;
+      const levels = L.decorate(L.withLive(data.missions.quizzes, trackId));
       const quiz = levels.find((q) => q.id === quizId);
-      if (quiz.state === "locked" || quiz.triesLeft === 0) { show(renderMissing()); return; }
+      if (quiz.state === "locked" || quiz.state === "expired" || quiz.triesLeft === 0) { show(renderMissing()); return; }
       const track = data.missions.tracks.find((tr) => tr.id === quiz.track);
-      if (track) page.style.setProperty("--tone", `var(--chart-${track.tone})`);
+      if (quiz.isLive) page.style.setProperty("--tone", "var(--color-live)");
+      else if (track) page.style.setProperty("--tone", `var(--chart-${track.tone})`);
       begin(data, quiz, levels);
     })
     .catch(() => show(renderError()));

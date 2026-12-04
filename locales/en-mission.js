@@ -12,6 +12,8 @@ Object.assign(window.LOCALES.en, {
   "mission.state_done": "completed, {n} stars",
   "mission.state_current": "next mission",
   "mission.state_open": "open",
+  "mission.state_live": "live quiz, open",
+  "mission.state_expired": "closed",
   "mission.state_locked": "locked",
   "mission.bubble_start": "Go!",
   "mission.questions": "{n} questions",

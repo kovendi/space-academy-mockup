@@ -36,26 +36,64 @@ window.missionLogic = (function () {
     return quiz.attempts.used > 0 ? "done" : "open";
   }
 
-  // Adds level number, state (locked | done | current | open), star slots, tries left, boss flag.
-  // The levels form a tree: `after` = id of the parent level (none = the root, the profession's
-  // entry exam). A level opens once its parent was played; the list lists parents before children.
-  // lockReason: "period" (opens in N days) | "parent" (the parent was not played yet).
-  // The first open quiz that was never played is the "current" one (the recommended next step).
-  function decorate(quizzes) {
+  // Live quizzes (set up by an admin for a live event) are independent of the professions: they
+  // hang off the entry exam of the open profession, whatever it is. They sit right after the
+  // root's first child, so they open a lane of their own next to the main road.
+  function withLive(quizzes, trackId) {
+    const all = quizzes || [];
+    const own = all.filter((q) => q.track === trackId);
+    const live = all.filter((q) => q.live);
+    if (!live.length) return own;
+    const root = own.find((q) => !q.after);
+    const list = own.slice();
+    let at = list.length;
+    if (root) {
+      const first = list.findIndex((q) => q.after === root.id);
+      at = (first >= 0 ? first : list.indexOf(root)) + 1;
+    }
+    live.forEach((q, i) => list.splice(at + i, 0, { ...q, track: trackId, after: root ? root.id : undefined }));
+    return list;
+  }
+
+  // State of a live quiz from its window: "locked" (not open yet), "live" (open, not played),
+  // "done" (played while open) or "expired" (closed: it stays on the map, grey, with the result).
+  function liveState(quiz, now) {
+    const phase = window.liveModule.windowPhase(quiz.live, now);
+    if (phase === "upcoming") return { state: "locked", lockReason: "live" };
+    if (phase === "expired") return { state: "expired", lockReason: null };
+    return { state: quiz.attempts.used > 0 ? "done" : "live", lockReason: null };
+  }
+
+  // Adds level number, state (locked | done | current | open | live | expired), star slots, tries
+  // left, boss flag. The levels form a tree: `after` = id of the parent level (none = the root,
+  // the profession's entry exam). A level opens once its parent was played; the list lists parents
+  // before children. lockReason: "period" (opens in N days) | "parent" (the parent was not played
+  // yet) | "live" (the live quiz opens with its broadcast). A live quiz ignores its parent and has
+  // no level number. The first open quiz that was never played is the "current" one (the
+  // recommended next step); a live quiz is never "current", it has its own highlight.
+  function decorate(quizzes, now = Date.now()) {
     const byId = {};
-    const list = (quizzes || []).map((quiz, index) => {
+    let number = 0;
+    const list = (quizzes || []).map((quiz) => {
       const triesLeft = Math.max(0, quiz.attempts.max - quiz.attempts.used);
       const unread = unreadArticles(quiz.articles).length;
       const slots = starSlots({ best: quiz.best, questions: quiz.questions, unread });
       const parent = quiz.after ? byId[quiz.after] : null;
       const parentOpen = !parent || parent.attempts.used > 0;
+      const isLive = !!quiz.live;
       let state = baseState(quiz);
       let lockReason = state === "locked" ? "period" : null;
-      if (!parentOpen && state !== "done") { state = "locked"; lockReason = lockReason || "parent"; }
+      if (isLive) {
+        ({ state, lockReason } = liveState(quiz, now));
+      } else if (!parentOpen && state !== "done") {
+        state = "locked";
+        lockReason = lockReason || "parent";
+      }
+      if (!isLive) number += 1;
       const stars = slots.filter(Boolean).length;
       const level = {
         ...quiz,
-        level: index + 1,
+        level: isLive ? null : number,
         parentId: quiz.after || null,
         parentTitle: parent ? parent.title : null,
         state,
@@ -64,7 +102,9 @@ window.missionLogic = (function () {
         unread,
         stars,
         triesLeft,
-        boss: quiz.attempts.max === 1,
+        isLive,
+        missed: isLive && state === "expired" && quiz.attempts.used === 0,
+        boss: !isLive && quiz.attempts.max === 1,
         exam: !quiz.after,
         canRetry: state === "done" && triesLeft > 0 && !slots[2],
       };
@@ -79,7 +119,8 @@ window.missionLogic = (function () {
   function groupWorlds(tracks, levels) {
     return (tracks || [])
       .map((track, index) => {
-        const own = levels.filter((q) => q.track === track.id);
+        const drawn = levels.filter((q) => q.track === track.id);
+        const own = drawn.filter((q) => !q.isLive);
         const stars = own.reduce((sum, q) => sum + q.stars, 0);
         const done = own.filter((q) => q.state === "done").length;
         const sum = summary(own);
@@ -88,7 +129,7 @@ window.missionLogic = (function () {
           missing: sum.missing,
           track,
           number: index + 1,
-          levels: own,
+          levels: drawn,
           done,
           stars,
           maxStars: own.length * MAX_STARS,
@@ -96,7 +137,7 @@ window.missionLogic = (function () {
           hasCurrent: own.some((q) => q.state === "current"),
         };
       })
-      .filter((w) => w.levels.length > 0)
+      .filter((w) => w.levels.some((q) => !q.isLive))
       .map((w, index) => ({ ...w, number: index + 1 }));
   }
 
@@ -204,5 +245,5 @@ window.missionLogic = (function () {
       }));
   }
 
-  return { MAX_STARS, STAR_SLOTS, NODE_ROW, BANNER_ROW, unreadArticles, starSlots, decorate, groupWorlds, professions, pickTrack, summary, pathX, layout, curve, segments };
+  return { MAX_STARS, STAR_SLOTS, NODE_ROW, BANNER_ROW, unreadArticles, starSlots, withLive, liveState, decorate, groupWorlds, professions, pickTrack, summary, pathX, layout, curve, segments };
 })();

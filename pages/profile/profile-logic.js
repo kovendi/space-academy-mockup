@@ -28,20 +28,21 @@ window.profileLogic = (function () {
     return "level";
   }
 
-  function weekStrip(week, todayIndex) {
-    return week.map((done, i) => {
-      if (i < todayIndex) return done ? "done" : "missed";
-      if (i === todayIndex) return done ? "today-done" : "today-open";
+  const STREAK_LENGTH = 6;
+
+  // One state per day of the 6-day run: filled days, today's marker and the days still ahead.
+  function streakDots(streak) {
+    return Array.from({ length: STREAK_LENGTH }, (_, i) => {
+      if (i < streak.current) return i === streak.current - 1 && streak.todayDone ? "today-done" : "done";
+      if (i === streak.current && !streak.todayDone) return "today-open";
       return "future";
     });
   }
 
-  function streakState(week, todayIndex) {
-    return week[todayIndex] ? "done-today" : "open-today";
-  }
-
-  function weekdayIndex(position) {
-    return (position + 1) % 7;
+  function streakState(streak) {
+    if (streak.current >= STREAK_LENGTH) return "complete";
+    if (streak.todayDone) return "done";
+    return streak.current > 0 ? "at-risk" : "empty";
   }
 
   function badgeState(badge) {
@@ -76,5 +77,5 @@ window.profileLogic = (function () {
     return { ...best, remaining: best.target - best.current, percent: percent(best.current, best.target) };
   }
 
-  return { percent, formatPlace, trendOf, signed, strengthState, weekStrip, streakState, weekdayIndex, badgeState, badgeSummary, professionState, nextStar };
+  return { percent, formatPlace, trendOf, signed, strengthState, STREAK_LENGTH, streakDots, streakState, badgeState, badgeSummary, professionState, nextStar };
 })();

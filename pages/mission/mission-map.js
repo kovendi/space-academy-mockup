@@ -97,8 +97,40 @@ window.missionSections = window.missionSections || {};
     return row;
   }
 
+  // Live quiz: what the player needs to know at a glance - open now (and for how long), opens at
+  // the broadcast start, or closed (done with the result, or missed).
+  function renderLiveMeta(quiz) {
+    const t = window.i18n.t;
+    const lm = window.liveModule;
+    const now = Date.now();
+    const meta = el("div", "mission-node-meta mission-node-meta--live");
+    const pill = (text) => {
+      const tag = el("span", "mission-live-pill");
+      tag.append(el("span", "mission-live-dot"), el("span", "", text));
+      return tag;
+    };
+    const result = () => el("span", "mission-node-result", fill(t("mission.result"), { correct: quiz.best, total: quiz.questions }));
+    if (quiz.state === "locked") {
+      meta.append(window.iconModule.renderIcon("clock"), el("span", "", fill(t("live.node_starts"), { time: lm.timeOfDay(quiz.live.opensAt, document.documentElement.lang) })));
+    } else if (quiz.state === "live") {
+      meta.append(pill(t("live.badge")), el("span", "", fill(t("live.node_left"), { n: lm.minutesLeft(quiz.live.closesAt - now) })));
+    } else if (quiz.state === "done") {
+      meta.append(result(), pill(t("live.badge")));
+    } else if (quiz.missed) {
+      const tag = el("span", "mission-live-missed");
+      tag.append(window.iconModule.renderIcon("close"), el("span", "", t("live.node_missed")));
+      meta.append(tag, el("span", "", t("live.node_closed")));
+    } else {
+      const tag = el("span", "mission-live-done");
+      tag.append(window.iconModule.renderIcon("check"), el("span", "", t("live.node_done")));
+      meta.append(tag, result());
+    }
+    return meta;
+  }
+
   function renderMeta(quiz) {
     const t = window.i18n.t;
+    if (quiz.isLive) return renderLiveMeta(quiz);
     const meta = el("div", "mission-node-meta");
     if (quiz.state === "locked") {
       meta.classList.add("mission-node-meta--locked");
@@ -146,22 +178,28 @@ window.missionSections = window.missionSections || {};
     const node = el("div", `mission-node mission-node--${quiz.state}`);
     node.classList.add(item.x >= 50 ? "mission-node--label-left" : "mission-node--label-right");
     if (quiz.boss) node.classList.add("mission-node--boss");
-    place(node, { x: item.x, y: item.y, tone: `var(--chart-${tone})`, i: index });
+    place(node, { x: item.x, y: item.y, tone: quiz.isLive ? "var(--color-live)" : `var(--chart-${tone})`, i: index });
+    if (quiz.isLive) node.classList.add("mission-node--event");
     node.dataset.quizId = quiz.id;
     if (quiz.parentId) node.dataset.parentId = quiz.parentId;
 
     const button = el("button", "mission-node-btn");
     button.type = "button";
-    button.setAttribute("aria-label", fill(t("mission.level_aria"), { n: quiz.level, title: quiz.title, state: stateLabel(quiz) }));
+    const ariaKey = quiz.isLive ? "live.node_aria" : "mission.level_aria";
+    button.setAttribute("aria-label", fill(t(ariaKey), { n: quiz.level, title: quiz.title, state: stateLabel(quiz) }));
     button.appendChild(el("span", "mission-node-core"));
-    if (quiz.state === "locked") {
+    if (quiz.isLive) {
+      const mic = window.iconModule.renderIcon("mic");
+      mic.classList.add("mission-node-mic");
+      button.appendChild(mic);
+    } else if (quiz.state === "locked") {
       const lock = window.iconModule.renderIcon("lock");
       lock.classList.add("mission-node-lock");
       button.appendChild(lock);
     } else {
       button.appendChild(el("span", "mission-node-num", String(quiz.level)));
     }
-    if (quiz.state === "done") {
+    if (quiz.state === "done" || (quiz.isLive && quiz.attempts.used > 0)) {
       const done = el("span", "mission-node-done");
       done.appendChild(window.iconModule.renderIcon("check"));
       button.appendChild(done);
@@ -179,6 +217,9 @@ window.missionSections = window.missionSections || {};
 
     node.append(button, label);
     if (quiz.state !== "locked") node.appendChild(renderStars(quiz));
+    if (quiz.state === "live") {
+      node.appendChild(el("span", "mission-node-bubble mission-node-bubble--live", t("live.badge")));
+    }
     if (quiz.state === "current") {
       node.append(el("span", "mission-node-bubble", t("mission.bubble_start")), renderAvatar(player));
     }

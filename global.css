@@ -37,6 +37,8 @@
   /* Surface + feedback colors (see CLAUDE.md "Color Palette") */
   --color-on-primary: #070b1a;
   --color-on-negative: #070b1a;
+  --color-live: #d92b45; /* live events: same in both themes, white text on it is AA */
+  --color-on-live: #ffffff;
   --color-separator: rgba(137, 147, 179, 0.18);
   --color-card-border: rgba(247, 248, 255, 0.06);
   --color-hover: rgba(247, 248, 255, 0.05);
@@ -257,6 +259,7 @@
   --avatar-overlap: -10px;
   --badge-size: 64px;
   --streak-dot-size: 36px;
+  --streak-pip-size: 20px;
   --strength-track-height: 8px;
   --strength-marker-width: 2px;
   --mini-track-height: 4px;

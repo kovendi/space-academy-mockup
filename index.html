@@ -64,6 +64,23 @@
             </span>
           </div>
           <div class="landing-row">
+            <span class="landing-row-label" data-i18n="index.row_live"></span>
+            <span class="landing-chips">
+              <a class="landing-chip" href="pages/home/home.html?live=upcoming" data-i18n="index.chip_live_upcoming"></a>
+              <a class="landing-chip" href="pages/home/home.html?live=live" data-i18n="index.chip_live_live"></a>
+              <a class="landing-chip" href="pages/home/home.html?live=quiz" data-i18n="index.chip_live_quiz"></a>
+              <a class="landing-chip" href="pages/mission/mission.html?live=ended" data-i18n="index.chip_live_ended"></a>
+              <a class="landing-chip" href="pages/home/home.html?live=off" data-i18n="index.chip_live_off"></a>
+            </span>
+          </div>
+          <form class="landing-row landing-minute" id="live-minute-form" novalidate>
+            <label class="landing-row-label" for="live-minute" data-i18n="index.live_minute_label"></label>
+            <span class="landing-chips">
+              <input class="landing-minute-input" id="live-minute" type="number" step="1" value="20" inputmode="numeric" />
+              <button class="landing-chip" type="submit" data-i18n="index.live_minute_go"></button>
+            </span>
+          </form>
+          <div class="landing-row">
             <span class="landing-row-label" data-i18n="nav.knowledge"></span>
             <span class="landing-chips">
               <a class="landing-chip" href="pages/knowledge/knowledge.html?mock=slow" data-i18n="index.chip_slow"></a>
@@ -161,6 +178,12 @@
           window.toastModule.showToast({ message: t("index.reset_done"), icon: "check" });
         },
       });
+    });
+    document.getElementById("live-minute-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const minute = parseInt(document.getElementById("live-minute").value, 10);
+      const value = isNaN(minute) ? 0 : minute;
+      window.location.href = "pages/home/home.html?live=live&min=" + value;
     });
     window.pwaInstallModule.renderInstallCard(document.getElementById("pwa-install"));
   </script>

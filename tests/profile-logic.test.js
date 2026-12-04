@@ -49,22 +49,25 @@ assert.equal(L.strengthState(90, 52, 90), "top");
 assert.equal(L.strengthState(60, 60, 90), "level");
 assert.equal(L.strengthState(95, 52, 90), "top");
 
-// E6/E7 weekStrip
+// E6 streakDots (6-day run)
 assert.deepEqual(
-  L.weekStrip([true, true, true, false, false, false, false], 3),
-  ["done", "done", "done", "today-open", "future", "future", "future"]
+  L.streakDots({ current: 4, todayDone: false }),
+  ["done", "done", "done", "done", "today-open", "future"]
 );
 assert.deepEqual(
-  L.weekStrip([true, true, false, true, false, false, false], 3),
-  ["done", "done", "missed", "today-done", "future", "future", "future"]
+  L.streakDots({ current: 2, todayDone: true }),
+  ["done", "today-done", "future", "future", "future", "future"]
+);
+assert.deepEqual(
+  L.streakDots({ current: 0, todayDone: false }),
+  ["today-open", "future", "future", "future", "future", "future"]
 );
 
 // E8 streakState
-assert.equal(L.streakState([true, true, true, false, false, false, false], 3), "open-today");
-assert.equal(L.streakState([true, true, false, true, false, false, false], 3), "done-today");
-
-// E9 weekdayIndex
-assert.deepEqual([0, 1, 2, 3, 4, 5, 6].map(L.weekdayIndex), [1, 2, 3, 4, 5, 6, 0]);
+assert.equal(L.streakState({ current: 4, todayDone: false }), "at-risk");
+assert.equal(L.streakState({ current: 2, todayDone: true }), "done");
+assert.equal(L.streakState({ current: 0, todayDone: false }), "empty");
+assert.equal(L.streakState({ current: 6, todayDone: true }), "complete");
 
 // E10 badgeState
 assert.deepEqual(L.badgeState({ stars: 0, current: 0, target: 1 }), { state: "locked", remaining: 1, percent: 0 });

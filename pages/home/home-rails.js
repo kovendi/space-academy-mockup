@@ -58,9 +58,9 @@ window.homeSections = window.homeSections || {};
         window.pageTransition.go("../mission/mission.html");
       });
     } else {
-      tile.setAttribute("aria-disabled", "true");
       tile.addEventListener("click", function () {
         window.toastModule.showToast({ message: t("home.quiz_locked"), icon: "lock" });
+        window.pageTransition.go("../article/article.html?id=" + encodeURIComponent(quiz.articleKnowledgeId) + "&from=home");
       });
     }
     return tile;
@@ -96,7 +96,10 @@ window.homeSections = window.homeSections || {};
   window.homeSections.renderQuizzes = function (data) {
     const list = window.homeLogic.quizRail(data.home.quizzes, data.home.articles);
     if (!list.length) return null;
-    return renderSection("home.quizzes_title", list.map(renderQuizTile));
+    return renderSection("home.quizzes_title", list.map(function (q) {
+      const a = data.home.articles.find(function (x) { return x.id === q.articleId; });
+      return renderQuizTile({ ...q, articleKnowledgeId: a ? a.articleId : "" });
+    }));
   };
 
   window.homeSections.renderArticles = function (data) {

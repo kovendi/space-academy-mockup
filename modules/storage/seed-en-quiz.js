@@ -4,6 +4,13 @@
 
 (function () {
   const sets = {
+    live1: [
+      { q: "What do we call the event horizon of a black hole?", o: ["The brightest ring of the hole", "The boundary beyond which nothing, not even light, can return", "The star cloud around the hole", "The point in the middle of the hole"], why: "Inside the event horizon the escape speed is higher than the speed of light, so nothing can come back. It is not a physical surface but a boundary." },
+      { q: "How do most stellar-mass black holes form?", o: ["From two planets colliding", "From the collapse of a massive star at the end of its life", "From a comet impact", "From dark matter clumping together"], why: "When a very massive star runs out of fuel its core collapses, and if it stays heavy enough it becomes a black hole." },
+      { q: "What do we actually see of black holes with telescopes?", o: ["The hole itself, up close", "The light of the hot matter swirling around it, and the shadow", "The inside of the hole", "Nothing, because they are invisible"], why: "The hole itself does not shine, but the matter swirling around it glows brightly. The Event Horizon Telescope image showed this bright ring and the shadow in its middle." },
+      { q: "What is at the center of the Milky Way?", o: ["A huge star", "A supermassive black hole", "An empty region", "A dark planet"], why: "Sagittarius A* is about four million times the mass of the Sun. Its existence was inferred from the orbits of stars circling close to it." },
+      { q: "Can the Sun fall into a black hole?", o: ["Yes, soon", "No: the Sun is not heavy enough to become one, and there is none nearby", "Yes, because every star ends up that way", "Only if comets push it"], why: "The Sun will become a white dwarf, not a black hole. Even the nearest known black hole is thousands of light years away." },
+    ],
     m10: [
       { q: "What is the biggest challenge of growing plants on the International Space Station?", o: ["Too much sunlight", "Microgravity: water and roots behave differently", "The soil is too heavy", "A constant wind blows"], why: "In weightlessness water does not flow down but balls up around the plant, so the roots have to be shown where the water is." },
       { q: "Which gas do plants take in for photosynthesis?", o: ["Oxygen", "Nitrogen", "Carbon dioxide", "Helium"], why: "From carbon dioxide and water, using light, a plant makes sugar and gives off oxygen. In a closed spacecraft this cycle helps breathing too." },
