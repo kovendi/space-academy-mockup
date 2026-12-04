@@ -1,7 +1,7 @@
 // Classic script (not a module). Crew data layer: extends window.storage with the
 // crew API. Load it after storage.js and seed-crew.js (and after the profile seed,
 // the player appears in rosters). Static crews come from window.SEED_CREW, the user's
-// own state (application, own crew, who joined) lives in the db under `crewState`.
+// own state (application, own crew, who joined) lives in the user's data under `crewState`.
 //
 //   status: "none" | "pending" (applied to crewId) | "member" | "leader"
 //   own:    the crew the player founded: { id: "own", name, school, className, flag,
@@ -20,14 +20,11 @@
   const seed = () => window.SEED_CREW || { people: [], crews: [], candidates: [] };
 
   function readState() {
-    const db = storage.getDb();
-    return db.crewState || { status: "none", crewId: null, own: null, celebrate: null };
+    return storage.getUserData("crewState") || { status: "none", crewId: null, own: null, celebrate: null };
   }
 
   function writeState(state) {
-    const db = storage.getDb();
-    db.crewState = state;
-    storage.saveDb(db);
+    storage.setUserData("crewState", state);
     return state;
   }
 
@@ -38,6 +35,11 @@
   function mePerson() {
     // Raw seed on purpose: storage.getProfile() itself asks for the crew summary.
     const profile = window.SEED_PROFILE;
+    const mine = storage.getCurrentUser();
+    if (mine && mine.player) {
+      // A registered player starts with no points and no strengths.
+      return { id: ME, nickname: mine.player.nickname, avatar: mine.player.avatar, seasonPoints: 0, totalPoints: 0, strengths: [], isMe: true };
+    }
     // Crew strengths are the professions; the player's score is the profession points.
     const strengths = (profile.professions || []).filter((s) => s.points > 0).map((s) => ({ name: s.name, score: Math.min(100, s.points) })).sort((a, b) => b.score - a.score);
     return {

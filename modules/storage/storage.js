@@ -42,6 +42,35 @@ window.storage = (function () {
     localStorage.setItem(DB_KEY, JSON.stringify(db));
   }
 
+  // ---- Per-user progress ---------------------------------------------------------
+  // Quiz results, article reads and crew state belong to the logged-in user: db.userData[userId][key].
+  // Without a session (should not happen in the app) they fall back to a shared "guest" bucket.
+
+  function userBucketId() {
+    return localStorage.getItem(SESSION_KEY) || "guest";
+  }
+
+  function getUserData(key) {
+    const bucket = (getDb().userData || {})[userBucketId()] || {};
+    return bucket[key];
+  }
+
+  function setUserData(key, value) {
+    const db = getDb();
+    db.userData = db.userData || {};
+    const id = userBucketId();
+    db.userData[id] = db.userData[id] || {};
+    if (value === undefined) delete db.userData[id][key];
+    else db.userData[id][key] = value;
+    saveDb(db);
+  }
+
+  // A registered player (finished profile) starts from zero; the seed demo user sees the full mock data.
+  function startsFresh(options) {
+    const me = getCurrentUser();
+    return !!((options && options.fresh) || (me && me.player));
+  }
+
   // ---- Users & session -------------------------------------------------------
 
   function getUsers() {
@@ -162,7 +191,8 @@ window.storage = (function () {
     const db = getDb();
     db.notifications = db.notifications || {};
     if (!db.notifications[userId]) {
-      const seed = (window.SEED_CONTENT && window.SEED_CONTENT.notifications) || [];
+      const owner = findUserById(userId);
+      const seed = owner && owner.player ? [] : (window.SEED_CONTENT && window.SEED_CONTENT.notifications) || [];
       db.notifications[userId] = seed.map((n) => Object.assign({ read: false }, n));
       saveDb(db);
     }
@@ -203,7 +233,8 @@ window.storage = (function () {
     return content().feed || [];
   }
 
-  function getHome({ fresh = false } = {}) {
+  function getHome(options) {
+    const fresh = startsFresh(options);
     const base = window.SEED_HOME || {};
     if (!fresh) return base;
     return {
@@ -215,19 +246,21 @@ window.storage = (function () {
     };
   }
 
-  function getKnowledge({ fresh = false } = {}) {
+  function getKnowledge(options) {
+    const fresh = startsFresh(options);
     const base = window.SEED_KNOWLEDGE || {};
     if (!fresh) return base;
     return { ...base, articles: (base.articles || []).map((a) => ({ ...a, progress: 0, read: false })) };
   }
 
   // Mission map: quizzes in map order, the tracks (worlds) and the related articles resolved.
-  function getMissions({ fresh = false } = {}) {
+  function getMissions(options) {
+    const fresh = startsFresh(options);
     const knowledge = getKnowledge({ fresh });
     const articles = knowledge.articles || [];
     const quizzes = ((window.SEED_MISSIONS && window.SEED_MISSIONS.quizzes) || []).map((q) => {
       const base = fresh ? { ...q, attempts: { ...q.attempts, used: 0 }, best: null } : q;
-      const played = getDb().quizProgress && getDb().quizProgress[q.id];
+      const played = (getUserData("quizProgress") || {})[q.id];
       if (played) {
         base.attempts = { ...base.attempts, used: base.attempts.used + played.tries };
         base.best = Math.max(base.best || 0, played.best);
@@ -240,7 +273,7 @@ window.storage = (function () {
 
   // Quizzes finished in the app add their points and badge progress on top of the seed.
   function applyQuizProgress(base) {
-    const played = Object.values(getDb().quizProgress || {});
+    const played = Object.values(getUserData("quizProgress") || {});
     if (!played.length) return base;
     const points = played.reduce((sum, p) => sum + p.earned, 0);
     const bump = { quiz_champion: played.filter((p) => p.first).length, flawless: played.filter((p) => p.perfect).length };
@@ -249,7 +282,8 @@ window.storage = (function () {
     return { ...base, player, badges };
   }
 
-  function getProfile({ fresh = false } = {}) {
+  function getProfile(options) {
+    const fresh = startsFresh(options);
     const { fresh: freshData, ...base } = window.SEED_PROFILE || {};
     // The crew row follows the crew state (storage-crew.js) instead of the static seed.
     base.crew = window.storage && window.storage.getCrewSummary ? window.storage.getCrewSummary() : base.crew;
@@ -272,6 +306,9 @@ window.storage = (function () {
   return {
     getDb,
     saveDb,
+    getUserData,
+    setUserData,
+    startsFresh,
     getUsers,
     addUser,
     findUserByUsername,

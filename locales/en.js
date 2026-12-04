@@ -7,7 +7,7 @@ window.LOCALES.en = {
   "nav.settings": "Settings",
   "nav.profile": "Profile",
   "nav.home": "Hub",
-  "nav.knowledge": "Knowledge base",
+  "nav.knowledge": "Library",
   "nav.mission": "Mission",
   "nav.crew": "Crew",
   "topbar.profile": "Open profile",

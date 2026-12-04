@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="modules/motion/motion.css" />
   <link rel="stylesheet" href="modules/overlay/overlay.css" />
   <link rel="stylesheet" href="modules/bottom-sheet/bottom-sheet.css" />
+  <link rel="stylesheet" href="modules/confirm-dialog/confirm-dialog.css" />
   <link rel="stylesheet" href="modules/toast/toast.css" />
   <link rel="stylesheet" href="modules/pwa/pwa.css" />
   <link rel="stylesheet" href="index.css" />
@@ -104,6 +105,7 @@
         <div class="landing-grid">
           <a class="landing-tile" href="pages/style-guide/style-guide.html" data-i18n="index.style_guide"></a>
           <a class="landing-tile" href="pages/update-history/update-history.html" data-i18n="index.update_history"></a>
+          <button type="button" class="landing-tile landing-tile-danger" id="reset-storage" data-i18n="index.reset_storage"></button>
         </div>
       </section>
     </main>
@@ -126,6 +128,7 @@
   <script src="modules/text-button/text-button.js"></script>
   <script src="modules/toast/toast.js"></script>
   <script src="modules/bottom-sheet/bottom-sheet.js"></script>
+  <script src="modules/confirm-dialog/confirm-dialog.js"></script>
   <script src="modules/pwa/pwa-install.js"></script>
   <script>
     window.i18n.initI18n();
@@ -133,6 +136,19 @@
       el.textContent = window.i18n.t(el.dataset.i18n);
     });
     document.getElementById("landing-version").textContent = window.APP_VERSION;
+    document.getElementById("reset-storage").addEventListener("click", () => {
+      const t = window.i18n.t;
+      window.confirmDialogModule.showConfirmDialog({
+        title: t("index.reset_title"),
+        message: t("index.reset_message"),
+        confirmLabel: t("index.reset_confirm"),
+        onConfirm: () => {
+          localStorage.clear();
+          sessionStorage.clear();
+          window.toastModule.showToast({ message: t("index.reset_done"), icon: "check" });
+        },
+      });
+    });
     window.pwaInstallModule.renderInstallCard(document.getElementById("pwa-install"));
   </script>
 </body>

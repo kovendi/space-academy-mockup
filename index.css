@@ -176,3 +176,14 @@
 .landing-pwa:empty {
   display: none;
 }
+
+button.landing-tile {
+  border: 0;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.landing-tile-danger {
+  color: var(--color-negative);
+}

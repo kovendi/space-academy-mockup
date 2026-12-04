@@ -7,11 +7,11 @@
 (function () {
   const storage = window.storage;
   const localize = (value) => (window.SEED_EN ? window.SEED_EN.localize(value) : value);
-  const reads = () => storage.getDb().articlesRead || {};
+  const reads = () => storage.getUserData("articlesRead") || {};
 
   const MIN_SECONDS = 60;
   const MAX_PROGRESS = 95;
-  const times = () => storage.getDb().articleTime || {};
+  const times = () => storage.getUserData("articleTime") || {};
 
   function withReads(data) {
     const done = reads();
@@ -68,33 +68,27 @@
 
   // Banks the points once; reading again later gives nothing. Returns true when points were granted.
   function markArticleRead(id) {
-    const db = storage.getDb();
-    const all = db.articlesRead || {};
+    const all = reads();
     if (all[id]) return false;
     if (getArticleTime(id) < MIN_SECONDS) return false;
     const article = (window.SEED_KNOWLEDGE.articles || []).find((a) => a.id === id);
     if (!article) return false;
     all[id] = { points: article.points };
-    db.articlesRead = all;
-    storage.saveDb(db);
+    storage.setUserData("articlesRead", all);
     return true;
   }
 
   // Adds reading time for an unread article (called by the article page while it is open).
   function addArticleTime(id, seconds) {
-    const db = storage.getDb();
-    if ((db.articlesRead || {})[id]) return;
-    const all = db.articleTime || {};
+    if (reads()[id]) return;
+    const all = times();
     all[id] = (all[id] || 0) + seconds;
-    db.articleTime = all;
-    storage.saveDb(db);
+    storage.setUserData("articleTime", all);
   }
 
   function resetArticleReads() {
-    const db = storage.getDb();
-    delete db.articlesRead;
-    delete db.articleTime;
-    storage.saveDb(db);
+    storage.setUserData("articlesRead", undefined);
+    storage.setUserData("articleTime", undefined);
   }
 
   const getArticleTime = (id) => times()[id] || 0;

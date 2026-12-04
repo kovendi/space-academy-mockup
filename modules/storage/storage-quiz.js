@@ -1,6 +1,6 @@
 // Classic script (not a module). Quiz data layer: extends window.storage with the quiz API.
 // Load it after storage.js and seed-quiz.js. Questions come from window.SEED_QUIZ, the
-// player's results live in the db under `quizProgress`:
+// player's results live in the user's data (storage.getUserData) under `quizProgress`:
 //   quizProgress[quizId] = { tries, best, earned, first, perfect }
 //   tries = attempts finished here (added to the seed's attempts.used), best = most correct
 //   answers so far, earned = points this quiz added in the app (only improvements count), first = first ever finish,
@@ -23,13 +23,12 @@
   }
 
   function getQuizProgress() {
-    return storage.getDb().quizProgress || {};
+    return storage.getUserData("quizProgress") || {};
   }
 
   // Stores a finished attempt; keeps the best result and the points banked so far.
   function saveQuizResult(quizId, { correct, total, earned, first }) {
-    const db = storage.getDb();
-    const all = db.quizProgress || {};
+    const all = getQuizProgress();
     const old = all[quizId] || { tries: 0, best: 0, earned: 0, first: false, perfect: false };
     all[quizId] = {
       tries: old.tries + 1,
@@ -38,15 +37,12 @@
       first: old.first || !!first,
       perfect: old.perfect || correct === total,
     };
-    db.quizProgress = all;
-    storage.saveDb(db);
+    storage.setUserData("quizProgress", all);
     return all[quizId];
   }
 
   function resetQuizProgress() {
-    const db = storage.getDb();
-    delete db.quizProgress;
-    storage.saveDb(db);
+    storage.setUserData("quizProgress", undefined);
   }
 
   // One-shot note for the mission map: which level was just played, so the map can celebrate
